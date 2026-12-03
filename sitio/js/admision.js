@@ -50,7 +50,15 @@
     ].join('\n');
   }
 
-  var LCAdm = { GRADES: GRADES, WA: WA, gradeForAge: gradeForAge, parsePrefill: parsePrefill, formUrl: formUrl, waText: waText };
+  // Días enteros que faltan hasta una fecha 'AAAA-MM-DD' (0 si ya llegó o pasó)
+  function daysUntil(iso, now) {
+    var p = String(iso).split('-');
+    var end = new Date(+p[0], +p[1] - 1, +p[2]);
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.max(0, Math.round((end - today) / 86400000));
+  }
+
+  var LCAdm = { GRADES: GRADES, WA: WA, gradeForAge: gradeForAge, parsePrefill: parsePrefill, formUrl: formUrl, waText: waText, daysUntil: daysUntil };
 
   if (typeof module !== 'undefined' && module.exports) { module.exports = LCAdm; return; }
   window.LCAdm = LCAdm;
@@ -216,7 +224,38 @@
     }).join('');
   }
 
+  /* ---------- Cuenta regresiva al cierre de matrícula ---------- */
+  function fillCountdown() {
+    if (!DATA.closeDate) return;
+    var d = LCAdm.daysUntil(DATA.closeDate, new Date());
+    $$('[data-days-left]').forEach(function (el) { el.textContent = d; el.setAttribute('data-count', d); });
+  }
+
+  /* ---------- Reels de Instagram: el script oficial se carga solo al acercarse a la sección ---------- */
+  function initReels() {
+    var box = $('[data-reels]');
+    if (!box) return;
+    var loaded = false;
+    function load() {
+      if (loaded) return; loaded = true;
+      var s = document.createElement('script');
+      s.async = true; s.src = 'https://www.instagram.com/embed.js';
+      s.onload = function () { if (window.instgrm) window.instgrm.Embeds.process(); };
+      document.body.appendChild(s);
+    }
+    if (!('IntersectionObserver' in window)) return load();
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '600px 0px' });
+    io.observe(box);
+    // Flechas del carrusel
+    var track = $('.reels__track', box);
+    $$('[data-reels-go]', box.parentNode).forEach(function (b) {
+      b.addEventListener('click', function () { track.scrollBy({ left: (+b.getAttribute('data-reels-go')) * track.clientWidth * 0.8, behavior: 'smooth' }); });
+    });
+  }
+
   fillSeats();
+  fillCountdown();
+  initReels();
   renderFaq();
   renderCalendar();
   initAgePicker();

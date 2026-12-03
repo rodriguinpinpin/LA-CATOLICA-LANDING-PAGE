@@ -308,9 +308,19 @@
       dist = Math.max(0, last.getBoundingClientRect().right + pad - innerWidth);
       sec.style.height = (dist + innerHeight) + 'px';
     }
+    var cards = $$('.lvl', sec);
     register(sec, function () {
       if (!dist) return;
       track.style.transform = 'translate3d(' + (-sectionProgress(sec) * dist).toFixed(1) + 'px,0,0)';
+      // Cada nivel crece y se ilumina al llegar al centro; su foto se desplaza en sentido contrario
+      cards.forEach(function (c) {
+        var r = c.getBoundingClientRect();
+        var d = clamp((r.left + r.width / 2 - innerWidth / 2) / innerWidth, -1, 1), a = Math.abs(d);
+        c.style.setProperty('--ls', (1 - a * 0.16).toFixed(3));
+        c.style.setProperty('--lo', (1 - a * 0.5).toFixed(3));
+        c.style.setProperty('--lp', (-d * 10).toFixed(2) + '%');
+        c.classList.toggle('is-center', a < 0.22);
+      });
     }, measure);
   });
 
@@ -491,7 +501,7 @@
     });
   }
 
-  /* ---------- Tilt 3D sutil, botones magnéticos, cursor con etiqueta ---------- */
+  /* ---------- Tilt 3D sutil, botones magnéticos ---------- */
   if (fine && full()) {
     $$('.lvl').forEach(function (card) {
       card.addEventListener('pointermove', function (e) {
@@ -509,29 +519,6 @@
       });
       b.addEventListener('pointerleave', function () { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
     });
-    var cursor = $('.cursor');
-    if (cursor) {
-      html.classList.add('has-cursor');
-      var ring = $('.cursor__ring', cursor), dot = $('.cursor__dot', cursor), label = $('.cursor__label', cursor);
-      var mx = -100, my = -100, rx = -100, ry = -100;
-      window.addEventListener('pointermove', function (e) {
-        mx = e.clientX; my = e.clientY;
-        dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
-        cursor.classList.remove('is-hidden');
-      }, { passive: true });
-      document.addEventListener('pointerleave', function () { cursor.classList.add('is-hidden'); });
-      document.addEventListener('pointerover', function (e) {
-        var lab = e.target.closest('[data-cursor]');
-        cursor.classList.toggle('is-label', !!lab);
-        if (lab) label.textContent = lab.getAttribute('data-cursor');
-        cursor.classList.toggle('is-hover', !lab && !!e.target.closest('a, button, summary, label, select, input, textarea, [role="button"]'));
-      });
-      (function loop() {
-        rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2;
-        ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
-        requestAnimationFrame(loop);
-      })();
-    }
   }
 
   /* ---------- Interruptor segmentado con clip-path + cambio de panel con desenfoque ---------- */

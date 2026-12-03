@@ -45,3 +45,11 @@ test('parsePrefill: escape % malformado no rompe y queda vacío', () => {
   assert.deepEqual(LCAdm.parsePrefill('?nivel=%'), { nivel: '', grado: '' });
   assert.deepEqual(LCAdm.parsePrefill('?nivel=Kinder&grado=%E0%A4%A'), { nivel: 'Kinder', grado: '' });
 });
+
+test('daysUntil: días completos que faltan hasta el cierre', () => {
+  assert.equal(LCAdm.daysUntil('2027-02-28', new Date(2026, 11, 2, 15, 30)), 88);
+});
+test('daysUntil: el mismo día es 0 y una fecha pasada también', () => {
+  assert.equal(LCAdm.daysUntil('2027-02-28', new Date(2027, 1, 28, 9)), 0);
+  assert.equal(LCAdm.daysUntil('2027-02-28', new Date(2027, 2, 5)), 0);
+});
