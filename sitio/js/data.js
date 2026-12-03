@@ -115,4 +115,37 @@
     ['assets/img/infra-lab-computo.webp', 'Laboratorio de cómputo'],
     ['assets/img/infra-biblioteca.webp', 'Biblioteca']
   ];
+
+  /* DATOS DE EJEMPLO para la presentación — reemplazar con datos reales antes de publicar */
+  window.LC_ADMISION = {
+    year: 2027,
+    closeDate: '2027-02-28',
+    startDate: '2027-03-08',
+    seats: { Kinder: 12, Primaria: 18, Secundaria: 9 },
+    enrollFee: 300,
+    testimonials: [
+      { name: 'Carmen R.', child: 'Kinder', text: 'Mi hija entra feliz cada mañana. Las maestras la conocen por su nombre y nos cuentan cómo avanza cada semana.' },
+      { name: 'Luis M.', child: 'Primaria', text: 'En un año su lectura y su inglés mejoraron muchísimo. Se nota el acompañamiento personalizado.' },
+      { name: 'Rosa y Jorge T.', child: 'Secundaria', text: 'Buscábamos valores y buen nivel académico. Aquí encontramos las dos cosas y un ambiente seguro.' },
+      { name: 'Patricia V.', child: 'Primaria', text: 'Tenemos dos hijos en el colegio. La comunicación con los docentes es rápida y siempre cercana.' }
+    ],
+    faq: [
+      { q: '¿Cuánto cuesta la pensión y la matrícula?', a: 'La matrícula 2027 es de S/ 300. La pensión mensual es de S/ 410 en Kinder y S/ 450 en Primaria y Secundaria.', link: '#inversion' },
+      { q: '¿Desde qué edad pueden ingresar?', a: 'Desde los 3 años cumplidos al 31 de marzo de 2027 (Kinder I). Use el selector de edad del inicio para ver el grado que le corresponde.' },
+      { q: '¿Qué documentos necesito?', a: 'DNI del estudiante y del apoderado, libreta o informe del año anterior y constancia de no adeudo. Revise la lista completa.', link: '#requisitos' },
+      { q: '¿Cuál es el horario de clases?', a: 'Kinder de 8:30 a.m. a 1:00 p.m.; Primaria de 8:05 a.m. a 1:45 p.m.; Secundaria de 7:20 a.m. a 1:00 p.m.' },
+      { q: '¿Quedan vacantes?', a: 'Sí, pero son limitadas: 12 en Kinder, 18 en Primaria y 9 en Secundaria. Se asignan por orden de solicitud.' },
+      { q: '¿Hay descuento por hermanos?', a: 'Sí: 10 % de descuento en la pensión a partir del segundo hijo matriculado.' },
+      { q: '¿Cuándo cierra la matrícula?', a: 'El 28 de febrero de 2027 o antes, si se completan las vacantes. Las clases empiezan el 8 de marzo de 2027.' },
+      { q: '¿Puedo visitar el colegio antes de matricular?', a: 'Claro. Escríbanos por WhatsApp y coordinamos una visita guiada de lunes a viernes.' }
+    ],
+    calendar: [
+      { date: '2026-12-01', label: 'Inicio de solicitudes de vacante' },
+      { date: '2027-01-11', label: 'Entrevistas con las familias' },
+      { date: '2027-01-25', label: 'Matrícula de estudiantes nuevos' },
+      { date: '2027-02-28', label: 'Cierre de matrícula' },
+      { date: '2027-03-04', label: 'Jornada de bienvenida a las familias' },
+      { date: '2027-03-08', label: 'Inicio de clases' }
+    ]
+  };
 })();

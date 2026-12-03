@@ -686,19 +686,15 @@
   /* ---------- Formulario → WhatsApp ---------- */
   var form = $('#lead-form');
   if (form) {
-    var grades = {
-      Kinder: ['Kinder I', 'Kinder II', 'Kinder III'],
-      Primaria: ['1.º grado', '2.º grado', '3.º grado', '4.º grado', '5.º grado', '6.º grado'],
-      Secundaria: ['1.º año', '2.º año', '3.º año', '4.º año', '5.º año']
-    };
+    var grades = LCAdm.GRADES;
     var nivel = form.elements.nivel, grado = form.elements.grado;
     nivel.addEventListener('change', function () {
       var list = grades[nivel.value] || [];
       grado.innerHTML = '<option value="">' + (list.length ? 'Seleccione' : 'Primero elija el nivel') + '</option>' + list.map(function (x) { return '<option>' + x + '</option>'; }).join('');
       grado.disabled = !list.length;
     });
-    var pre = new URLSearchParams(location.search).get('nivel');
-    if (pre && grades[pre]) { nivel.value = pre; nivel.dispatchEvent(new Event('change')); }
+    var pre = LCAdm.parsePrefill(location.search);
+    if (pre.nivel) { nivel.value = pre.nivel; nivel.dispatchEvent(new Event('change')); grado.value = pre.grado; }
     var rules = {
       nombre: function (v) { return v.trim().length >= 3 ? '' : 'Ingrese el nombre completo del apoderado.'; },
       telefono: function (v) { return /^(\+?51)?\s?9\d{2}\s?\d{3}\s?\d{3}$/.test(v.trim()) ? '' : 'Ingrese un celular válido de 9 dígitos que empiece con 9.'; },
@@ -722,11 +718,9 @@
       var bad = Object.keys(rules).filter(function (n) { return !check(n, true); });
       if (bad.length) { form.elements[bad[0]].focus(); return; }
       var f = form.elements;
-      var lines = ['Hola, deseo solicitar una vacante en “La Católica”.', 'Apoderado: ' + f.nombre.value.trim(), 'Celular: ' + f.telefono.value.trim(), 'Nivel: ' + f.nivel.value + ' – ' + f.grado.value];
-      if (f.estudiante.value.trim()) lines.push('Estudiante: ' + f.estudiante.value.trim());
-      if (f.mensaje.value.trim()) lines.push('Mensaje: ' + f.mensaje.value.trim());
+      var text = LCAdm.waText({ nombre: f.nombre.value.trim(), telefono: f.telefono.value.trim(), nivel: f.nivel.value, grado: f.grado.value });
       $('.lead-form__status', form).textContent = 'Abrimos WhatsApp con su mensaje. Si no se abrió, escríbanos al 994 384 050.';
-      window.open('https://wa.me/51994384050?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      window.open(LCAdm.WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
   }
 
