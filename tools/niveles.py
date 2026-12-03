@@ -44,10 +44,13 @@ def lvl_card(o):
         </a>'''
 
 
+CURRENT = ' aria-current="page"'
+
+
 def page(L):
     others = "\n".join(lvl_card(o) for o in LEVELS if o["key"] != L["key"])
     switch = "".join(
-        f'<a href="{o["key"]}.html"{" aria-current=\"page\"" if o["key"] == L["key"] else ""}>{o["name"]}</a>' for o in LEVELS)
+        f'<a href="{o["key"]}.html"{CURRENT if o["key"] == L["key"] else ""}>{o["name"]}</a>' for o in LEVELS)
     return f'''<!doctype html>
 <html lang="es-PE">
 <head>
@@ -83,7 +86,7 @@ def page(L):
           <span class="chip" data-reveal><i class="ph-fill ph-books" aria-hidden="true"></i>{L["hours"]}</span>
         </div>
         <div class="hs__ctas" data-reveal>
-          <a class="btn btn--gold magnetic" href="admision.html?nivel={L["form"]}#solicitar">Solicitar vacante en {L["name"]} <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html?nivel={L["form"]}#solicitar">Solicitar vacante en {L["name"]} <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
           <a class="btn btn--ghost magnetic" href="#perfil">Ver el perfil</a>
         </div>
         <nav class="lv-switch" aria-label="Otros niveles" data-reveal>{switch}</nav>

@@ -1,1 +1,11 @@
 /* “La Católica” — Admisión 2027: botones grandes, pop-up, botón fijo, selector de edad, testimonios, preguntas frecuentes. */
+
+/* ---------- Botón grande “Solicitar vacante” ---------- */
+.btn--xl { min-height: 64px; padding: 18px 34px; border-radius: var(--radius-lg, 14px); font: 700 18px/24px var(--font-sans); letter-spacing: .01em; box-shadow: 0 10px 28px -10px rgba(241,179,0,.65); }
+.btn--xl i { font-size: 22px; }
+@media (max-width: 479px) { .btn--xl { width: 100%; white-space: normal; text-align: center; } }
+
+/* Brillo que recorre el botón cada pocos segundos (solo con animaciones completas) */
+.btn--shine::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-120%); }
+.motion-full .btn--shine::after { animation: btn-shine 4s cubic-bezier(.4,0,.2,1) 1.2s infinite; }
+@keyframes btn-shine { 0% { transform: translateX(-120%); } 35%, 100% { transform: translateX(120%); } }
