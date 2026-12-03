@@ -57,3 +57,16 @@ html.adm-pop-open, html.adm-pop-open body { overflow: hidden; }
 .motion-full .adm-pop.is-open .adm-pop__media img { transform: scale(1); }
 .motion-reduced .adm-pop { opacity: 0; transition: opacity 300ms ease; }
 .motion-reduced .adm-pop.is-open { opacity: 1; }
+
+/* ---------- Botón fijo en celular ---------- */
+.adm-bar { display: none; }
+@media (max-width: 767px) {
+  .adm-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; display: flex; gap: 10px; align-items: center; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(0,37,89,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 -10px 30px -12px rgba(0,0,0,.45); transform: translateY(110%); visibility: hidden; transition: transform 450ms var(--ease-out), visibility 0s linear 450ms; }
+  .adm-bar.is-shown { transform: none; visibility: visible; transition: transform 450ms var(--ease-out), visibility 0s; }
+  .adm-bar__cta { flex: 1; width: auto; min-height: 56px; padding: 12px 18px; font-size: 17px; }
+  .adm-bar__wa { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff; font-size: 30px; text-decoration: none; }
+  .adm-bar__wa:active { transform: scale(.94); }
+  body.has-adm-bar { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+.motion-reduced .adm-bar { transition: opacity 300ms ease, visibility 0s linear 300ms; transform: none; opacity: 0; }
+.motion-reduced .adm-bar.is-shown { opacity: 1; transition: opacity 300ms ease, visibility 0s; }

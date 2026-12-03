@@ -120,6 +120,33 @@
     }
   }
 
+  /* ---------- Botón fijo “Solicitar vacante” en celular ---------- */
+  function initStickyCta() {
+    var bar = $('.adm-bar');
+    if (!bar) return;
+    var mq = window.matchMedia('(max-width: 767px)');
+    var covered = {}, popOpen = false, ticking = false;
+    function update() {
+      ticking = false;
+      var blocked = Object.keys(covered).some(function (k) { return covered[k]; });
+      var show = mq.matches && window.scrollY > 0.6 * innerHeight && !blocked && !popOpen && !document.body.classList.contains('menu-open');
+      bar.classList.toggle('is-shown', show);
+      document.body.classList.toggle('has-adm-bar', mq.matches);
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { covered[en.target.id || en.target.className] = en.isIntersecting; });
+      req();
+    });
+    $$('#solicitar, .pre-footer, .footer, footer').forEach(function (el) { io.observe(el); });
+    document.addEventListener('adm:pop', function (e) { popOpen = e.detail; req(); });
+    new MutationObserver(req).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    req();
+  }
+
   fillSeats();
   initPopup();
+  initStickyCta();
 })();
