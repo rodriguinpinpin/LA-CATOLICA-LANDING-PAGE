@@ -181,7 +181,31 @@
     }).join('');
   }
 
+  /* ---------- Preguntas frecuentes (acordeón accesible con <details>) ---------- */
+  function renderFaq() {
+    var list = $('[data-faq]');
+    if (!list || !DATA.faq) return;
+    list.innerHTML = DATA.faq.map(function (f, i) {
+      return '<details class="faq__item" data-reveal style="--d:' + Math.min(i, 6) * 60 + 'ms"' + (i === 0 ? ' open' : '') + '>' +
+        '<summary><span>' + esc(f.q) + '</span><i class="ph-fill ph-plus" aria-hidden="true"></i></summary>' +
+        '<div class="faq__a"><p>' + esc(f.a) + (f.link ? ' <a href="' + f.link + '">Ver detalle</a>' : '') + '</p></div></details>';
+    }).join('');
+  }
+
+  /* ---------- Fechas clave de admisión ---------- */
+  var MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  function longDate(iso) { var p = iso.split('-'); return parseInt(p[2], 10) + ' de ' + MONTHS[parseInt(p[1], 10) - 1] + ' de ' + p[0]; }
+  function renderCalendar() {
+    var ul = $('[data-adm-calendar]');
+    if (!ul || !DATA.calendar) return;
+    ul.innerHTML = DATA.calendar.map(function (c) {
+      return '<li class="date-chip" data-reveal="scale"><small>' + esc(c.label) + '</small><b>' + longDate(c.date) + '</b></li>';
+    }).join('');
+  }
+
   fillSeats();
+  renderFaq();
+  renderCalendar();
   initAgePicker();
   initTestimonials();
   initPopup();

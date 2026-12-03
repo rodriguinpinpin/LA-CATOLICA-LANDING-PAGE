@@ -155,7 +155,10 @@
           <a class="chip" href="#inversion" data-reveal><i class="ph-fill ph-hand-coins" aria-hidden="true"></i>Inversión</a>
           <a class="chip" href="#requisitos" data-reveal><i class="ph-fill ph-clipboard-text" aria-hidden="true"></i>Requisitos</a>
           <a class="chip" href="#calendario" data-reveal><i class="ph-fill ph-calendar-check" aria-hidden="true"></i>Calendario</a>
-          <a class="chip" href="#solicitar" data-reveal><i class="ph-fill ph-paper-plane-tilt" aria-hidden="true"></i>Solicitar vacante</a>
+          <a class="chip" href="#preguntas" data-reveal><i class="ph-fill ph-question" aria-hidden="true"></i>Preguntas frecuentes</a>
+        </div>
+        <div class="hs__ctas" data-reveal="pop" style="margin-top:28px">
+          <a class="btn btn--gold btn--xl btn--shine magnetic" href="#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-down" aria-hidden="true"></i></a>
         </div>
       </div>
       <div class="phero__media">
@@ -166,13 +169,59 @@
     <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 56 C 380 -14, 900 36, 1440 76 L1440 140 L0 140 Z" fill="#F1B300"/><path d="M0 82 C 380 12, 900 62, 1440 100 L1440 140 L0 140 Z" fill="#DE0612"/><path d="M0 92 C 380 30, 900 76, 1440 122 L1440 140 L0 140 Z" fill="#FFFFFF"/></svg>
   </section>
 
+  <!-- Formulario -->
+  <section class="sec sec--grad on-dark" id="solicitar" aria-labelledby="t-form">
+    <p class="ghost ghost--bottom" data-speed="-0.3" data-axis="x" aria-hidden="true">Bienvenidos</p>
+    <div class="container form-grid">
+      <div>
+        <p class="eyebrow eyebrow--gold" data-reveal>Solicitar vacante</p>
+        <h2 class="display" id="t-form" data-split>¿Listos para formar <em>parte?</em></h2>
+        <p class="lead" data-reveal>Complete sus datos y le responderemos por WhatsApp.</p>
+        <ul class="contact-list" data-stagger>
+          <li data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><span>Jr. Tarapacá 634, Cajamarca</span></li>
+          <li data-reveal><i class="ph-fill ph-phone" aria-hidden="true"></i><a href="tel:+51994384050">994 384 050</a></li>
+          <li data-reveal><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i><a href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener">@ieplacatolicape</a></li>
+        </ul>
+        <a class="btn btn--wa magnetic" style="margin-top:32px" href="https://wa.me/51994384050?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20la%20admisi%C3%B3n%20en%20%E2%80%9CLa%20Cat%C3%B3lica%E2%80%9D." target="_blank" rel="noopener" data-reveal><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>Escribir directo por WhatsApp</a>
+      </div>
+      <form class="lead-form" id="lead-form" novalidate data-reveal="right">
+        <h3>Solicitar vacante</h3>
+        <p class="lead-form__hint">Al enviar se abrirá WhatsApp con su mensaje listo para el 994 384 050.</p>
+        <div class="field">
+          <label for="f-nombre">Nombre del padre, madre o apoderado</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required minlength="3" aria-describedby="e-nombre">
+          <p class="field__error" id="e-nombre" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-telefono">Celular</label>
+          <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="9XX XXX XXX" aria-describedby="e-telefono">
+          <p class="field__error" id="e-telefono" aria-live="polite"></p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-nivel">Nivel</label>
+            <select id="f-nivel" name="nivel" required aria-describedby="e-nivel"><option value="">Seleccione</option><option value="Kinder">Kinder</option><option value="Primaria">Primaria</option><option value="Secundaria">Secundaria</option></select>
+            <p class="field__error" id="e-nivel" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-grado">Grado</label>
+            <select id="f-grado" name="grado" required disabled aria-describedby="e-grado"><option value="">Primero elija el nivel</option></select>
+            <p class="field__error" id="e-grado" aria-live="polite"></p>
+          </div>
+        </div>
+        <button class="btn btn--gold btn--xl btn--shine" type="submit">Solicitar vacante por WhatsApp <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i></button>
+        <p class="lead-form__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
   <!-- Pasos -->
   <section class="sec" id="pasos" aria-labelledby="t-pasos">
     <div class="container">
       <div class="sec-head">
         <p class="eyebrow" data-reveal>Proceso</p>
         <h2 class="h-sec" id="t-pasos" data-split>Cuatro pasos para <em>unirse</em></h2>
-        <p class="lead" data-reveal><span class="tbc">[POR CONFIRMAR: el brochure no detalla el proceso de admisión; estos pasos son una propuesta]</span></p>
+        <p class="lead" data-reveal>Un proceso simple y acompañado, de la primera consulta a la matrícula.</p>
       </div>
       <div class="steps" role="list" data-line data-stagger>
         <span class="steps__line" aria-hidden="true"><span></span></span>
@@ -191,7 +240,7 @@
       <div class="sec-head sec-head--center">
         <p class="eyebrow eyebrow--center" data-reveal>Inversión educativa</p>
         <h2 class="h-sec" id="t-inv" data-split>Matrícula y <em>mensualidad</em></h2>
-        <p class="lead" data-reveal>Montos publicados en Matrículas 2025. <span class="tbc">[POR CONFIRMAR: montos vigentes]</span></p>
+        <p class="lead" data-reveal>Inversión para el año escolar 2027.</p>
       </div>
       <div class="seg-wrap" data-reveal>
         <div class="seg" role="tablist" aria-label="Nivel" data-seg>
@@ -241,7 +290,7 @@
         <label class="check" data-reveal><input type="checkbox" value="ficha"><span class="check__box"><i class="ph-fill ph-check" aria-hidden="true"></i></span><span class="check__text">Ficha única de matrícula.</span></label>
         <label class="check" data-reveal><input type="checkbox" value="traslado"><span class="check__box"><i class="ph-fill ph-check" aria-hidden="true"></i></span><span class="check__text">Resolución de traslado.</span></label>
         <label class="check" data-reveal><input type="checkbox" value="conducta"><span class="check__box"><i class="ph-fill ph-check" aria-hidden="true"></i></span><span class="check__text">Certificado conductual.</span></label>
-        <label class="check" data-reveal><input type="checkbox" value="contrato"><span class="check__box"><i class="ph-fill ph-check" aria-hidden="true"></i></span><span class="check__text">Contrato de prestación de servicios <span class="tbc">[año POR CONFIRMAR; el brochure dice 2025]</span> debidamente firmado.</span></label>
+        <label class="check" data-reveal><input type="checkbox" value="contrato"><span class="check__box"><i class="ph-fill ph-check" aria-hidden="true"></i></span><span class="check__text">Contrato de prestación de servicios 2027 debidamente firmado.</span></label>
       </div>
     </div>
   </section>
@@ -252,11 +301,11 @@
       <div class="sec-head">
         <p class="eyebrow" data-reveal>Calendarización</p>
         <h2 class="h-sec" id="t-cal" data-split>Calendario y <em>horarios</em></h2>
-        <p class="lead" data-reveal>Fechas del brochure de Matrículas 2025. <span class="tbc">[POR CONFIRMAR: calendario del año lectivo vigente]</span></p>
+        <p class="lead" data-reveal>Fechas clave de la Admisión y del año escolar 2027.</p>
       </div>
-      <ul class="date-chips" data-stagger>
-        <li class="date-chip" data-reveal="scale"><small>Inicio de clases</small><b>6 de marzo</b></li>
-        <li class="date-chip" data-reveal="scale"><small>Último día de clases</small><b>21 de diciembre</b></li>
+      <ul class="date-chips" data-stagger data-adm-calendar>
+        <li class="date-chip" data-reveal="scale"><small>Cierre de matrícula</small><b>28 de febrero</b></li>
+        <li class="date-chip" data-reveal="scale"><small>Inicio de clases</small><b>8 de marzo</b></li>
       </ul>
       <div class="cal">
         <div data-reveal>
@@ -272,12 +321,12 @@
             <caption>Calendario académico</caption>
             <thead><tr><th scope="col">Periodo</th><th scope="col">Desde</th><th scope="col">Hasta</th></tr></thead>
             <tbody>
-              <tr><th scope="row">I bimestre</th><td>06/03/2025</td><td>18/05/2025</td></tr>
-              <tr><th scope="row">II bimestre</th><td>19/05/2025</td><td>27/07/2025</td></tr>
-              <tr class="row-break"><th scope="row">Vacaciones</th><td>28/07/2025</td><td>12/08/2025</td></tr>
-              <tr><th scope="row">III bimestre</th><td>11/08/2025</td><td>19/10/2025</td></tr>
-              <tr><th scope="row">IV bimestre</th><td>20/10/2025</td><td>21/12/2025</td></tr>
-              <tr><th scope="row">Clausura</th><td colspan="2">23/12/2025</td></tr>
+              <tr><th scope="row">I bimestre</th><td>08/03/2027</td><td>14/05/2027</td></tr>
+              <tr><th scope="row">II bimestre</th><td>17/05/2027</td><td>23/07/2027</td></tr>
+              <tr class="row-break"><th scope="row">Vacaciones</th><td>26/07/2027</td><td>06/08/2027</td></tr>
+              <tr><th scope="row">III bimestre</th><td>09/08/2027</td><td>15/10/2027</td></tr>
+              <tr><th scope="row">IV bimestre</th><td>18/10/2027</td><td>17/12/2027</td></tr>
+              <tr><th scope="row">Clausura</th><td colspan="2">21/12/2027</td></tr>
             </tbody>
           </table>
         </div>
@@ -285,66 +334,24 @@
     </div>
   </section>
 
-  <!-- Formulario -->
-  <section class="sec sec--grad on-dark" id="solicitar" aria-labelledby="t-form">
-    <p class="ghost ghost--bottom" data-speed="-0.3" data-axis="x" aria-hidden="true">Bienvenidos</p>
-    <div class="container form-grid">
-      <div>
-        <p class="eyebrow eyebrow--gold" data-reveal>Solicitar vacante</p>
-        <h2 class="display" id="t-form" data-split>¿Listos para formar <em>parte?</em></h2>
-        <p class="lead" data-reveal>Complete sus datos y le responderemos por WhatsApp.</p>
-        <ul class="contact-list" data-stagger>
-          <li data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><span>Jr. Tarapacá 634, Cajamarca</span></li>
-          <li data-reveal><i class="ph-fill ph-phone" aria-hidden="true"></i><a href="tel:+51994384050">994 384 050</a></li>
-          <li data-reveal><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i><a href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener">@ieplacatolicape</a></li>
-        </ul>
-        <a class="btn btn--wa magnetic" style="margin-top:32px" href="https://wa.me/51994384050?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20la%20admisi%C3%B3n%20en%20%E2%80%9CLa%20Cat%C3%B3lica%E2%80%9D." target="_blank" rel="noopener" data-reveal><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>Escribir directo por WhatsApp</a>
+
+  <!-- Preguntas frecuentes (desde LC_ADMISION.faq) -->
+  <section class="sec faq" id="preguntas" aria-labelledby="t-faq">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>Resolvemos sus dudas</p>
+        <h2 class="h-sec" id="t-faq" data-split>Preguntas <em data-underline>frecuentes</em></h2>
       </div>
-      <form class="lead-form" id="lead-form" novalidate data-reveal="right">
-        <h3>Solicitar vacante</h3>
-        <p class="lead-form__hint">Al enviar se abrirá WhatsApp con su mensaje listo para el 994 384 050.</p>
-        <div class="field">
-          <label for="f-nombre">Nombre del padre, madre o apoderado</label>
-          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required minlength="3" aria-describedby="e-nombre">
-          <p class="field__error" id="e-nombre" aria-live="polite"></p>
-        </div>
-        <div class="field">
-          <label for="f-telefono">Celular</label>
-          <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="9XX XXX XXX" aria-describedby="e-telefono">
-          <p class="field__error" id="e-telefono" aria-live="polite"></p>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-nivel">Nivel</label>
-            <select id="f-nivel" name="nivel" required aria-describedby="e-nivel"><option value="">Seleccione</option><option value="Kinder">Kinder</option><option value="Primaria">Primaria</option><option value="Secundaria">Secundaria</option></select>
-            <p class="field__error" id="e-nivel" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="f-grado">Grado</label>
-            <select id="f-grado" name="grado" required disabled aria-describedby="e-grado"><option value="">Primero elija el nivel</option></select>
-            <p class="field__error" id="e-grado" aria-live="polite"></p>
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-estudiante">Nombre del estudiante <span class="opt">(opcional)</span></label>
-          <input id="f-estudiante" name="estudiante" type="text" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="f-mensaje">Mensaje <span class="opt">(opcional)</span></label>
-          <textarea id="f-mensaje" name="mensaje" rows="3" maxlength="400"></textarea>
-        </div>
-        <button class="btn btn--gold" type="submit">Enviar por WhatsApp <i class="ph-fill ph-paper-plane-tilt" aria-hidden="true"></i></button>
-        <p class="lead-form__status" role="status" aria-live="polite"></p>
-      </form>
+      <div class="faq__list" data-faq></div>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="t-mapa">
+  <section class="sec sec--soft" aria-labelledby="t-mapa">
     <div class="container">
       <div class="sec-head">
         <p class="eyebrow" data-reveal>Ubicación</p>
         <h2 class="h-sec" id="t-mapa" data-split>Visítenos en <em>Jr. Tarapacá 634</em></h2>
-        <p class="lead" data-reveal><span class="tbc">[POR CONFIRMAR: el mapa asume Cajamarca, ciudad que figura en los uniformes]</span></p>
+        <p class="lead" data-reveal>Jr. Tarapacá 634, Cajamarca. Le esperamos de lunes a viernes de 8:00 a.m. a 3:00 p.m.</p>
       </div>
       <div class="map" data-reveal="clip"><iframe title="Mapa: Jr. Tarapacá 634" src="https://www.google.com/maps?q=Jr.+Tarapac%C3%A1+634,+Cajamarca,+Per%C3%BA&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>

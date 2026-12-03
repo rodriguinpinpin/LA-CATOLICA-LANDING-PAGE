@@ -114,3 +114,15 @@ html.adm-pop-open, html.adm-pop-open body { overflow: hidden; }
 .adm-close .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
 /* En las páginas de nivel, el cierre “Reserve la vacante” reemplaza al pre-footer genérico */
 body[data-page="kinder"] .pre-footer, body[data-page="primaria"] .pre-footer, body[data-page="secundaria"] .pre-footer { display: none; }
+
+/* ---------- Preguntas frecuentes ---------- */
+.faq__list { display: grid; gap: 12px; max-width: 860px; }
+.faq__item { border-radius: 18px; background: #fff; border: 1px solid rgba(0,54,108,.12); box-shadow: 0 10px 30px -22px rgba(0,37,89,.4); overflow: hidden; }
+.faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 22px; cursor: pointer; list-style: none; font: 700 17px/1.35 var(--font-sans); color: var(--navy-900); }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-soft); color: var(--navy-800); font-size: 18px; transition: transform 300ms var(--ease-out), background-color 200ms ease; }
+.faq__item[open] summary i { transform: rotate(45deg); background: var(--gold-500); }
+.faq__a { padding: 0 22px 20px; font: 400 16px/1.6 var(--font-sans); color: var(--ink-muted); }
+.faq__a a { color: var(--blue-600, #0070B7); font-weight: 600; }
+.motion-full .faq__item[open] .faq__a { animation: faq-open 400ms var(--ease-out); }
+@keyframes faq-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
