@@ -146,7 +146,44 @@
     req();
   }
 
+  /* ---------- Selector “¿Qué edad tiene su hijo?” ---------- */
+  function initAgePicker() {
+    var box = $('[data-age-result]');
+    if (!box) return;
+    var btns = $$('[data-age]');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var age = parseInt(b.getAttribute('data-age'), 10), g = gradeForAge(age);
+        box.hidden = false;
+        if (!g) {
+          box.innerHTML = '<p class="age__level">Conversemos su caso</p><p class="age__seats">Escríbanos y le orientamos sobre el grado adecuado.</p><a class="btn btn--gold btn--xl" href="' + WA + '" target="_blank" rel="noopener">Escríbanos por WhatsApp</a>';
+        } else {
+          var seats = (DATA.seats || {})[g.level];
+          box.innerHTML = '<p class="age__eyebrow">Para el año escolar 2027 le corresponde</p>' +
+            '<p class="age__level">' + g.level + ' · <em>' + g.grade + '</em></p>' +
+            (seats != null ? '<p class="age__seats"><i class="ph-fill ph-users-three" aria-hidden="true"></i> Quedan <b>' + seats + '</b> vacantes en ' + g.level + '</p>' : '') +
+            '<a class="btn btn--gold btn--xl btn--shine" href="' + formUrl(g.level, g.grade) + '">Solicitar vacante para ' + g.grade + ' <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>';
+        }
+        box.classList.remove('is-in'); void box.offsetWidth; box.classList.add('is-in');
+      });
+    });
+  }
+
+  /* ---------- Testimonios de familias ---------- */
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function initTestimonials() {
+    var track = $('[data-testi]');
+    if (!track || !DATA.testimonials) return;
+    track.innerHTML = DATA.testimonials.map(function (t, i) {
+      return '<figure class="testi__card" data-reveal style="--d:' + (i * 90) + 'ms"><blockquote>“' + esc(t.text) + '”</blockquote>' +
+        '<figcaption><b>' + esc(t.name) + '</b><span>Familia de ' + esc(t.child) + '</span></figcaption></figure>';
+    }).join('');
+  }
+
   fillSeats();
+  initAgePicker();
+  initTestimonials();
   initPopup();
   initStickyCta();
 })();
