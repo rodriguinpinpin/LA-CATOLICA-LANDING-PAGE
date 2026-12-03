@@ -132,8 +132,10 @@
     $('.adm-pop__cta', pop).addEventListener('click', close);
     LCAdm.openPopup = open; LCAdm.closePopup = close;
 
-    if (store('sessionStorage', 'lc-adm-pop') || location.hash === '#solicitar') return;
-    function schedule() { setTimeout(open, 1500); }
+    // En el inicio sale siempre, como anuncio; en las demás páginas, una vez por visita
+    var home = document.body.getAttribute('data-page') === 'inicio';
+    if ((!home && store('sessionStorage', 'lc-adm-pop')) || location.hash === '#solicitar') return;
+    function schedule() { setTimeout(open, home ? 700 : 1500); }
     if (html.classList.contains('is-ready')) schedule();
     else {
       var mo = new MutationObserver(function () { if (html.classList.contains('is-ready')) { mo.disconnect(); schedule(); } });
@@ -231,26 +233,76 @@
     $$('[data-days-left]').forEach(function (el) { el.textContent = d; el.setAttribute('data-count', d); });
   }
 
-  /* ---------- Reels de Instagram: el script oficial se carga solo al acercarse a la sección ---------- */
+  /* ---------- Reels: carrusel 3D; el del centro se reproduce y al terminar pasa al siguiente ---------- */
   function initReels() {
-    var box = $('[data-reels]');
-    if (!box) return;
-    var loaded = false;
-    function load() {
-      if (loaded) return; loaded = true;
-      var s = document.createElement('script');
-      s.async = true; s.src = 'https://www.instagram.com/embed.js';
-      s.onload = function () { if (window.instgrm) window.instgrm.Embeds.process(); };
-      document.body.appendChild(s);
-    }
-    if (!('IntersectionObserver' in window)) return load();
-    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '600px 0px' });
-    io.observe(box);
-    // Flechas del carrusel
-    var track = $('.reels__track', box);
-    $$('[data-reels-go]', box.parentNode).forEach(function (b) {
-      b.addEventListener('click', function () { track.scrollBy({ left: (+b.getAttribute('data-reels-go')) * track.clientWidth * 0.8, behavior: 'smooth' }); });
+    var cf = $('[data-coverflow]');
+    if (!cf) return;
+    var cards = $$('.cf__card', cf), n = cards.length, active = 0, muted = true, paused = false, visible = false;
+    var dots = $('.cf__dots', cf);
+    cards.forEach(function (c, i) {
+      var d = document.createElement('span'); dots.appendChild(d);
+      c.addEventListener('click', function (e) { if (i !== active && !e.target.closest('.cf__btn')) go(i); });
+      var v = $('video', c);
+      v.addEventListener('ended', function () { if (i === active) go(active + 1); });
+      v.addEventListener('timeupdate', function () { if (v.duration) $('.cf__bar span', c).style.transform = 'scaleX(' + (v.currentTime / v.duration).toFixed(3) + ')'; });
     });
+    function offset(i) { var o = i - active; if (o > n / 2) o -= n; if (o < -n / 2) o += n; return o; }
+    function layout() {
+      var w = cards[0].offsetWidth, step = Math.min(w * 0.62, innerWidth * 0.3);
+      cards.forEach(function (c, i) {
+        var o = offset(i), a = Math.abs(o);
+        var x = o === 0 ? 0 : Math.sign(o) * (step + (a - 1) * step * 0.62);
+        c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,' + (-a * 140) + 'px) rotateY(' + (-Math.sign(o) * Math.min(a, 2) * 18) + 'deg)';
+        c.style.zIndex = 10 - a;
+        c.style.opacity = a > 2 ? 0 : 1;
+        c.classList.toggle('is-active', o === 0);
+        c.classList.toggle('is-far', a > 2);
+        c.setAttribute('aria-hidden', o === 0 ? 'false' : 'true');
+        $$('button, a', c).forEach(function (el) { el.tabIndex = o === 0 ? 0 : -1; });
+      });
+      Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('is-on', i === active); });
+    }
+    function sync() {
+      cards.forEach(function (c, i) {
+        var v = $('video', c);
+        if (i === active && visible && !paused) {
+          if (!v.src) v.src = v.getAttribute('data-src');
+          v.muted = muted;
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else { v.pause(); }
+        if (i !== active && v.currentTime) { v.currentTime = 0; $('.cf__bar span', c).style.transform = 'scaleX(0)'; }
+        var pb = $('[data-cf="play"]', c), mb = $('[data-cf="mute"]', c);
+        pb.innerHTML = '<i class="ph-fill ' + (paused ? 'ph-play' : 'ph-pause') + '" aria-hidden="true"></i>'; pb.setAttribute('aria-label', paused ? 'Reproducir' : 'Pausar');
+        mb.innerHTML = '<i class="ph-fill ' + (muted ? 'ph-speaker-slash' : 'ph-speaker-high') + '" aria-hidden="true"></i>'; mb.setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar');
+      });
+    }
+    function go(i) { active = (i % n + n) % n; paused = false; layout(); sync(); }
+    cf.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cf]'), g = e.target.closest('[data-cf-go]');
+      if (g) go(active + (+g.getAttribute('data-cf-go')));
+      if (!b) return;
+      if (b.getAttribute('data-cf') === 'play') paused = !paused; else muted = !muted;
+      sync();
+    });
+    cf.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+    });
+    // Deslizar con el dedo
+    var sx = null, sy = 0;
+    cf.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    cf.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(active + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    // Solo se reproduce mientras el carrusel está a la vista
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(cf);
+    } else { visible = true; }
+    if (html.classList.contains('motion-reduced')) paused = true;
+    window.addEventListener('resize', layout);
+    layout(); sync();
   }
 
   fillSeats();
