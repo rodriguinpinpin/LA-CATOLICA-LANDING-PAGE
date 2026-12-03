@@ -176,7 +176,7 @@
     var track = $('[data-testi]');
     if (!track || !DATA.testimonials) return;
     track.innerHTML = DATA.testimonials.map(function (t, i) {
-      return '<figure class="testi__card" data-reveal style="--d:' + (i * 90) + 'ms"><blockquote>“' + esc(t.text) + '”</blockquote>' +
+      return '<figure class="testi__card"><blockquote>“' + esc(t.text) + '”</blockquote>' +
         '<figcaption><b>' + esc(t.name) + '</b><span>Familia de ' + esc(t.child) + '</span></figcaption></figure>';
     }).join('');
   }
