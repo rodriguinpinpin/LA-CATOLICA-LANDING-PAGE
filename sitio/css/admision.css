@@ -101,3 +101,16 @@ html.adm-pop-open, html.adm-pop-open body { overflow: hidden; }
 .testi__card figcaption b { font: 700 16px/1.3 var(--font-sans); color: var(--navy-900); }
 .testi__card figcaption span { font: 500 13px/1.3 var(--font-sans); color: var(--ink-muted); }
 .testi__cta { display: flex; justify-content: center; margin-top: var(--space-10, 40px); }
+
+/* ---------- Cierre “Reserve la vacante” (páginas de nivel) ---------- */
+.adm-close { position: relative; overflow: hidden; background: radial-gradient(120% 140% at 0% 0%, var(--blue-600, #0070B7) 0%, var(--navy-900) 60%); color: var(--on-dark); text-align: center; }
+.adm-close__inner { display: grid; justify-items: center; gap: 18px; }
+.adm-close .h-sec { max-width: 18ch; }
+.adm-close__seats { font: 500 17px/1.5 var(--font-sans); color: var(--navy-100); }
+.adm-close__seats b { color: var(--gold-500); font: 900 28px/1 var(--font-display); vertical-align: -3px; }
+.adm-close__ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 24px; margin-top: 8px; }
+.adm-close__wa { display: inline-flex; align-items: center; gap: 8px; color: var(--on-dark); font: 600 16px/1.3 var(--font-sans); text-decoration: underline; text-underline-offset: 4px; }
+.adm-close__wa i { font-size: 24px; color: #25D366; }
+.adm-close .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+/* En las páginas de nivel, el cierre “Reserve la vacante” reemplaza al pre-footer genérico */
+body[data-page="kinder"] .pre-footer, body[data-page="primaria"] .pre-footer, body[data-page="secundaria"] .pre-footer { display: none; }

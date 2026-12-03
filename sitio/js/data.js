@@ -122,7 +122,6 @@
     closeDate: '2027-02-28',
     startDate: '2027-03-08',
     seats: { Kinder: 12, Primaria: 18, Secundaria: 9 },
-    enrollFee: 300,
     testimonials: [
       { name: 'Carmen R.', child: 'Kinder', text: 'Mi hija entra feliz cada mañana. Las maestras la conocen por su nombre y nos cuentan cómo avanza cada semana.' },
       { name: 'Luis M.', child: 'Primaria', text: 'En un año su lectura y su inglés mejoraron muchísimo. Se nota el acompañamiento personalizado.' },
@@ -130,7 +129,7 @@
       { name: 'Patricia V.', child: 'Primaria', text: 'Tenemos dos hijos en el colegio. La comunicación con los docentes es rápida y siempre cercana.' }
     ],
     faq: [
-      { q: '¿Cuánto cuesta la pensión y la matrícula?', a: 'La matrícula 2027 es de S/ 300. La pensión mensual es de S/ 410 en Kinder y S/ 450 en Primaria y Secundaria.', link: '#inversion' },
+      { q: '¿Cuánto cuesta la pensión y la matrícula?', a: 'Matrícula y pensión mensual 2027: S/ 410 en Kinder y S/ 450 en Primaria y Secundaria. Incluye el pack de libros.', link: '#inversion' },
       { q: '¿Desde qué edad pueden ingresar?', a: 'Desde los 3 años cumplidos al 31 de marzo de 2027 (Kinder I). Use el selector de edad del inicio para ver el grado que le corresponde.' },
       { q: '¿Qué documentos necesito?', a: 'DNI del estudiante y del apoderado, libreta o informe del año anterior y constancia de no adeudo. Revise la lista completa.', link: '#requisitos' },
       { q: '¿Cuál es el horario de clases?', a: 'Kinder de 8:30 a.m. a 1:00 p.m.; Primaria de 8:05 a.m. a 1:45 p.m.; Secundaria de 7:20 a.m. a 1:00 p.m.' },
