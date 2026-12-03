@@ -177,7 +177,7 @@
       revealIO.unobserve(el);
       if (el.hasAttribute('data-reveal')) {
         var d = parseInt(el.style.getPropertyValue('--d'), 10) || 0;
-        setTimeout(function () { el.removeAttribute('data-reveal'); }, (el.getAttribute('data-reveal') === 'clip' ? 1600 : 1000) + d);
+        setTimeout(function () { el.removeAttribute('data-reveal'); }, (/^(clip|wave|cascade)$/.test(el.getAttribute('data-reveal')) ? 1600 : 1000) + d);
       }
     });
   }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
@@ -455,6 +455,25 @@
       requestAnimationFrame(loop);
     })(0);
   })();
+
+  /* ---------- Animaciones nuevas: zoom del inicio y testimonios que se deslizan ---------- */
+  if (full()) {
+    var hsSec = $('.hs'), hsBg = hsSec && $('.hs__bg', hsSec);
+    if (hsBg) register(hsSec, function () {
+      var p = clamp(window.scrollY / innerHeight, 0, 1);
+      hsBg.style.transform = 'scale(' + (1 + p * 0.12).toFixed(4) + ')';
+    });
+    var testi = $('.testi');
+    if (testi) {
+      var tcards = $$('.testi__card', testi);
+      register(testi, function () {
+        var r = testi.getBoundingClientRect();
+        var p = clamp((innerHeight - r.top) / (innerHeight * 0.9), 0, 1);
+        tcards.forEach(function (c, i) { c.style.transform = 'translate3d(' + ((1 - p) * 70 * (i + 1)).toFixed(1) + 'px,0,0)'; });
+      });
+    }
+  }
+  $$('[data-reveal="cascade"]').forEach(function (g) { Array.prototype.forEach.call(g.children, function (ch, i) { ch.style.setProperty('--ci', i); }); });
 
   /* ---------- Inclinación de tarjetas en pantallas táctiles: ligada al scroll ---------- */
   if (!fine && full()) {
