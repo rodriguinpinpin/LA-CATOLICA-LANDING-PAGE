@@ -1,0 +1,59 @@
+/* “La Católica” — Propuesta educativa: bloques orientados a la matrícula.
+   Solo usa tokens y clases del sitio; no modifica tokens.css, bundle.css ni site.css.
+   Hover solo con puntero fino; transiciones con propiedades explícitas. */
+
+/* ---------- Hero: estado de la matrícula y llamadas a la acción ---------- */
+.pr-badge { display: flex; width: fit-content; align-items: center; gap: 10px; margin-bottom: var(--space-4); padding: 8px 14px; border-radius: var(--radius-pill); background: rgba(241,179,0,.14); border: 1px solid rgba(241,179,0,.45); color: var(--on-dark); font: 600 13px/1.3 var(--font-sans); letter-spacing: .02em; }
+.pr-badge__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-500); box-shadow: 0 0 0 0 rgba(241,179,0,.6); }
+.motion-full .pr-badge__dot { animation: pulse 2.4s ease-out infinite; }
+.phero .hs__ctas { margin-top: var(--space-6); }
+.phero .hs__ctas + .phero__chips { margin-top: var(--space-6); }
+/* Con los botones nuevos, el punto decorativo caía entre los chips */
+.phero .shape--dot { display: none; }
+
+/* ---------- Textos breves en tarjetas existentes ---------- */
+.principle { min-height: 240px; }
+.support__card p { font: var(--text-small); color: var(--ink); }
+.pr-sae { display: flex; align-items: flex-start; gap: 14px; margin-top: var(--space-8); padding: var(--space-6); border-radius: 18px; background: var(--surface-tint); color: var(--navy-800); font: var(--text-small); }
+.pr-sae i { flex: none; font-size: 24px; color: var(--blue-600); }
+.pr-sae b { font-weight: 700; }
+
+/* ---------- Selector rápido: ¿Qué nivel le corresponde? ---------- */
+.pr-levels { display: grid; gap: var(--space-6); }
+@media (min-width: 900px) { .pr-levels { grid-template-columns: repeat(3, 1fr); } }
+.pr-level { position: relative; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-8); border-radius: var(--radius-xl); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); transition: border-color 200ms ease, background-color 200ms ease; }
+@media (hover: hover) and (pointer: fine) { .pr-level:hover { border-color: rgba(241,179,0,.6); background: rgba(255,255,255,.09); } }
+.pr-level__n { font: 600 12px/1 var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-500); }
+.pr-level h3 { font: 900 clamp(34px, 3.6vw, 44px)/1 var(--font-display); text-transform: uppercase; color: var(--on-dark); }
+.pr-level h3 a { color: inherit; text-decoration: none; }
+/* Toda la tarjeta lleva a la página del nivel; los botones quedan por encima y conservan su destino */
+.pr-level h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.pr-level h3 a:focus-visible { outline: none; }
+.pr-level:has(h3 a:focus-visible) { outline: 3px solid var(--gold-500); outline-offset: 3px; }
+.pr-level__meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr-level__meta span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-pill); background: rgba(255,255,255,.1); font: 500 13px/1.2 var(--font-sans); color: var(--on-dark); }
+.pr-level__meta i { color: var(--gold-500); }
+.pr-level p { font: var(--text-body); color: var(--navy-100); }
+.pr-level__ctas { display: grid; gap: 10px; margin-top: auto; padding-top: var(--space-2); }
+.pr-level__ctas .btn { position: relative; z-index: 1; width: 100%; white-space: normal; text-align: center; }
+
+/* ---------- Prueba social ---------- */
+.pr-proof .stats { grid-template-columns: 1fr; }
+@media (min-width: 768px) { .pr-proof .stats { grid-template-columns: repeat(3, 1fr); } }
+.pr-proof .stat b { font-size: clamp(48px, 6vw, 80px); }
+.pr-proof .quotes { margin-top: var(--space-12); }
+.pr-proof .bigquote, .pr-proof .bigquote:nth-child(2) { margin: 0; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+.pr-proof .bigquote footer { margin-top: var(--space-4); font: 600 14px/1.4 var(--font-sans); font-style: normal; color: var(--navy-100); }
+@media (max-width: 599px) {
+  .pr-proof .bigquote { padding: 64px var(--space-6) var(--space-6); }
+  .pr-proof .bigquote::before { left: var(--space-6); top: 4px; font-size: 84px; }
+}
+
+/* ---------- Visita guiada al campus ---------- */
+.pr-visit { display: grid; gap: var(--space-6); align-items: center; margin-top: var(--space-12); padding: clamp(28px, 4vw, 48px); border-radius: var(--radius-xl); background: var(--navy-900); color: var(--on-dark); }
+@media (min-width: 900px) { .pr-visit { grid-template-columns: auto 1fr auto; } }
+.pr-visit__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--gold-500); color: var(--navy-900); font-size: 30px; }
+.pr-visit h3 { font: 800 clamp(22px, 2.4vw, 30px)/1.15 var(--font-display); color: var(--on-dark); }
+.pr-visit p { margin-top: 6px; max-width: 52ch; font: var(--text-body); color: var(--navy-100); }
+.pr-visit .btn { justify-self: start; }
+@media (max-width: 479px) { .pr-visit .btn, .phero .hs__ctas .btn { width: 100%; } }
