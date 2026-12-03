@@ -172,6 +172,8 @@ def page(L):
 
 <!-- @include footer -->
 <!-- @end footer -->
+<!-- @include popup -->
+<!-- @end popup -->
 </body>
 </html>
 '''

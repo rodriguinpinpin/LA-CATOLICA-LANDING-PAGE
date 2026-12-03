@@ -53,4 +53,73 @@
 
   if (typeof module !== 'undefined' && module.exports) { module.exports = LCAdm; return; }
   window.LCAdm = LCAdm;
+
+  /* ====================== Interfaz (solo navegador) ====================== */
+  var html = document.documentElement;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var DATA = window.LC_ADMISION || { seats: {} };
+  function full() { return html.classList.contains('motion-full'); }
+  function store(kind, key, val) { try { return val === undefined ? window[kind].getItem(key) : window[kind].setItem(key, val); } catch (e) { return null; } }
+
+  /* ---------- Vacantes: rellena [data-seats="Nivel"] y [data-seats-total] ---------- */
+  function fillSeats() {
+    var seats = DATA.seats || {}, total = 0;
+    Object.keys(seats).forEach(function (k) { total += seats[k]; });
+    $$('[data-seats]').forEach(function (el) { var v = seats[el.getAttribute('data-seats')]; if (v != null) { el.textContent = v; el.setAttribute('data-count', v); } });
+    $$('[data-seats-total]').forEach(function (el) { el.textContent = total; el.setAttribute('data-count', total); });
+  }
+
+  /* ---------- Pop-up “Admisión 2027” ---------- */
+  function initPopup() {
+    var pop = $('.adm-pop');
+    if (!pop) return;
+    var card = $('.adm-pop__card', pop), lastFocus = null;
+    // Letras del título en <span> para la animación de entrada
+    var i = 0;
+    $$('.adm-pop__word, .adm-pop__year', pop).forEach(function (w) {
+      var txt = w.textContent; w.setAttribute('aria-label', txt); w.textContent = '';
+      txt.split('').forEach(function (c) { var s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', i++); s.textContent = c; w.appendChild(s); });
+    });
+    function focusables() { return $$('a[href], button', card).filter(function (el) { return el.offsetParent !== null; }); }
+    function open() {
+      if (document.body.classList.contains('menu-open')) return;
+      store('sessionStorage', 'lc-adm-pop', '1');
+      lastFocus = document.activeElement;
+      pop.hidden = false;
+      html.classList.add('adm-pop-open');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { pop.classList.add('is-open'); }); });
+      setTimeout(function () { var c = $('.adm-pop__close', pop); if (c) c.focus(); }, 60);
+      document.dispatchEvent(new CustomEvent('adm:pop', { detail: true }));
+    }
+    function close() {
+      if (pop.hidden) return;
+      pop.classList.remove('is-open');
+      html.classList.remove('adm-pop-open');
+      setTimeout(function () { if (!pop.classList.contains('is-open')) pop.hidden = true; }, full() ? 380 : 300);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      document.dispatchEvent(new CustomEvent('adm:pop', { detail: false }));
+    }
+    $$('[data-adm-close]', pop).forEach(function (b) { b.addEventListener('click', close); });
+    $('.adm-pop__cta', pop).addEventListener('click', close);
+    pop.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      var f = focusables(), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    LCAdm.openPopup = open; LCAdm.closePopup = close;
+
+    if (store('sessionStorage', 'lc-adm-pop') || location.hash === '#solicitar') return;
+    function schedule() { setTimeout(open, 1500); }
+    if (html.classList.contains('is-ready')) schedule();
+    else {
+      var mo = new MutationObserver(function () { if (html.classList.contains('is-ready')) { mo.disconnect(); schedule(); } });
+      mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  fillSeats();
+  initPopup();
 })();

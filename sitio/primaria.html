@@ -306,5 +306,29 @@
     </div>
   </footer>
 <!-- @end footer -->
+<!-- @include popup -->
+  <!-- Pop-up “Admisión 2027” (se muestra una vez por visita; lógica en js/admision.js) -->
+  <div class="adm-pop" role="dialog" aria-modal="true" aria-labelledby="adm-pop-t" aria-describedby="adm-pop-d" hidden>
+    <div class="adm-pop__backdrop" data-adm-close></div>
+    <div class="adm-pop__card">
+      <button class="adm-pop__close" type="button" aria-label="Cerrar" data-adm-close><i class="ph-fill ph-x" aria-hidden="true"></i></button>
+      <div class="adm-pop__media">
+        <img src="assets/img/hero-primaria.webp" alt="" width="900" height="900" loading="lazy">
+        <svg class="adm-pop__wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56 C 380 -14, 900 36, 1440 76 L1440 140 L0 140 Z" fill="#F1B300"/><path d="M0 82 C 380 12, 900 62, 1440 100 L1440 140 L0 140 Z" fill="#DE0612"/><path d="M0 92 C 380 30, 900 76, 1440 122 L1440 140 L0 140 Z" fill="#002559"/></svg>
+        <span class="adm-pop__stamp"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>Vacantes limitadas</span>
+      </div>
+      <div class="adm-pop__body">
+        <p class="adm-pop__eyebrow">Matrícula abierta · Kinder · Primaria · Secundaria</p>
+        <h2 class="adm-pop__title" id="adm-pop-t"><span class="adm-pop__word">Admisión</span> <em class="adm-pop__year">2027</em></h2>
+        <p class="adm-pop__text" id="adm-pop-d">Asegure hoy el lugar de su hijo o hija en una educación católica, cercana y con visión global. Quedan <b data-seats-total>39</b> vacantes.</p>
+        <div class="adm-pop__ctas">
+          <a class="btn btn--gold btn--xl btn--shine adm-pop__cta" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+          <a class="adm-pop__wa" href="https://wa.me/51994384050?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20la%20Admisi%C3%B3n%202027." target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>Consultar por WhatsApp</a>
+        </div>
+        <p class="adm-pop__note">Cierre de matrícula: 28 de febrero de 2027</p>
+      </div>
+    </div>
+  </div>
+<!-- @end popup -->
 </body>
 </html>
