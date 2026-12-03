@@ -349,6 +349,7 @@ a.menu__title:hover { color: var(--gold-500); }
 /* Pilares: tarjetas que se apilan con el scroll */
 .pin { position: relative; }
 .motion-full .pin { height: 320vh; }
+@media (max-width: 767px) { .motion-full .pin { height: 240vh; } .motion-full .stack { height: min(440px, 58svh); } }
 .pin__sticky { position: relative; }
 .motion-full .pin__sticky { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; overflow: hidden; }
 .pin__grid { display: grid; gap: var(--space-12); align-items: center; position: relative; z-index: 1; }
@@ -431,7 +432,7 @@ a.menu__title:hover { color: var(--gold-500); }
 @media (max-width: 767px) {
   .collage { min-height: auto; display: block; padding: 80px 0; }
   .collage__imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px; margin-bottom: 24px; }
-  .collage__img { position: relative; inset: auto !important; width: auto !important; aspect-ratio: 4/3 !important; transform: none !important; }
+  .collage__img { position: relative; inset: auto !important; width: auto !important; aspect-ratio: 4/3 !important; }
   .collage__card { margin: 0 16px; }
 }
 

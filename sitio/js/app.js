@@ -240,9 +240,10 @@
       var s = parseFloat(el.getAttribute('data-speed')) || 0;
       var axis = el.getAttribute('data-axis') === 'x' ? 'x' : 'y';
       register(el, function () {
-        if (axis === 'y' && innerWidth < 768 && el.closest('.collage')) { el.style.transform = ''; return; }
+        // En celular el collage es una cuadrícula: parallax a la mitad de velocidad
+        var k = innerWidth < 768 && el.closest('.collage') ? 0.5 : 1;
         var r = el.getBoundingClientRect();
-        var d = (r.top + r.height / 2 - innerHeight / 2) * -s;
+        var d = (r.top + r.height / 2 - innerHeight / 2) * -s * k;
         el.style.transform = axis === 'x' ? 'translate3d(' + d.toFixed(1) + 'px,0,0)' : 'translate3d(0,' + d.toFixed(1) + 'px,0)';
       });
     });
@@ -258,7 +259,7 @@
         var t = k === 0 ? 1 : clamp(seg - (k - 1), 0, 1);
         var e = 1 - Math.pow(1 - t, 3);
         var above = clamp(seg - k, 0, n - 1 - k);
-        var off = (1 - e) * innerHeight - above * 26;
+        var off = (1 - e) * innerHeight - above * (innerWidth < 768 ? 14 : 26);
         c.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0) scale(' + (1 - above * 0.06).toFixed(3) + ')';
         c.style.visibility = t > 0 ? 'visible' : 'hidden';
       });
@@ -293,7 +294,7 @@
   $$('[data-hscroll]').forEach(function (sec) {
     var track = $('.hx__track', sec), dist = 0;
     function measure() {
-      var pinned = full() && innerWidth >= 900;
+      var pinned = full();
       sec.classList.toggle('is-pinned', pinned);
       var hint = $('.hx__hint', sec);
       if (hint) hint.lastChild.textContent = pinned ? 'Siga bajando para recorrerlos' : 'Deslice para ver los niveles';
@@ -454,6 +455,19 @@
       requestAnimationFrame(loop);
     })(0);
   })();
+
+  /* ---------- Inclinación de tarjetas en pantallas táctiles: ligada al scroll ---------- */
+  if (!fine && full()) {
+    $$('.lvl').forEach(function (card) {
+      register(card, function () {
+        var r = card.getBoundingClientRect();
+        var dx = clamp((r.left + r.width / 2 - innerWidth / 2) / innerWidth, -1, 1);
+        var dy = clamp((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1, 1);
+        card.style.setProperty('--ry', (-dx * 10).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', (dy * 6).toFixed(2) + 'deg');
+      });
+    });
+  }
 
   /* ---------- Tilt 3D sutil, botones magnéticos, cursor con etiqueta ---------- */
   if (fine && full()) {
