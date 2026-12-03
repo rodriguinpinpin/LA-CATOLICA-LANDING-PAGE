@@ -175,7 +175,7 @@ def page(L):
       <p class="adm-close__seats" data-reveal>Quedan <b data-seats="{L["form"]}"></b> vacantes para 2027 · Cierre de matrícula: 28 de febrero</p>
       <div class="adm-close__ctas" data-reveal="pop">
         <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html?nivel={L["form"]}#solicitar">Solicitar vacante en {L["name"]} <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-        <a class="adm-close__wa" href="https://wa.me/51994384050?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20{L["form"]}%202027." target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>Consultar por WhatsApp</a>
+        <a class="adm-close__wa" href="https://wa.me/51944795791?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20{L["form"]}%202027." target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>Consultar por WhatsApp</a>
       </div>
     </div>
   </section>

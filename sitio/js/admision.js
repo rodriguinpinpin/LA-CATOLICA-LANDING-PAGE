@@ -10,7 +10,7 @@
     Secundaria: ['1.º año', '2.º año', '3.º año', '4.º año', '5.º año']
   };
   var LEVEL_START = { Kinder: 3, Primaria: 6, Secundaria: 12 };
-  var WA = 'https://wa.me/51994384050';
+  var WA = 'https://wa.me/51944795791';
 
   function gradeForAge(age) {
     if (typeof age !== 'number' || age !== Math.floor(age)) return null;

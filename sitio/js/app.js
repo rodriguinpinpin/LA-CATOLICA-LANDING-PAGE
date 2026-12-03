@@ -743,7 +743,7 @@
       if (bad.length) { form.elements[bad[0]].focus(); return; }
       var f = form.elements;
       var text = LCAdm.waText({ nombre: f.nombre.value.trim(), telefono: f.telefono.value.trim(), nivel: f.nivel.value, grado: f.grado.value });
-      $('.lead-form__status', form).textContent = 'Abrimos WhatsApp con su mensaje. Si no se abrió, escríbanos al 994 384 050.';
+      $('.lead-form__status', form).textContent = 'Abrimos WhatsApp con su mensaje. Si no se abrió, escríbanos al 944 795 791.';
       window.open(LCAdm.WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
   }
