@@ -280,7 +280,6 @@
   if (pin && full()) {
     var cards = $$('.stack__card', pin), dots = $$('.pin__dots span', pin), n = cards.length;
     register(pin, function () {
-      if (innerWidth < 768) { cards.forEach(function (c) { c.style.transform = ''; c.style.visibility = ''; }); return; }
       var seg = clamp(sectionProgress(pin) * 1.3 - 0.12, 0, 1) * (n - 1);
       cards.forEach(function (c, k) {
         var t = k === 0 ? 1 : clamp(seg - (k - 1), 0, 1);

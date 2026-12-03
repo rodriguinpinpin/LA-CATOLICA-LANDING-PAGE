@@ -316,8 +316,25 @@ html:not(.first-visit) .curtain__bar { display: none; }
 /* Pilares: tarjetas que se apilan con el scroll */
 .pin { position: relative; }
 @media (min-width: 768px) { .motion-full .pin { height: 320vh; } }
-@media (max-width: 767px) { .motion-full .pin { height: 240vh; } .motion-full .stack { height: min(440px, 58svh); } }
+/* Celular: las tarjetas también se apilan; encabezado más compacto para que todo quepa en la pantalla */
+@media (max-width: 767px) {
+  .motion-full .pin { height: 300vh; }
+  .motion-full .pin__grid { gap: var(--space-6); }
+  .motion-full .pin .lead { font-size: 16px; line-height: 1.5; }
+  .motion-full .pin__dots { margin-top: var(--space-4); }
+  .motion-full .pin .link-arrow { display: none; }
+  .motion-full .pin .pin__sticky { align-items: flex-start; padding-top: 68px; }
+  .motion-full .stack { display: block; height: min(320px, 42svh); }
+  .motion-full .stack__card { position: absolute; inset: 0; will-change: transform; }
+  .motion-full .stack__card p { font-size: 15px; line-height: 1.55; }
+}
 .pin__sticky { position: relative; overflow: clip; }
+/* Tablet vertical: el bloque arriba para que las tarjetas no queden bajo el botón de WhatsApp */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .motion-full .pin .pin__sticky { align-items: flex-start; padding-top: 88px; }
+  .motion-full .pin .stack { height: min(420px, 42svh); }
+}
+
 .motion-full .pin__sticky { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; overflow: hidden; }
 .pin__grid { display: grid; gap: var(--space-12); align-items: center; position: relative; z-index: 1; }
 @media (min-width: 1024px) { .pin__grid { grid-template-columns: .9fr 1.1fr; } }
