@@ -22,10 +22,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
-  <link rel="stylesheet" href="css/tokens.css?v=13">
-  <link rel="stylesheet" href="css/bundle.css?v=13">
-  <link rel="stylesheet" href="css/site.css?v=13">
-  <link rel="stylesheet" href="css/admision.css?v=13">
+  <link rel="stylesheet" href="css/tokens.css?v=14">
+  <link rel="stylesheet" href="css/bundle.css?v=14">
+  <link rel="stylesheet" href="css/site.css?v=14">
+  <link rel="stylesheet" href="css/admision.css?v=14">
   <script>
     /* Preferencia de movimiento: guardada por el visitante > sistema operativo. ?motion=on fuerza animaciones. */
     (function (h) {
@@ -39,9 +39,9 @@
       setTimeout(function () { h.classList.add('is-ready'); }, 4000);
     })(document.documentElement);
   </script>
-  <script src="js/data.js?v=13" defer></script>
-  <script src="js/admision.js?v=13" defer></script>
-  <script src="js/app.js?v=13" defer></script>
+  <script src="js/data.js?v=14" defer></script>
+  <script src="js/admision.js?v=14" defer></script>
+  <script src="js/app.js?v=14" defer></script>
 <!-- @end head -->
 </head>
 <body data-page="inicio" id="top">
@@ -68,7 +68,6 @@
           <a href="tel:+51994384050"><i class="ph-fill ph-phone" aria-hidden="true"></i>994 384 050</a>
           <a href="https://www.facebook.com/ieplacatolicape" target="_blank" rel="noopener" aria-label="Facebook @ieplacatolicape"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a>
           <a href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener" aria-label="Instagram @ieplacatolicape"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i></a>
-          <button class="motion-toggle" type="button" aria-pressed="true" title="Activar o reducir las animaciones"><i class="ph-fill ph-sparkle" aria-hidden="true"></i><span>Animaciones</span><span class="motion-toggle__state">sí</span></button>
         </div>
       </div>
     </div>
@@ -140,68 +139,22 @@
 
 <main id="contenido">
 
-  <!-- 1. Hero: slider con tarjetas que se expanden -->
-  <section class="hs" data-slider aria-roledescription="carrusel" aria-label="Presentación del colegio">
-    <div class="hs__bg"></div>
+  <!-- 1. Portada fija: Matrículas 2027 -->
+  <section class="hs hs--static" aria-label="Matrículas 2027">
+    <div class="hs__bg"><div class="hs__layer"><img src="assets/img/hero-kinder.webp" alt="Niñas y niños de Kinder de La Católica saludando" fetchpriority="high" decoding="async"></div></div>
     <div class="hs__veil" aria-hidden="true"></div>
     <div class="hs__pattern" aria-hidden="true"></div>
     <div class="container hs__inner">
       <div class="hs__texts">
-        <article class="hs__slide is-active" data-img="assets/img/hero-primaria.webp" data-label="Admisión 2027" aria-roledescription="diapositiva" aria-label="1 de 5">
-          <p class="eyebrow eyebrow--gold hs__fade" style="--fd:120ms"><span class="pulse-dot" aria-hidden="true"></span> Admisión 2027 · Vacantes limitadas</p>
-          <h1 class="hs__title hs__title--long" data-hs-split>Asegure hoy el lugar de su hijo en <em>La Católica</em></h1>
-          <p class="hs__text hs__fade" style="--fd:620ms">Fe, valores y aprendizaje personalizado de Kinder a Secundaria. Quedan <b data-seats-total>39</b> vacantes para 2027.</p>
+        <article class="hs__slide is-active">
+          <p class="eyebrow eyebrow--gold hs__fade" style="--fd:120ms"><span class="pulse-dot" aria-hidden="true"></span> Kinder · Primaria · Secundaria</p>
+          <h1 class="hs__title hs__title--mat" data-hs-split>Matrículas <em>2027</em></h1>
+          <p class="hs__text hs__fade" style="--fd:620ms">Asegure hoy el lugar de su hijo en “La Católica”. Quedan <b data-seats-total>39</b> vacantes y la matrícula cierra el 28 de febrero.</p>
           <div class="hs__ctas hs__fade" style="--fd:760ms">
             <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
             <a class="btn btn--ghost magnetic" href="#edad">¿Qué grado le corresponde?</a>
           </div>
         </article>
-        <article class="hs__slide" data-img="assets/img/capilla.webp" data-label="Visita guiada" aria-roledescription="diapositiva" aria-label="2 de 5">
-          <p class="eyebrow eyebrow--gold hs__fade" style="--fd:120ms">Visitas guiadas · Lunes a sábado</p>
-          <p class="hs__title hs__title--long" data-hs-split>Conozca el colegio <em>antes de matricular</em></p>
-          <p class="hs__text hs__fade" style="--fd:620ms">Recorra aulas, laboratorios y patios con nuestra coordinadora de admisión. Sin costo y sin compromiso.</p>
-          <div class="hs__ctas hs__fade" style="--fd:760ms">
-            <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-            <a class="btn btn--ghost magnetic" href="https://wa.me/51994384050?text=Hola%2C%20deseo%20agendar%20una%20visita%20guiada%20a%20%E2%80%9CLa%20Cat%C3%B3lica%E2%80%9D." target="_blank" rel="noopener"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i> Agendar visita</a>
-          </div>
-        </article>
-        <article class="hs__slide" data-img="assets/img/hero-kinder.webp" data-label="Kinder" aria-roledescription="diapositiva" aria-label="3 de 5">
-          <p class="eyebrow eyebrow--gold hs__fade" style="--fd:120ms">Kinder · Kinder I, II y III</p>
-          <p class="hs__title" data-hs-split>Curiosos e <em>inquisitivos</em></p>
-          <p class="hs__text hs__fade" style="--fd:560ms">Interés por descubrir el mundo, formulando preguntas y explorando a través del juego y la observación.</p>
-          <div class="hs__ctas hs__fade" style="--fd:700ms">
-            <a class="btn btn--ghost magnetic" href="kinder.html">Conocer Kinder <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-            <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html?nivel=Kinder#solicitar">Solicitar vacante</a>
-          </div>
-        </article>
-        <article class="hs__slide" data-img="assets/img/hero-primaria.webp" data-label="Primaria" aria-roledescription="diapositiva" aria-label="4 de 5">
-          <p class="eyebrow eyebrow--gold hs__fade" style="--fd:120ms">Primaria · 1.º a 6.º grado</p>
-          <p class="hs__title" data-hs-split>Aprendices <em>autónomos</em> y reflexivos</p>
-          <p class="hs__text hs__fade" style="--fd:560ms">Capacidad para planificar y evaluar su propio aprendizaje, desarrollando hábitos de estudio.</p>
-          <div class="hs__ctas hs__fade" style="--fd:700ms">
-            <a class="btn btn--ghost magnetic" href="primaria.html">Conocer Primaria <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-            <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html?nivel=Primaria#solicitar">Solicitar vacante</a>
-          </div>
-        </article>
-        <article class="hs__slide" data-img="assets/img/hero-secundaria.webp" data-label="Secundaria" aria-roledescription="diapositiva" aria-label="5 de 5">
-          <p class="eyebrow eyebrow--gold hs__fade" style="--fd:120ms">Secundaria · 1.º a 5.º año</p>
-          <p class="hs__title" data-hs-split>Pensadores <em>críticos</em> y analíticos</p>
-          <p class="hs__text hs__fade" style="--fd:560ms">Capacidad para analizar y evaluar información de manera crítica, aplicando pensamiento científico.</p>
-          <div class="hs__ctas hs__fade" style="--fd:700ms">
-            <a class="btn btn--ghost magnetic" href="secundaria.html">Conocer Secundaria <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-            <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html?nivel=Secundaria#solicitar">Solicitar vacante</a>
-          </div>
-        </article>
-      </div>
-      <div class="hs__bottom">
-        <div class="hs__controls">
-          <button class="hs__arrow hs__prev" type="button" aria-label="Diapositiva anterior"><i class="ph-fill ph-caret-left" aria-hidden="true"></i></button>
-          <button class="hs__arrow hs__next" type="button" aria-label="Diapositiva siguiente"><i class="ph-fill ph-caret-right" aria-hidden="true"></i></button>
-          <div class="hs__count" aria-hidden="true"><span class="hs__count-n"><span>01</span></span><small>/ 05</small></div>
-          <div class="hs__progress" aria-hidden="true"><span></span></div>
-          <div class="hs__dots"></div>
-        </div>
-        <div class="hs__rail" aria-label="Siguientes diapositivas"></div>
       </div>
     </div>
     <span class="hs__scroll" aria-hidden="true">Desliza</span>
@@ -390,89 +343,65 @@
     </div>
   </section>
 
-  <!-- 7. Reels del Instagram del colegio: carrusel 3D; el del centro se reproduce solo (js/admision.js) -->
+  <!-- 7. Reels del Instagram del colegio: carrusel 3D; el del centro carga el reproductor oficial de Instagram (js/admision.js) -->
   <section class="sec reels-sec on-dark" aria-labelledby="t-reels">
     <div class="container reels__head">
       <div>
         <p class="eyebrow eyebrow--gold" data-reveal><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i> @ieplacatolicape</p>
         <h2 class="h-sec" id="t-reels" data-split>Así se vive <em>La Católica</em></h2>
-        <p class="lead" data-reveal>Nuestro día a día en reels: ferias, visitas, concursos y celebraciones.</p>
+        <p class="lead" data-reveal>Nuestro día a día en reels: ferias, visitas, concursos y celebraciones. Toque ▶ para verlos.</p>
       </div>
       <a class="btn btn--ig magnetic" href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener" data-reveal><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i> Seguir en Instagram</a>
     </div>
     <div class="cf" data-coverflow aria-roledescription="carrusel" aria-label="Reels de La Católica" tabindex="0">
       <div class="cf__stage">
-        <article class="cf__card" aria-roledescription="diapositiva" aria-label="1 de 6: Semana del Niño">
-          <video muted playsinline preload="none" poster="assets/video/reels/DgEAfEXNUUM.jpg" data-src="assets/video/reels/DgEAfEXNUUM.mp4"></video>
+        <article class="cf__card" data-reel="DgEAfEXNUUM" aria-roledescription="diapositiva" aria-label="1 de 6: Semana del Niño">
+          <img class="cf__poster" src="assets/video/reels/DgEAfEXNUUM.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cf__ig"></div>
           <span class="cf__shade" aria-hidden="true"></span>
           <span class="cf__tag"><i class="ph-fill ph-graduation-cap" aria-hidden="true"></i> Kinder</span>
           <h3 class="cf__title">Semana del Niño</h3>
-          <div class="cf__ctrl">
-            <button class="cf__btn" type="button" data-cf="play" aria-label="Pausar"><i class="ph-fill ph-pause" aria-hidden="true"></i></button>
-            <button class="cf__btn" type="button" data-cf="mute" aria-label="Activar sonido"><i class="ph-fill ph-speaker-slash" aria-hidden="true"></i></button>
-            <a class="cf__btn" href="https://www.instagram.com/reel/DgEAfEXNUUM/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
-          </div>
-          <span class="cf__bar" aria-hidden="true"><span></span></span>
+          <a class="cf__btn cf__open" href="https://www.instagram.com/reel/DgEAfEXNUUM/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
         </article>
-        <article class="cf__card" aria-roledescription="diapositiva" aria-label="2 de 6: Pequeños pasos, gran futuro">
-          <video muted playsinline preload="none" poster="assets/video/reels/DgIajZuh-uC.jpg" data-src="assets/video/reels/DgIajZuh-uC.mp4"></video>
+        <article class="cf__card" data-reel="DgIajZuh-uC" aria-roledescription="diapositiva" aria-label="2 de 6: Pequeños pasos, gran futuro">
+          <img class="cf__poster" src="assets/video/reels/DgIajZuh-uC.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cf__ig"></div>
           <span class="cf__shade" aria-hidden="true"></span>
           <span class="cf__tag"><i class="ph-fill ph-graduation-cap" aria-hidden="true"></i> Kinder</span>
           <h3 class="cf__title">Pequeños pasos, gran futuro</h3>
-          <div class="cf__ctrl">
-            <button class="cf__btn" type="button" data-cf="play" aria-label="Pausar"><i class="ph-fill ph-pause" aria-hidden="true"></i></button>
-            <button class="cf__btn" type="button" data-cf="mute" aria-label="Activar sonido"><i class="ph-fill ph-speaker-slash" aria-hidden="true"></i></button>
-            <a class="cf__btn" href="https://www.instagram.com/reel/DgIajZuh-uC/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
-          </div>
-          <span class="cf__bar" aria-hidden="true"><span></span></span>
+          <a class="cf__btn cf__open" href="https://www.instagram.com/reel/DgIajZuh-uC/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
         </article>
-        <article class="cf__card" aria-roledescription="diapositiva" aria-label="3 de 6: Visita a la universidad">
-          <video muted playsinline preload="none" poster="assets/video/reels/DgLS4A-pqmI.jpg" data-src="assets/video/reels/DgLS4A-pqmI.mp4"></video>
+        <article class="cf__card" data-reel="DgLS4A-pqmI" aria-roledescription="diapositiva" aria-label="3 de 6: Visita a la universidad">
+          <img class="cf__poster" src="assets/video/reels/DgLS4A-pqmI.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cf__ig"></div>
           <span class="cf__shade" aria-hidden="true"></span>
           <span class="cf__tag"><i class="ph-fill ph-graduation-cap" aria-hidden="true"></i> Primaria</span>
           <h3 class="cf__title">Visita a la universidad</h3>
-          <div class="cf__ctrl">
-            <button class="cf__btn" type="button" data-cf="play" aria-label="Pausar"><i class="ph-fill ph-pause" aria-hidden="true"></i></button>
-            <button class="cf__btn" type="button" data-cf="mute" aria-label="Activar sonido"><i class="ph-fill ph-speaker-slash" aria-hidden="true"></i></button>
-            <a class="cf__btn" href="https://www.instagram.com/reel/DgLS4A-pqmI/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
-          </div>
-          <span class="cf__bar" aria-hidden="true"><span></span></span>
+          <a class="cf__btn cf__open" href="https://www.instagram.com/reel/DgLS4A-pqmI/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
         </article>
-        <article class="cf__card" aria-roledescription="diapositiva" aria-label="4 de 6: Elecciones escolares">
-          <video muted playsinline preload="none" poster="assets/video/reels/DgdRVywNems.jpg" data-src="assets/video/reels/DgdRVywNems.mp4"></video>
+        <article class="cf__card" data-reel="DgdRVywNems" aria-roledescription="diapositiva" aria-label="4 de 6: Elecciones escolares">
+          <img class="cf__poster" src="assets/video/reels/DgdRVywNems.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cf__ig"></div>
           <span class="cf__shade" aria-hidden="true"></span>
           <span class="cf__tag"><i class="ph-fill ph-graduation-cap" aria-hidden="true"></i> Primaria y Secundaria</span>
           <h3 class="cf__title">Elecciones escolares</h3>
-          <div class="cf__ctrl">
-            <button class="cf__btn" type="button" data-cf="play" aria-label="Pausar"><i class="ph-fill ph-pause" aria-hidden="true"></i></button>
-            <button class="cf__btn" type="button" data-cf="mute" aria-label="Activar sonido"><i class="ph-fill ph-speaker-slash" aria-hidden="true"></i></button>
-            <a class="cf__btn" href="https://www.instagram.com/reel/DgdRVywNems/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
-          </div>
-          <span class="cf__bar" aria-hidden="true"><span></span></span>
+          <a class="cf__btn cf__open" href="https://www.instagram.com/reel/DgdRVywNems/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
         </article>
-        <article class="cf__card" aria-roledescription="diapositiva" aria-label="5 de 6: Feria Vocacional">
-          <video muted playsinline preload="none" poster="assets/video/reels/DfdAHijM440.jpg" data-src="assets/video/reels/DfdAHijM440.mp4"></video>
+        <article class="cf__card" data-reel="DfdAHijM440" aria-roledescription="diapositiva" aria-label="5 de 6: Feria Vocacional">
+          <img class="cf__poster" src="assets/video/reels/DfdAHijM440.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cf__ig"></div>
           <span class="cf__shade" aria-hidden="true"></span>
           <span class="cf__tag"><i class="ph-fill ph-graduation-cap" aria-hidden="true"></i> Secundaria</span>
           <h3 class="cf__title">Feria Vocacional</h3>
-          <div class="cf__ctrl">
-            <button class="cf__btn" type="button" data-cf="play" aria-label="Pausar"><i class="ph-fill ph-pause" aria-hidden="true"></i></button>
-            <button class="cf__btn" type="button" data-cf="mute" aria-label="Activar sonido"><i class="ph-fill ph-speaker-slash" aria-hidden="true"></i></button>
-            <a class="cf__btn" href="https://www.instagram.com/reel/DfdAHijM440/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
-          </div>
-          <span class="cf__bar" aria-hidden="true"><span></span></span>
+          <a class="cf__btn cf__open" href="https://www.instagram.com/reel/DfdAHijM440/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
         </article>
-        <article class="cf__card" aria-roledescription="diapositiva" aria-label="6 de 6: Dramatización literaria">
-          <video muted playsinline preload="none" poster="assets/video/reels/Df0YpZHBeAL.jpg" data-src="assets/video/reels/Df0YpZHBeAL.mp4"></video>
+        <article class="cf__card" data-reel="Df0YpZHBeAL" aria-roledescription="diapositiva" aria-label="6 de 6: Dramatización literaria">
+          <img class="cf__poster" src="assets/video/reels/Df0YpZHBeAL.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cf__ig"></div>
           <span class="cf__shade" aria-hidden="true"></span>
           <span class="cf__tag"><i class="ph-fill ph-graduation-cap" aria-hidden="true"></i> Primaria</span>
           <h3 class="cf__title">Dramatización literaria</h3>
-          <div class="cf__ctrl">
-            <button class="cf__btn" type="button" data-cf="play" aria-label="Pausar"><i class="ph-fill ph-pause" aria-hidden="true"></i></button>
-            <button class="cf__btn" type="button" data-cf="mute" aria-label="Activar sonido"><i class="ph-fill ph-speaker-slash" aria-hidden="true"></i></button>
-            <a class="cf__btn" href="https://www.instagram.com/reel/Df0YpZHBeAL/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
-          </div>
-          <span class="cf__bar" aria-hidden="true"><span></span></span>
+          <a class="cf__btn cf__open" href="https://www.instagram.com/reel/Df0YpZHBeAL/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
         </article>
       </div>
       <div class="cf__nav">
@@ -615,8 +544,21 @@
   <!-- Botón fijo “Solicitar vacante” (solo celular; lógica en js/admision.js) -->
   <div class="adm-bar" aria-label="Admisión 2027">
     <a class="btn btn--gold btn--xl btn--shine adm-bar__cta" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-    <a class="adm-bar__wa" href="https://wa.me/51994384050?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20la%20Admisi%C3%B3n%202027." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i></a>
   </div>
+
+  <!-- WhatsApp fijo (abajo a la izquierda) -->
+  <a class="wa-fab" href="https://wa.me/51994384050?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20las%20Matr%C3%ADculas%202027%20en%20%E2%80%9CLa%20Cat%C3%B3lica%E2%80%9D." target="_blank" rel="noopener" aria-label="Escríbanos por WhatsApp"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><span class="wa-fab__txt">¿Dudas? Escríbanos</span></a>
+
+  <!-- Anuncio pequeño que aparece cada cierto tiempo (lógica en js/admision.js) -->
+  <aside class="adm-toast" aria-label="Anuncio Matrículas 2027" hidden>
+    <img class="adm-toast__img" src="assets/img/hero-secundaria.webp" alt="" loading="lazy">
+    <div class="adm-toast__body">
+      <p class="adm-toast__k"><span class="pulse-dot" aria-hidden="true"></span> Matrículas 2027</p>
+      <p class="adm-toast__t" data-toast-text>Quedan pocas vacantes.</p>
+      <a class="adm-toast__a" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <button class="adm-toast__x" type="button" aria-label="Cerrar anuncio"><i class="ph-fill ph-x" aria-hidden="true"></i></button>
+  </aside>
 <!-- @end popup -->
 </body>
 </html>

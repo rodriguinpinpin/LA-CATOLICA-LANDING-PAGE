@@ -24,5 +24,18 @@
   <!-- Botón fijo “Solicitar vacante” (solo celular; lógica en js/admision.js) -->
   <div class="adm-bar" aria-label="Admisión 2027">
     <a class="btn btn--gold btn--xl btn--shine adm-bar__cta" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-    <a class="adm-bar__wa" href="https://wa.me/51994384050?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20la%20Admisi%C3%B3n%202027." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i></a>
   </div>
+
+  <!-- WhatsApp fijo (abajo a la izquierda) -->
+  <a class="wa-fab" href="https://wa.me/51994384050?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20las%20Matr%C3%ADculas%202027%20en%20%E2%80%9CLa%20Cat%C3%B3lica%E2%80%9D." target="_blank" rel="noopener" aria-label="Escríbanos por WhatsApp"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><span class="wa-fab__txt">¿Dudas? Escríbanos</span></a>
+
+  <!-- Anuncio pequeño que aparece cada cierto tiempo (lógica en js/admision.js) -->
+  <aside class="adm-toast" aria-label="Anuncio Matrículas 2027" hidden>
+    <img class="adm-toast__img" src="assets/img/hero-secundaria.webp" alt="" loading="lazy">
+    <div class="adm-toast__body">
+      <p class="adm-toast__k"><span class="pulse-dot" aria-hidden="true"></span> Matrículas 2027</p>
+      <p class="adm-toast__t" data-toast-text>Quedan pocas vacantes.</p>
+      <a class="adm-toast__a" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <button class="adm-toast__x" type="button" aria-label="Cerrar anuncio"><i class="ph-fill ph-x" aria-hidden="true"></i></button>
+  </aside>

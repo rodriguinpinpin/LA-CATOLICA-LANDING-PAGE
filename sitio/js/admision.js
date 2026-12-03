@@ -233,20 +233,40 @@
     $$('[data-days-left]').forEach(function (el) { el.textContent = d; el.setAttribute('data-count', d); });
   }
 
-  /* ---------- Reels: carrusel 3D; el del centro se reproduce y al terminar pasa al siguiente ---------- */
+  /* ---------- Reels: carrusel 3D; el del centro carga el reproductor oficial de Instagram ---------- */
   function initReels() {
     var cf = $('[data-coverflow]');
     if (!cf) return;
-    var cards = $$('.cf__card', cf), n = cards.length, active = 0, muted = true, paused = false, visible = false;
+    var cards = $$('.cf__card', cf), n = cards.length, active = 0, visible = false;
     var dots = $('.cf__dots', cf);
     cards.forEach(function (c, i) {
       var d = document.createElement('span'); dots.appendChild(d);
       c.addEventListener('click', function (e) { if (i !== active && !e.target.closest('.cf__btn')) go(i); });
-      var v = $('video', c);
-      v.addEventListener('ended', function () { if (i === active) go(active + 1); });
-      v.addEventListener('timeupdate', function () { if (v.duration) $('.cf__bar span', c).style.transform = 'scaleX(' + (v.currentTime / v.duration).toFixed(3) + ')'; });
     });
     function offset(i) { var o = i - active; if (o > n / 2) o -= n; if (o < -n / 2) o += n; return o; }
+    // El reproductor de Instagram muestra el reel 9:16 dentro de un cuadro 4:5 con una cabecera de 54 px:
+    // se agranda el iframe y se recorta para que solo se vea el video
+    function sizeFrame(c) {
+      var f = $('iframe', c); if (!f) return;
+      var w = c.offsetWidth, fw = w * 1.4222;
+      f.style.width = fw + 'px'; f.style.left = (-(fw - w) / 2) + 'px';
+      f.style.height = (54 + fw * 1.25 + 2) + 'px';
+    }
+    function load() {
+      cards.forEach(function (c, i) {
+        var box = $('.cf__ig', c), f = $('iframe', box);
+        if (i === active && visible) {
+          if (!f) {
+            f = document.createElement('iframe');
+            f.src = 'https://www.instagram.com/reel/' + c.getAttribute('data-reel') + '/embed/';
+            f.title = c.querySelector('.cf__title').textContent + ' (reel de Instagram)';
+            f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.setAttribute('scrolling', 'no');
+            f.addEventListener('load', function () { c.classList.add('is-loaded'); });
+            box.appendChild(f); sizeFrame(c);
+          }
+        } else if (f) { box.removeChild(f); c.classList.remove('is-loaded'); }
+      });
+    }
     function layout() {
       var w = cards[0].offsetWidth, step = Math.min(w * 0.62, innerWidth * 0.3);
       cards.forEach(function (c, i) {
@@ -258,37 +278,20 @@
         c.classList.toggle('is-active', o === 0);
         c.classList.toggle('is-far', a > 2);
         c.setAttribute('aria-hidden', o === 0 ? 'false' : 'true');
-        $$('button, a', c).forEach(function (el) { el.tabIndex = o === 0 ? 0 : -1; });
+        $$('a, iframe', c).forEach(function (el) { el.tabIndex = o === 0 ? 0 : -1; });
+        sizeFrame(c);
       });
       Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle('is-on', i === active); });
     }
-    function sync() {
-      cards.forEach(function (c, i) {
-        var v = $('video', c);
-        if (i === active && visible && !paused) {
-          if (!v.src) v.src = v.getAttribute('data-src');
-          v.muted = muted;
-          var p = v.play(); if (p && p.catch) p.catch(function () {});
-        } else { v.pause(); }
-        if (i !== active && v.currentTime) { v.currentTime = 0; $('.cf__bar span', c).style.transform = 'scaleX(0)'; }
-        var pb = $('[data-cf="play"]', c), mb = $('[data-cf="mute"]', c);
-        pb.innerHTML = '<i class="ph-fill ' + (paused ? 'ph-play' : 'ph-pause') + '" aria-hidden="true"></i>'; pb.setAttribute('aria-label', paused ? 'Reproducir' : 'Pausar');
-        mb.innerHTML = '<i class="ph-fill ' + (muted ? 'ph-speaker-slash' : 'ph-speaker-high') + '" aria-hidden="true"></i>'; mb.setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar');
-      });
-    }
-    function go(i) { active = (i % n + n) % n; paused = false; layout(); sync(); }
-    cf.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-cf]'), g = e.target.closest('[data-cf-go]');
-      if (g) go(active + (+g.getAttribute('data-cf-go')));
-      if (!b) return;
-      if (b.getAttribute('data-cf') === 'play') paused = !paused; else muted = !muted;
-      sync();
-    });
+    var t = null;
+    function go(i) { active = (i % n + n) % n; layout(); clearTimeout(t); t = setTimeout(load, 450); }
+    cf.addEventListener('click', function (e) { var g = e.target.closest('[data-cf-go]'); if (g) go(active + (+g.getAttribute('data-cf-go'))); });
     cf.addEventListener('keydown', function (e) {
+      if (e.target.tagName === 'IFRAME') return;
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
     });
-    // Deslizar con el dedo
+    // Deslizar con el dedo (fuera del video)
     var sx = null, sy = 0;
     cf.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
     cf.addEventListener('touchend', function (e) {
@@ -296,18 +299,49 @@
       var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(active + (dx < 0 ? 1 : -1));
     }, { passive: true });
-    // Solo se reproduce mientras el carrusel está a la vista
+    // El reproductor solo se carga cuando el carrusel se acerca a la pantalla
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(cf);
+      new IntersectionObserver(function (en) { if (en[0].isIntersecting && !visible) { visible = true; load(); } }, { rootMargin: '300px 0px' }).observe(cf);
     } else { visible = true; }
-    if (html.classList.contains('motion-reduced')) paused = true;
     window.addEventListener('resize', layout);
-    layout(); sync();
+    layout(); load();
+  }
+
+  /* ---------- Anuncio pequeño "Matrículas 2027" que aparece cada cierto tiempo ---------- */
+  function initToast() {
+    var box = $('.adm-toast');
+    if (!box) return;
+    var txt = $('[data-toast-text]', box), k = 0, timer = null, hideT = null;
+    var seats = 0; Object.keys(DATA.seats || {}).forEach(function (s) { seats += DATA.seats[s]; });
+    var msgs = [
+      'Quedan solo <b>' + seats + '</b> vacantes para Kinder, Primaria y Secundaria.',
+      'Faltan <b>' + (DATA.closeDate ? LCAdm.daysUntil(DATA.closeDate, new Date()) : '') + ' días</b> para el cierre de matrícula.',
+      'Agende una <b>visita guiada</b> y conozca el colegio con su hijo.'
+    ];
+    function blocked() {
+      return html.classList.contains('adm-pop-open') || document.body.classList.contains('menu-open') ||
+        ($('#solicitar') && (function (r) { return r.top < innerHeight && r.bottom > 0; })($('#solicitar').getBoundingClientRect()));
+    }
+    function show() {
+      if (blocked()) { schedule(15000); return; }
+      txt.innerHTML = msgs[k++ % msgs.length];
+      box.hidden = false;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('is-in'); }); });
+      clearTimeout(hideT); hideT = setTimeout(hide, 9000);
+      schedule(45000);
+    }
+    function hide() { box.classList.remove('is-in'); setTimeout(function () { if (!box.classList.contains('is-in')) box.hidden = true; }, 500); }
+    function schedule(ms) { clearTimeout(timer); timer = setTimeout(show, ms); }
+    $('.adm-toast__x', box).addEventListener('click', function () { hide(); schedule(90000); });
+    box.addEventListener('pointerenter', function () { clearTimeout(hideT); });
+    box.addEventListener('pointerleave', function () { clearTimeout(hideT); hideT = setTimeout(hide, 4000); });
+    schedule(document.body.getAttribute('data-page') === 'inicio' ? 18000 : 12000);
   }
 
   fillSeats();
   fillCountdown();
   initReels();
+  initToast();
   renderFaq();
   renderCalendar();
   initAgePicker();

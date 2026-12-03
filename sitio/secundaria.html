@@ -21,10 +21,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
-  <link rel="stylesheet" href="css/tokens.css?v=13">
-  <link rel="stylesheet" href="css/bundle.css?v=13">
-  <link rel="stylesheet" href="css/site.css?v=13">
-  <link rel="stylesheet" href="css/admision.css?v=13">
+  <link rel="stylesheet" href="css/tokens.css?v=14">
+  <link rel="stylesheet" href="css/bundle.css?v=14">
+  <link rel="stylesheet" href="css/site.css?v=14">
+  <link rel="stylesheet" href="css/admision.css?v=14">
   <script>
     /* Preferencia de movimiento: guardada por el visitante > sistema operativo. ?motion=on fuerza animaciones. */
     (function (h) {
@@ -38,9 +38,9 @@
       setTimeout(function () { h.classList.add('is-ready'); }, 4000);
     })(document.documentElement);
   </script>
-  <script src="js/data.js?v=13" defer></script>
-  <script src="js/admision.js?v=13" defer></script>
-  <script src="js/app.js?v=13" defer></script>
+  <script src="js/data.js?v=14" defer></script>
+  <script src="js/admision.js?v=14" defer></script>
+  <script src="js/app.js?v=14" defer></script>
 <!-- @end head -->
 </head>
 <body data-page="secundaria" data-level="secundaria" id="top">
@@ -67,7 +67,6 @@
           <a href="tel:+51994384050"><i class="ph-fill ph-phone" aria-hidden="true"></i>994 384 050</a>
           <a href="https://www.facebook.com/ieplacatolicape" target="_blank" rel="noopener" aria-label="Facebook @ieplacatolicape"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a>
           <a href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener" aria-label="Instagram @ieplacatolicape"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i></a>
-          <button class="motion-toggle" type="button" aria-pressed="true" title="Activar o reducir las animaciones"><i class="ph-fill ph-sparkle" aria-hidden="true"></i><span>Animaciones</span><span class="motion-toggle__state">sí</span></button>
         </div>
       </div>
     </div>
@@ -343,8 +342,21 @@
   <!-- Botón fijo “Solicitar vacante” (solo celular; lógica en js/admision.js) -->
   <div class="adm-bar" aria-label="Admisión 2027">
     <a class="btn btn--gold btn--xl btn--shine adm-bar__cta" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-    <a class="adm-bar__wa" href="https://wa.me/51994384050?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20la%20Admisi%C3%B3n%202027." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i></a>
   </div>
+
+  <!-- WhatsApp fijo (abajo a la izquierda) -->
+  <a class="wa-fab" href="https://wa.me/51994384050?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20las%20Matr%C3%ADculas%202027%20en%20%E2%80%9CLa%20Cat%C3%B3lica%E2%80%9D." target="_blank" rel="noopener" aria-label="Escríbanos por WhatsApp"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><span class="wa-fab__txt">¿Dudas? Escríbanos</span></a>
+
+  <!-- Anuncio pequeño que aparece cada cierto tiempo (lógica en js/admision.js) -->
+  <aside class="adm-toast" aria-label="Anuncio Matrículas 2027" hidden>
+    <img class="adm-toast__img" src="assets/img/hero-secundaria.webp" alt="" loading="lazy">
+    <div class="adm-toast__body">
+      <p class="adm-toast__k"><span class="pulse-dot" aria-hidden="true"></span> Matrículas 2027</p>
+      <p class="adm-toast__t" data-toast-text>Quedan pocas vacantes.</p>
+      <a class="adm-toast__a" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <button class="adm-toast__x" type="button" aria-label="Cerrar anuncio"><i class="ph-fill ph-x" aria-hidden="true"></i></button>
+  </aside>
 <!-- @end popup -->
 </body>
 </html>
