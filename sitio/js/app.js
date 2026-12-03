@@ -163,7 +163,7 @@
       revealIO.unobserve(el);
       if (el.hasAttribute('data-reveal')) {
         var d = parseInt(el.style.getPropertyValue('--d'), 10) || 0;
-        setTimeout(function () { el.removeAttribute('data-reveal'); }, (el.getAttribute('data-reveal') === 'clip' ? 1600 : 1000) + d);
+        setTimeout(function () { el.removeAttribute('data-reveal'); }, (/^(clip|wave|cascade)$/.test(el.getAttribute('data-reveal')) ? 1600 : 1000) + d);
       }
     });
   }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
@@ -266,9 +266,10 @@
       var s = parseFloat(el.getAttribute('data-speed')) || 0;
       var axis = el.getAttribute('data-axis') === 'x' ? 'x' : 'y';
       register(el, function () {
-        if (axis === 'y' && innerWidth < 768 && el.closest('.collage')) { el.style.transform = ''; return; }
+        // En celular el collage es una cuadrícula: parallax a la mitad de velocidad
+        var k = innerWidth < 768 && el.closest('.collage') ? 0.5 : 1;
         var r = el.getBoundingClientRect();
-        var d = (r.top + r.height / 2 - innerHeight / 2) * -s;
+        var d = (r.top + r.height / 2 - innerHeight / 2) * -s * k;
         el.style.transform = axis === 'x' ? 'translate3d(' + d.toFixed(1) + 'px,0,0)' : 'translate3d(0,' + d.toFixed(1) + 'px,0)';
       });
     });
@@ -285,7 +286,7 @@
         var t = k === 0 ? 1 : clamp(seg - (k - 1), 0, 1);
         var e = 1 - Math.pow(1 - t, 3);
         var above = clamp(seg - k, 0, n - 1 - k);
-        var off = (1 - e) * innerHeight - above * 26;
+        var off = (1 - e) * innerHeight - above * (innerWidth < 768 ? 14 : 26);
         c.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0) scale(' + (1 - above * 0.06).toFixed(3) + ')';
         c.style.visibility = t > 0 ? 'visible' : 'hidden';
       });
@@ -318,9 +319,12 @@
 
   /* Niveles: desplazamiento horizontal anclado */
   $$('[data-hscroll]').forEach(function (sec) {
-    var track = $('.hx__track', sec), dist = 0;
+    var track = $('.hx__track', sec), dist = 0, lastW = 0;
     function measure() {
-      var pinned = full() && innerWidth >= 768;
+      // En táctiles, la barra del navegador cambia innerHeight al bajar: solo se re-mide si cambia el ancho
+      if (!fine && dist && innerWidth === lastW) return;
+      lastW = innerWidth;
+      var pinned = full();
       sec.classList.toggle('is-pinned', pinned);
       var hint = $('.hx__hint', sec);
       if (hint) hint.lastChild.textContent = pinned ? 'Siga bajando para recorrerlos' : 'Deslice para ver los niveles';
@@ -331,9 +335,19 @@
       dist = Math.max(0, last.getBoundingClientRect().right + pad - innerWidth);
       sec.style.height = (dist + innerHeight) + 'px';
     }
+    var cards = $$('.lvl', sec);
     register(sec, function () {
       if (!dist) return;
       track.style.transform = 'translate3d(' + (-sectionProgress(sec) * dist).toFixed(1) + 'px,0,0)';
+      // Cada nivel crece y se ilumina al llegar al centro; su foto se desplaza en sentido contrario
+      cards.forEach(function (c) {
+        var r = c.getBoundingClientRect();
+        var d = clamp((r.left + r.width / 2 - innerWidth / 2) / innerWidth, -1, 1), a = Math.abs(d);
+        c.style.setProperty('--ls', (1 - a * 0.16).toFixed(3));
+        c.style.setProperty('--lo', (1 - a * 0.5).toFixed(3));
+        c.style.setProperty('--lp', (-d * 10).toFixed(2) + '%');
+        c.classList.toggle('is-center', a < 0.22);
+      });
     }, measure);
   });
 
@@ -456,7 +470,39 @@
     })(0);
   })();
 
-  /* ---------- Tilt 3D sutil y botones magnéticos ---------- */
+  /* ---------- Animaciones nuevas: zoom del inicio y testimonios que se deslizan ---------- */
+  if (full()) {
+    var hsSec = $('.hs'), hsBg = hsSec && $('.hs__bg', hsSec);
+    if (hsBg) register(hsSec, function () {
+      var p = clamp(window.scrollY / innerHeight, 0, 1);
+      hsBg.style.transform = 'scale(' + (1 + p * 0.12).toFixed(4) + ')';
+    });
+    var testi = $('.testi');
+    if (testi) {
+      var tcards = $$('.testi__card', testi);
+      register(testi, function () {
+        var r = testi.getBoundingClientRect();
+        var p = clamp((innerHeight - r.top) / (innerHeight * 0.9), 0, 1);
+        tcards.forEach(function (c, i) { c.style.transform = 'translate3d(' + ((1 - p) * 70 * (i + 1)).toFixed(1) + 'px,0,0)'; });
+      });
+    }
+  }
+  $$('[data-reveal="cascade"]').forEach(function (g) { Array.prototype.forEach.call(g.children, function (ch, i) { ch.style.setProperty('--ci', i); }); });
+
+  /* ---------- Inclinación de tarjetas en pantallas táctiles: ligada al scroll ---------- */
+  if (!fine && full()) {
+    $$('.lvl').forEach(function (card) {
+      register(card, function () {
+        var r = card.getBoundingClientRect();
+        var dx = clamp((r.left + r.width / 2 - innerWidth / 2) / innerWidth, -1, 1);
+        var dy = clamp((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1, 1);
+        card.style.setProperty('--ry', (-dx * 10).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', (dy * 6).toFixed(2) + 'deg');
+      });
+    });
+  }
+
+  /* ---------- Tilt 3D sutil, botones magnéticos ---------- */
   if (fine && full()) {
     $$('.lvl').forEach(function (card) {
       card.addEventListener('pointermove', function (e) {
@@ -664,19 +710,15 @@
   /* ---------- Formulario → WhatsApp ---------- */
   var form = $('#lead-form');
   if (form) {
-    var grades = {
-      Kinder: ['Kinder I', 'Kinder II', 'Kinder III'],
-      Primaria: ['1.º grado', '2.º grado', '3.º grado', '4.º grado', '5.º grado', '6.º grado'],
-      Secundaria: ['1.º año', '2.º año', '3.º año', '4.º año', '5.º año']
-    };
+    var grades = LCAdm.GRADES;
     var nivel = form.elements.nivel, grado = form.elements.grado;
     nivel.addEventListener('change', function () {
       var list = grades[nivel.value] || [];
       grado.innerHTML = '<option value="">' + (list.length ? 'Seleccione' : 'Primero elija el nivel') + '</option>' + list.map(function (x) { return '<option>' + x + '</option>'; }).join('');
       grado.disabled = !list.length;
     });
-    var pre = new URLSearchParams(location.search).get('nivel');
-    if (pre && grades[pre]) { nivel.value = pre; nivel.dispatchEvent(new Event('change')); }
+    var pre = LCAdm.parsePrefill(location.search);
+    if (pre.nivel) { nivel.value = pre.nivel; nivel.dispatchEvent(new Event('change')); grado.value = pre.grado; }
     var rules = {
       nombre: function (v) { return v.trim().length >= 3 ? '' : 'Ingrese el nombre completo del apoderado.'; },
       telefono: function (v) { return /^(\+?51)?\s?9\d{2}\s?\d{3}\s?\d{3}$/.test(v.trim()) ? '' : 'Ingrese un celular válido de 9 dígitos que empiece con 9.'; },
@@ -700,11 +742,9 @@
       var bad = Object.keys(rules).filter(function (n) { return !check(n, true); });
       if (bad.length) { form.elements[bad[0]].focus(); return; }
       var f = form.elements;
-      var lines = ['Hola, deseo solicitar una vacante en “La Católica”.', 'Apoderado: ' + f.nombre.value.trim(), 'Celular: ' + f.telefono.value.trim(), 'Nivel: ' + f.nivel.value + ' – ' + f.grado.value];
-      if (f.estudiante.value.trim()) lines.push('Estudiante: ' + f.estudiante.value.trim());
-      if (f.mensaje.value.trim()) lines.push('Mensaje: ' + f.mensaje.value.trim());
+      var text = LCAdm.waText({ nombre: f.nombre.value.trim(), telefono: f.telefono.value.trim(), nivel: f.nivel.value, grado: f.grado.value });
       $('.lead-form__status', form).textContent = 'Abrimos WhatsApp con su mensaje. Si no se abrió, escríbanos al 994 384 050.';
-      window.open('https://wa.me/51994384050?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      window.open(LCAdm.WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
   }
 

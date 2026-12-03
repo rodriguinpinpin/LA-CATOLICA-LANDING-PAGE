@@ -316,8 +316,9 @@ html:not(.first-visit) .curtain__bar { display: none; }
 /* Pilares: tarjetas que se apilan con el scroll */
 .pin { position: relative; }
 @media (min-width: 768px) { .motion-full .pin { height: 320vh; } }
+@media (max-width: 767px) { .motion-full .pin { height: 240vh; } .motion-full .stack { height: min(440px, 58svh); } }
 .pin__sticky { position: relative; overflow: clip; }
-@media (min-width: 768px) { .motion-full .pin__sticky { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; overflow: hidden; } }
+.motion-full .pin__sticky { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; overflow: hidden; }
 .pin__grid { display: grid; gap: var(--space-12); align-items: center; position: relative; z-index: 1; }
 @media (min-width: 1024px) { .pin__grid { grid-template-columns: .9fr 1.1fr; } }
 .pin__dots { display: flex; gap: 10px; margin-top: var(--space-8); }
@@ -398,7 +399,7 @@ html:not(.first-visit) .curtain__bar { display: none; }
 @media (max-width: 767px) {
   .collage { min-height: auto; display: block; padding: 80px 0; }
   .collage__imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px; margin-bottom: 24px; }
-  .collage__img { position: relative; inset: auto !important; width: auto !important; aspect-ratio: 4/3 !important; transform: none !important; }
+  .collage__img { position: relative; inset: auto !important; width: auto !important; aspect-ratio: 4/3 !important; }
   .collage__card { margin: 0 16px; }
 }
 
@@ -841,3 +842,38 @@ a, button, summary, label, [role="button"], [role="tab"] { touch-action: manipul
   .plan-table th, .plan-table td { padding: 6px 3px; }
   .plan-table td.subj { padding-left: 6px; }
 }
+/* ==================== Animaciones nuevas (Admisión 2027) — también en celular ==================== */
+/* Subrayado dorado que se traza bajo las palabras destacadas de los titulares */
+.js [data-split] em { background-image: linear-gradient(var(--gold-500), var(--gold-500)); background-repeat: no-repeat; background-position: 0 94%; background-size: 100% .09em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.js.motion-full [data-split] em { background-size: 0% .09em; transition: background-size 900ms var(--ease-out) 450ms; }
+.js.motion-full [data-split].is-in em { background-size: 100% .09em; }
+
+/* Fotos que aparecen con la silueta de la onda de la marca */
+.js.motion-full [data-reveal="wave"] { opacity: 1; transform: none; }
+.js.motion-full [data-reveal="wave"] > * { clip-path: polygon(0% 100%, 12% 100%, 26% 100%, 40% 100%, 55% 100%, 70% 100%, 85% 100%, 100% 100%, 100% 100%, 0% 100%); transition: clip-path 1100ms var(--ease-in-out); transition-delay: var(--d, 0ms); }
+.js.motion-full [data-reveal="wave"].is-in > * { clip-path: polygon(0% 6%, 12% 1%, 26% 0%, 40% 2%, 55% 5%, 70% 7%, 85% 6%, 100% 3%, 100% 100%, 0% 100%); }
+
+/* Botones que entran con un rebote suave */
+.js.motion-full [data-reveal="pop"] { transform: scale(.85); transition: opacity 400ms ease, transform 750ms cubic-bezier(.34, 1.56, .64, 1); transition-delay: var(--d, 0ms); }
+
+/* Elementos en cascada (chips de edad, etc.) */
+.js.motion-full [data-reveal="cascade"] { opacity: 1; transform: none; }
+.js.motion-full [data-reveal="cascade"] > * { opacity: 0; transform: translateY(18px) scale(.9); transition: opacity 400ms ease, transform 600ms var(--ease-out); transition-delay: calc(var(--ci, 0) * 35ms); }
+.js.motion-full [data-reveal="cascade"].is-in > * { opacity: 1; transform: none; }
+
+/* Zoom de la foto del inicio al bajar */
+.hs__bg { transform-origin: 50% 30%; will-change: transform; }
+
+/* Testimonios: entran deslizándose con el scroll */
+.testi__card { will-change: transform; }
+
+/* Niveles: zoom, brillo y foto en paralaje mientras se recorren (computadora y celular) */
+.motion-full .hx.is-pinned .lvl { transform: perspective(1000px) scale(var(--ls, 1)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); opacity: var(--lo, 1); transition: transform 260ms linear, opacity 260ms linear; }
+.motion-full .hx.is-pinned .lvl__img { inset: 0 -12%; transform: translate3d(var(--lp, 0%), 0, 0); }
+.motion-full .hx.is-pinned .lvl h3, .motion-full .hx.is-pinned .lvl p, .motion-full .hx.is-pinned .lvl__meta, .motion-full .hx.is-pinned .lvl__go { transform: translateY(24px); opacity: .55; transition: transform 600ms var(--ease-out), opacity 600ms ease; }
+.motion-full .hx.is-pinned .lvl p { transition-delay: 60ms; }
+.motion-full .hx.is-pinned .lvl__meta { transition-delay: 120ms; }
+.motion-full .hx.is-pinned .lvl__go { transition-delay: 180ms; }
+.motion-full .hx.is-pinned .lvl.is-center h3, .motion-full .hx.is-pinned .lvl.is-center p, .motion-full .hx.is-pinned .lvl.is-center .lvl__meta, .motion-full .hx.is-pinned .lvl.is-center .lvl__go { transform: none; opacity: 1; }
+.lvl__seats { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 7px 14px; border-radius: var(--radius-pill); background: var(--red-600); color: #fff; font: 600 13px/1 var(--font-sans); }
+.lvl__seats b { font-weight: 800; }

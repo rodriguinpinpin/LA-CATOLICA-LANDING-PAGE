@@ -1,0 +1,55 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const LCAdm = require('../sitio/js/admision.js');
+
+test('gradeForAge: Kinder desde 3 años', () => {
+  assert.deepEqual(LCAdm.gradeForAge(3), { level: 'Kinder', grade: 'Kinder I' });
+});
+test('gradeForAge: 6 años es 1.º de Primaria', () => {
+  assert.deepEqual(LCAdm.gradeForAge(6), { level: 'Primaria', grade: '1.º grado' });
+});
+test('gradeForAge: 11 años es 6.º de Primaria', () => {
+  assert.deepEqual(LCAdm.gradeForAge(11), { level: 'Primaria', grade: '6.º grado' });
+});
+test('gradeForAge: 12 años es 1.º de Secundaria', () => {
+  assert.deepEqual(LCAdm.gradeForAge(12), { level: 'Secundaria', grade: '1.º año' });
+});
+test('gradeForAge: 16 años es 5.º de Secundaria', () => {
+  assert.deepEqual(LCAdm.gradeForAge(16), { level: 'Secundaria', grade: '5.º año' });
+});
+test('gradeForAge: fuera de rango devuelve null', () => {
+  assert.equal(LCAdm.gradeForAge(2), null);
+  assert.equal(LCAdm.gradeForAge(17), null);
+  assert.equal(LCAdm.gradeForAge(NaN), null);
+});
+test('parsePrefill: nivel sin mayúsculas y grado por índice', () => {
+  assert.deepEqual(LCAdm.parsePrefill('?nivel=primaria&grado=2'), { nivel: 'Primaria', grado: '2.º grado' });
+});
+test('parsePrefill: valores inválidos quedan vacíos', () => {
+  assert.deepEqual(LCAdm.parsePrefill('?nivel=Otro&grado=9'), { nivel: '', grado: '' });
+});
+test('parsePrefill: grado fuera de la lista del nivel queda vacío', () => {
+  assert.deepEqual(LCAdm.parsePrefill('?nivel=Kinder&grado=7'), { nivel: 'Kinder', grado: '' });
+});
+test('parsePrefill: sin parámetros', () => {
+  assert.deepEqual(LCAdm.parsePrefill(''), { nivel: '', grado: '' });
+});
+test('formUrl arma el enlace al formulario', () => {
+  assert.equal(LCAdm.formUrl('Primaria', '2.º grado'), 'admision.html?nivel=Primaria&grado=2#solicitar');
+});
+test('waText incluye los datos y el año', () => {
+  const t = LCAdm.waText({ nombre: 'Ana Ruiz', telefono: '987654321', nivel: 'Kinder', grado: 'Kinder II' });
+  ['Ana Ruiz', '987654321', 'Kinder II', '2027'].forEach((s) => assert.ok(t.includes(s), s));
+});
+test('parsePrefill: escape % malformado no rompe y queda vacío', () => {
+  assert.deepEqual(LCAdm.parsePrefill('?nivel=%'), { nivel: '', grado: '' });
+  assert.deepEqual(LCAdm.parsePrefill('?nivel=Kinder&grado=%E0%A4%A'), { nivel: 'Kinder', grado: '' });
+});
+
+test('daysUntil: días completos que faltan hasta el cierre', () => {
+  assert.equal(LCAdm.daysUntil('2027-02-28', new Date(2026, 11, 2, 15, 30)), 88);
+});
+test('daysUntil: el mismo día es 0 y una fecha pasada también', () => {
+  assert.equal(LCAdm.daysUntil('2027-02-28', new Date(2027, 1, 28, 9)), 0);
+  assert.equal(LCAdm.daysUntil('2027-02-28', new Date(2027, 2, 5)), 0);
+});

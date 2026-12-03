@@ -26,3 +26,14 @@ python -m http.server 5510 --directory sitio
 - Si el sistema operativo pide “movimiento reducido”, el sitio usa solo fundidos suaves. `?motion=on` en la URL fuerza las animaciones en esa visita.
 - Requiere internet para Google Fonts, los íconos Phosphor (unpkg) y el mapa.
 - La versión anterior (una sola página) quedó en `../sitio-v1/`.
+
+## Admisión 2027 (enfoque de matrícula)
+- Acción principal en todo el sitio: **Solicitar vacante** → `admision.html#solicitar` (formulario que abre WhatsApp).
+- Pop-up “Admisión 2027” y botón fijo en celular: `_parciales/popup.html` + `js/admision.js` + `css/admision.css`.
+- Selector “¿Qué edad tiene su hijo?” (inicio) → formulario prellenado con `?nivel=Primaria&grado=3`.
+- Pruebas de la lógica: `node --test tests/`.
+
+### Datos de ejemplo
+Los cupos, fechas de admisión, testimonios y preguntas frecuentes de `window.LC_ADMISION` en `js/data.js`
+**son inventados para la presentación a la dirección**. Reemplácelos con datos reales antes de publicar;
+también las fechas del calendario académico 2027 de `admision.html` y de `tools/niveles.py`.
