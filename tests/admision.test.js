@@ -41,3 +41,7 @@ test('waText incluye los datos y el año', () => {
   const t = LCAdm.waText({ nombre: 'Ana Ruiz', telefono: '987654321', nivel: 'Kinder', grado: 'Kinder II' });
   ['Ana Ruiz', '987654321', 'Kinder II', '2027'].forEach((s) => assert.ok(t.includes(s), s));
 });
+test('parsePrefill: escape % malformado no rompe y queda vacío', () => {
+  assert.deepEqual(LCAdm.parsePrefill('?nivel=%'), { nivel: '', grado: '' });
+  assert.deepEqual(LCAdm.parsePrefill('?nivel=Kinder&grado=%E0%A4%A'), { nivel: 'Kinder', grado: '' });
+});

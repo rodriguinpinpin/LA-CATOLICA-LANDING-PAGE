@@ -292,8 +292,11 @@
 
   /* Niveles: desplazamiento horizontal anclado */
   $$('[data-hscroll]').forEach(function (sec) {
-    var track = $('.hx__track', sec), dist = 0;
+    var track = $('.hx__track', sec), dist = 0, lastW = 0;
     function measure() {
+      // En táctiles, la barra del navegador cambia innerHeight al bajar: solo se re-mide si cambia el ancho
+      if (!fine && dist && innerWidth === lastW) return;
+      lastW = innerWidth;
       var pinned = full();
       sec.classList.toggle('is-pinned', pinned);
       var hint = $('.hx__hint', sec);

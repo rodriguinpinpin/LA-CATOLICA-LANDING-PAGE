@@ -24,7 +24,8 @@
 
   function param(search, name) {
     var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(search || '');
-    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+    if (!m) return '';
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return ''; } // enlace con % malformado
   }
 
   function parsePrefill(search) {
@@ -82,12 +83,29 @@
       txt.split('').forEach(function (c) { var s = document.createElement('span'); s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', i++); s.textContent = c; w.appendChild(s); });
     });
     function focusables() { return $$('a[href], button', card).filter(function (el) { return el.offsetParent !== null; }); }
+    // Mientras el pop-up está abierto, el resto de la página queda inerte (sin foco ni clics)
+    function setInert(on) {
+      Array.prototype.forEach.call(document.body.children, function (el) {
+        if (el !== pop && el.tagName !== 'SCRIPT') { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }
+      });
+    }
+    function onKey(e) {
+      if (pop.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      var f = focusables(), first = f[0], last = f[f.length - 1];
+      if (!card.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
     function open() {
       if (document.body.classList.contains('menu-open')) return;
       store('sessionStorage', 'lc-adm-pop', '1');
       lastFocus = document.activeElement;
       pop.hidden = false;
       html.classList.add('adm-pop-open');
+      setInert(true);
+      document.addEventListener('keydown', onKey);
       requestAnimationFrame(function () { requestAnimationFrame(function () { pop.classList.add('is-open'); }); });
       setTimeout(function () { var c = $('.adm-pop__close', pop); if (c) c.focus(); }, 60);
       document.dispatchEvent(new CustomEvent('adm:pop', { detail: true }));
@@ -96,19 +114,14 @@
       if (pop.hidden) return;
       pop.classList.remove('is-open');
       html.classList.remove('adm-pop-open');
+      setInert(false);
+      document.removeEventListener('keydown', onKey);
       setTimeout(function () { if (!pop.classList.contains('is-open')) pop.hidden = true; }, full() ? 380 : 300);
       if (lastFocus && lastFocus.focus) lastFocus.focus();
       document.dispatchEvent(new CustomEvent('adm:pop', { detail: false }));
     }
     $$('[data-adm-close]', pop).forEach(function (b) { b.addEventListener('click', close); });
     $('.adm-pop__cta', pop).addEventListener('click', close);
-    pop.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
-      if (e.key !== 'Tab') return;
-      var f = focusables(), first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    });
     LCAdm.openPopup = open; LCAdm.closePopup = close;
 
     if (store('sessionStorage', 'lc-adm-pop') || location.hash === '#solicitar') return;
