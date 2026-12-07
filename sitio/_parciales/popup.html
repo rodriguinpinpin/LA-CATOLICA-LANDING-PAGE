@@ -29,29 +29,59 @@
   <!-- WhatsApp fijo (abajo a la izquierda) -->
   <a class="wa-fab" href="https://wa.me/51944795791?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20las%20Matr%C3%ADculas%202027%20en%20%E2%80%9CLa%20Cat%C3%B3lica%E2%80%9D." target="_blank" rel="noopener" aria-label="Escríbanos por WhatsApp"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><span class="wa-fab__txt">¿Dudas? Escríbanos</span></a>
 
+  <!-- Velo para las hojas que suben desde abajo en celular (asistente y accesibilidad) -->
+  <div class="sheet-scrim" data-scrim hidden></div>
+
   <!-- Asistente de preguntas frecuentes, con salida a WhatsApp (lógica en js/admision.js) -->
   <div class="ask" data-ask>
-    <div class="ask__panel" id="ask-panel" role="dialog" aria-labelledby="ask-t" hidden>
-      <div class="ask__head">
-        <span class="ask__avatar"><img src="assets/brand/logo-lc-192.png" alt="" width="40" height="40"></span>
-        <p class="ask__who"><b id="ask-t">Preguntas frecuentes</b><small><span class="ask__dot" aria-hidden="true"></span>Respuestas al instante</small></p>
-        <button class="ask__close" type="button" aria-label="Cerrar preguntas frecuentes"><i class="ph-fill ph-x" aria-hidden="true"></i></button>
+    <div class="ask__panel sheet" id="ask-panel" role="dialog" aria-modal="true" aria-labelledby="ask-t" hidden>
+      <div class="sheet__head">
+        <span class="sheet__grip" aria-hidden="true"></span>
+        <h2 class="sheet__title" id="ask-t">Preguntas frecuentes</h2>
+        <button class="sheet__close" type="button" aria-label="Cerrar preguntas frecuentes"><i class="ph-fill ph-x" aria-hidden="true"></i></button>
       </div>
       <div class="ask__log" data-ask-log aria-live="polite"></div>
-      <div class="ask__chips" data-ask-chips aria-label="Preguntas sugeridas"></div>
+      <p class="ask__more" data-ask-more>Toque una pregunta o escriba la suya.</p>
+      <div class="ask__chips" data-ask-chips></div>
       <form class="ask__form" data-ask-form>
         <label class="visually-hidden" for="ask-q">Escriba su pregunta</label>
-        <input id="ask-q" type="text" placeholder="Escriba su pregunta…" autocomplete="off" maxlength="160">
-        <button type="submit" aria-label="Preguntar"><i class="ph-fill ph-paper-plane-right" aria-hidden="true"></i></button>
+        <input id="ask-q" type="text" placeholder="Escriba su pregunta" autocomplete="off" maxlength="160" enterkeyhint="send">
+        <button type="submit" aria-label="Preguntar"><i class="ph-fill ph-arrow-up" aria-hidden="true"></i></button>
       </form>
       <a class="ask__wa" data-ask-wa href="https://wa.me/51944795791" target="_blank" rel="noopener">
         <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>
-        <span><b>Preguntar por WhatsApp</b><small>Le responde una persona del colegio</small></span>
-        <i class="ph-fill ph-arrow-right ask__wa-go" aria-hidden="true"></i>
+        <span>¿No encontró su respuesta? <b>Pregúntenos por WhatsApp</b></span>
       </a>
     </div>
-    <button class="ask__fab" type="button" aria-expanded="false" aria-controls="ask-panel">
-      <i class="ph-fill ph-chat-circle-dots" aria-hidden="true"></i>
-      <span class="ask__fab-txt">¿Tiene preguntas?</span>
+    <button class="ask__fab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ask-panel">
+      <i class="ph-fill ph-chat-circle-text" aria-hidden="true"></i>
+      <span class="ask__fab-txt">Preguntas</span>
     </button>
   </div>
+
+  <!-- Accesibilidad: ver mejor la página (lógica en js/a11y.js) -->
+  <div class="a11y sheet" id="a11y-panel" role="dialog" aria-modal="true" aria-labelledby="a11y-t" hidden>
+    <div class="sheet__head">
+      <span class="sheet__grip" aria-hidden="true"></span>
+      <h2 class="sheet__title" id="a11y-t">Ver mejor la página</h2>
+      <button class="sheet__close" type="button" aria-label="Cerrar accesibilidad"><i class="ph-fill ph-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="a11y__body">
+      <p class="a11y__label" id="a11y-size-l">Tamaño del texto</p>
+      <div class="a11y__seg" role="radiogroup" aria-labelledby="a11y-size-l">
+        <button type="button" role="radio" aria-checked="true" data-size="0" aria-label="Normal"><span style="font-size:15px">A</span></button>
+        <button type="button" role="radio" aria-checked="false" data-size="1" aria-label="Grande"><span style="font-size:19px">A</span></button>
+        <button type="button" role="radio" aria-checked="false" data-size="2" aria-label="Más grande"><span style="font-size:23px">A</span></button>
+        <button type="button" role="radio" aria-checked="false" data-size="3" aria-label="Máximo"><span style="font-size:27px">A</span></button>
+      </div>
+      <ul class="a11y__list">
+        <li><button type="button" role="switch" aria-checked="false" data-pref="contrast"><i class="ph-fill ph-circle-half" aria-hidden="true"></i><span><b>Alto contraste</b>Textos más oscuros y nítidos</span><span class="a11y__sw" aria-hidden="true"></span></button></li>
+        <li><button type="button" role="switch" aria-checked="false" data-pref="links"><i class="ph-fill ph-link-simple" aria-hidden="true"></i><span><b>Resaltar enlaces</b>Subraya todo lo que se puede tocar</span><span class="a11y__sw" aria-hidden="true"></span></button></li>
+        <li><button type="button" role="switch" aria-checked="false" data-pref="spacing"><i class="ph-fill ph-text-aa" aria-hidden="true"></i><span><b>Lectura cómoda</b>Más espacio entre líneas y letras</span><span class="a11y__sw" aria-hidden="true"></span></button></li>
+        <li><button type="button" role="switch" aria-checked="false" data-pref="still"><i class="ph-fill ph-pause-circle" aria-hidden="true"></i><span><b>Detener animaciones</b>La página queda quieta</span><span class="a11y__sw" aria-hidden="true"></span></button></li>
+      </ul>
+      <button class="a11y__read" type="button" data-a11y-read hidden><i class="ph-fill ph-speaker-high" aria-hidden="true"></i>Leer la página en voz alta</button>
+      <button class="a11y__reset" type="button" data-a11y-reset>Volver a la vista normal</button>
+    </div>
+  </div>
+  <div class="a11y-stop" data-a11y-stop hidden><span class="a11y-stop__wave" aria-hidden="true"><i></i><i></i><i></i></span>Leyendo en voz alta<button type="button">Detener</button></div>

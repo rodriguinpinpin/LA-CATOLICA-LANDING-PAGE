@@ -14,18 +14,23 @@
   <link rel="stylesheet" href="css/tokens.css?v=15">
   <link rel="stylesheet" href="css/bundle.css?v=15">
   <link rel="stylesheet" href="css/site.css?v=22">
-  <link rel="stylesheet" href="css/admision.css?v=18">
+  <link rel="stylesheet" href="css/admision.css?v=19">
   <script>
     /* Movimiento: sigue la preferencia del sistema operativo. ?motion=on fuerza animaciones (solo esa visita). */
     (function (h) {
       h.classList.add('js');
       var reduced = !/[?&]motion=on/.test(location.search) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var a = {}; try { a = JSON.parse(localStorage.getItem('lc-a11y')) || {}; } catch (e) {}
+      if (a.still) reduced = true;
       h.classList.add(reduced ? 'motion-reduced' : 'motion-full');
+      if (a.size) h.classList.add('a11y-size-' + a.size);
+      ['contrast', 'links', 'spacing'].forEach(function (k) { if (a[k]) h.classList.add('a11y-' + k); });
       var first = true; try { first = !sessionStorage.getItem('lc-visited'); sessionStorage.setItem('lc-visited', '1'); } catch (e) {}
       if (first) h.classList.add('first-visit');
       setTimeout(function () { h.classList.add('is-ready'); }, 4000);
     })(document.documentElement);
   </script>
-  <script src="js/data.js?v=17" defer></script>
-  <script src="js/admision.js?v=17" defer></script>
+  <script src="js/a11y.js?v=1" defer></script>
+  <script src="js/data.js?v=18" defer></script>
+  <script src="js/admision.js?v=18" defer></script>
   <script src="js/app.js?v=17" defer></script>

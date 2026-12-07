@@ -437,73 +437,62 @@
     layout(); load();
   }
 
-  /* ---------- Anuncio pequeño "Matrículas 2027" que aparece cada cierto tiempo ---------- */
   /* ---------- Asistente de preguntas frecuentes + WhatsApp ---------- */
   function initAsk() {
     var box = $('[data-ask]');
     if (!box || !DATA.faq) return;
     var fab = $('.ask__fab', box), panel = $('.ask__panel', box), log = $('[data-ask-log]', box),
-      chips = $('[data-ask-chips]', box), form = $('[data-ask-form]', box), input = $('input', form),
-      wa = $('[data-ask-wa]', box), greeted = false;
+      chips = $('[data-ask-chips]', box), more = $('[data-ask-more]', box), form = $('[data-ask-form]', box),
+      input = $('input', form), wa = $('[data-ask-wa]', box);
     var WA_BASE = 'Hola, tengo una consulta sobre “La Católica”';
+    var Sheet = window.LCSheet;
 
-    function setWa(q) {
-      wa.href = WA + '?text=' + encodeURIComponent(WA_BASE + (q ? ': ' + q : '.'));
-    }
+    function setWa(q) { wa.href = WA + '?text=' + encodeURIComponent(WA_BASE + (q ? ': ' + q : '.')); }
     function say(who, htmlText) {
       var b = document.createElement('div');
       b.className = 'ask__msg ask__msg--' + who;
       b.innerHTML = htmlText;
       log.appendChild(b);
-      log.scrollTop = log.scrollHeight;
+      log.scrollTo({ top: log.scrollHeight, behavior: html.classList.contains('motion-full') ? 'smooth' : 'auto' });
       return b;
     }
     function botSay(htmlText) {
       if (!html.classList.contains('motion-full')) { say('bot', htmlText); return; }
       var t = say('bot ask__msg--typing', '<span class="ask__typing"><i></i><i></i><i></i></span>');
       t.setAttribute('aria-hidden', 'true');
-      setTimeout(function () { log.removeChild(t); say('bot', htmlText); }, 550);
+      setTimeout(function () { log.removeChild(t); say('bot', htmlText); }, 520);
     }
     function answer(i, asked) {
       say('me', esc(asked));
       var f = DATA.faq[i];
       if (f) {
         setWa(f.q);
-        botSay(esc(faqAnswer(f)) + (f.link ? '<br>' + faqLinkHtml(f) : ''));
+        botSay(esc(faqAnswer(f)) + (f.link ? ' ' + faqLinkHtml(f) : ''));
       } else {
         setWa(asked);
-        botSay('Todavía no tengo esa respuesta. Pregúntenos por WhatsApp: ya dejé su pregunta escrita, solo tiene que enviarla.');
+        botSay('Aún no tengo esa respuesta. Toque “Pregúntenos por WhatsApp”: su pregunta ya va escrita.');
         wa.classList.remove('is-nudge'); void wa.offsetWidth; wa.classList.add('is-nudge');
       }
-      renderChips(i);
+      renderChips(i, 3);
     }
-    function renderChips(skip) {
-      var order = DATA.faq.map(function (f, i) { return i; }).filter(function (i) { return i !== skip; }).slice(0, 6);
-      chips.innerHTML = order.map(function (i) {
+    function renderChips(skip, n) {
+      var order = DATA.faq.map(function (f, i) { return i; }).filter(function (i) { return i !== skip; });
+      if (skip >= 0) order = order.slice(skip).concat(order.slice(0, skip)); // sugiere las siguientes, no siempre las mismas
+      more.textContent = skip < 0 ? 'Toque una pregunta o escriba la suya.' : 'Otras preguntas';
+      chips.innerHTML = order.slice(0, n).map(function (i) {
         return '<button type="button" class="ask__chip" data-i="' + i + '">' + esc(DATA.faq[i].q) + '</button>';
       }).join('');
     }
-    function open() {
-      panel.hidden = false;
-      fab.setAttribute('aria-expanded', 'true');
-      box.classList.add('is-open');
-      if (!greeted) {
-        greeted = true;
-        say('bot', '¡Hola! Soy el asistente de “La Católica”. Toque una pregunta o escriba la suya.');
-        renderChips(-1);
-        setWa('');
-      }
-      setTimeout(function () { (matchMedia('(pointer: fine)').matches ? input : $('.ask__close', box)).focus(); }, 60);
-    }
-    function close() {
-      box.classList.remove('is-open');
-      fab.setAttribute('aria-expanded', 'false');
-      panel.hidden = true;
-      fab.focus();
-    }
-    fab.addEventListener('click', function () { if (panel.hidden) open(); else close(); });
-    $('.ask__close', box).addEventListener('click', close);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
+    renderChips(-1, 5);
+    setWa('');
+
+    fab.addEventListener('click', function () {
+      if (!Sheet) return;
+      if (Sheet.current() === panel) Sheet.close();
+      else Sheet.open(panel, fab, matchMedia('(pointer: fine)').matches ? input : null);
+    });
+    panel.addEventListener('sheet:open', function () { box.classList.add('is-open'); });
+    panel.addEventListener('sheet:close', function () { box.classList.remove('is-open'); });
     chips.addEventListener('click', function (e) {
       var b = e.target.closest('.ask__chip');
       if (b) answer(+b.getAttribute('data-i'), b.textContent);
@@ -515,7 +504,7 @@
       input.value = '';
       answer(LCAdm.matchFaq(q, DATA.faq), q);
     });
-    $$('[data-ask-open]').forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
+    $$('[data-ask-open]').forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); if (Sheet) Sheet.open(panel, fab); }); });
   }
 
   /* ---------- Sedes: cambia el mapa y el enlace “Cómo llegar” ---------- */
