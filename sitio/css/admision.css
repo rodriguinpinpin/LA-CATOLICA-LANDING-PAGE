@@ -566,7 +566,12 @@ a.sedes__card { text-decoration: none; transition: background-color var(--d-ui) 
 
 /* WhatsApp fijo: entra con el asistente y late solo dos veces */
 .motion-full .wa-fab { animation: fab-in 700ms var(--ease-sheet) 1.25s both; }
-.motion-full .wa-fab::before { animation-iteration-count: 2; animation-delay: 2.2s; }
+/* WhatsApp: solo el ícono, en celular y computadora, con un latido suave que se repite */
+.wa-fab { width: 58px; height: 58px; padding: 0; justify-content: center; }
+.wa-fab__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.motion-full .wa-fab::before { animation: wa-ring 2.4s ease-out 2.2s infinite; }
+.motion-full .wa-fab i { animation: wa-beat 2.4s ease-in-out 2.2s infinite; }
+@keyframes wa-beat { 0%, 30%, 100% { transform: none; } 10% { transform: scale(1.14); } 20% { transform: scale(.96); } }
 
 /* =================== Accesibilidad =================== */
 .a11y-btn { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: background-color var(--d-ui) ease, color var(--d-ui) ease, transform var(--d-press) var(--ease-out); }
