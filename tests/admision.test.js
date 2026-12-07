@@ -53,3 +53,15 @@ test('daysUntil: el mismo día es 0 y una fecha pasada también', () => {
   assert.equal(LCAdm.daysUntil('2027-02-28', new Date(2027, 1, 28, 9)), 0);
   assert.equal(LCAdm.daysUntil('2027-02-28', new Date(2027, 2, 5)), 0);
 });
+
+test('phaseStates: marca fases terminadas, en curso y próximas', () => {
+  const phases = [
+    { from: '2026-12-17', to: '2026-12-31' },
+    { from: '2027-01-04', to: '2027-02-15' },
+    { from: '2027-01-18', to: '2027-02-26' }
+  ];
+  assert.deepEqual(LCAdm.phaseStates(phases, new Date(2026, 11, 7)), ['next', 'next', 'next']);
+  assert.deepEqual(LCAdm.phaseStates(phases, new Date(2026, 11, 31, 18)), ['now', 'next', 'next']);
+  assert.deepEqual(LCAdm.phaseStates(phases, new Date(2027, 0, 20)), ['done', 'now', 'now']);
+  assert.deepEqual(LCAdm.phaseStates(phases, new Date(2027, 1, 16)), ['done', 'done', 'now']);
+});

@@ -23,8 +23,8 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <link rel="stylesheet" href="css/tokens.css?v=15">
   <link rel="stylesheet" href="css/bundle.css?v=15">
-  <link rel="stylesheet" href="css/site.css?v=20">
-  <link rel="stylesheet" href="css/admision.css?v=15">
+  <link rel="stylesheet" href="css/site.css?v=21">
+  <link rel="stylesheet" href="css/admision.css?v=16">
   <script>
     /* Movimiento: sigue la preferencia del sistema operativo. ?motion=on fuerza animaciones (solo esa visita). */
     (function (h) {
@@ -36,9 +36,9 @@
       setTimeout(function () { h.classList.add('is-ready'); }, 4000);
     })(document.documentElement);
   </script>
-  <script src="js/data.js?v=15" defer></script>
-  <script src="js/admision.js?v=15" defer></script>
-  <script src="js/app.js?v=16" defer></script>
+  <script src="js/data.js?v=16" defer></script>
+  <script src="js/admision.js?v=16" defer></script>
+  <script src="js/app.js?v=17" defer></script>
 <!-- @end head -->
 </head>
 <body data-page="propuesta" id="top">
@@ -60,7 +60,7 @@
   <div class="chrome">
     <div class="topbar">
       <div class="container topbar__row">
-        <a class="topbar__promo" href="admision.html#solicitar"><span class="pulse-dot" aria-hidden="true"></span>Admisión 2027 abierta · Quedan <b data-seats-total>39</b> vacantes</a>
+        <a class="topbar__promo" href="admision.html#solicitar"><span class="pulse-dot" aria-hidden="true"></span>Admisión 2027 abierta · <b data-seats-total>154</b> vacantes</a>
         <div class="topbar__right">
           <a href="tel:+51944795791"><i class="ph-fill ph-phone" aria-hidden="true"></i>944 795 791</a>
           <a href="https://www.facebook.com/ieplacatolicape" target="_blank" rel="noopener" aria-label="Facebook @ieplacatolicape"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a>
@@ -148,6 +148,7 @@
         <p class="lead" data-reveal>Principios, servicios y espacios que acompañan a cada estudiante dentro y fuera del aula.</p>
         <div class="phero__chips" data-stagger>
           <a class="chip" href="#principios" data-reveal><i class="ph-fill ph-compass" aria-hidden="true"></i>Principios</a>
+          <a class="chip" href="#metodologia" data-reveal><i class="ph-fill ph-lightbulb" aria-hidden="true"></i>Cómo aprendemos</a>
           <a class="chip" href="#servicios" data-reveal><i class="ph-fill ph-lifebuoy" aria-hidden="true"></i>Servicios de apoyo</a>
           <a class="chip" href="#talleres" data-reveal><i class="ph-fill ph-soccer-ball" aria-hidden="true"></i>Talleres</a>
           <a class="chip" href="#infraestructura" data-reveal><i class="ph-fill ph-buildings" aria-hidden="true"></i>Infraestructura</a>
@@ -191,6 +192,38 @@
           <span class="principle__icon"><i class="ph-fill ph-heart" aria-hidden="true"></i></span>
           <div><h3>Formación socioemocional, espiritual y física</h3><p>El bienestar emocional, espiritual y físico es crucial para un aprendizaje efectivo, fomentando una cultura escolar de cuidado, respeto, disciplina y equilibrio.</p></div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metodología y evaluación (Plan curricular 2027) -->
+  <section class="sec" id="metodologia" aria-labelledby="t-metodo">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>Metodología</p>
+        <h2 class="h-sec" id="t-metodo" data-split>Cómo <em>aprendemos</em></h2>
+        <p class="lead" data-reveal>Trabajamos por competencias, según el Currículo Nacional: el estudiante es protagonista y el docente le plantea retos reales que resolver.</p>
+      </div>
+      <ul class="method" data-stagger>
+        <li data-reveal><i class="ph-fill ph-puzzle-piece" aria-hidden="true"></i><h3>Proyectos y problemas</h3><p>Investigan, planifican y crean productos ligados a su entorno, uniendo varias áreas.</p></li>
+        <li data-reveal><i class="ph-fill ph-flask" aria-hidden="true"></i><h3>Indagación y STEAM</h3><p>Experimentan en los laboratorios de ciencias y STEAM: preguntas, hipótesis, datos y resultados.</p></li>
+        <li data-reveal><i class="ph-fill ph-users-three" aria-hidden="true"></i><h3>Aprendizaje cooperativo</h3><p>Equipos con roles definidos que practican el diálogo y la responsabilidad compartida.</p></li>
+        <li data-reveal><i class="ph-fill ph-book-open-text" aria-hidden="true"></i><h3>Lectura y escritura</h3><p>Plan lector y razonamiento verbal para comprender, pensar con criterio y expresarse.</p></li>
+        <li data-reveal><i class="ph-fill ph-function" aria-hidden="true"></i><h3>Razonamiento lógico</h3><p>Problemas de la vida real y desafíos de razonamiento matemático.</p></li>
+        <li data-reveal><i class="ph-fill ph-laptop" aria-hidden="true"></i><h3>Tecnología</h3><p>Laboratorio de cómputo, informática y programación, y la plataforma Cubicol.</p></li>
+      </ul>
+      <div class="eval" data-reveal>
+        <div class="eval__intro">
+          <h3 class="eval__t">Cómo evaluamos</h3>
+          <p>Evaluación formativa con retroalimentación constante. El logro se expresa en cuatro niveles y se informa a las familias al final de cada bimestre. Toque cada nivel.</p>
+        </div>
+        <div>
+          <div class="seg" role="tablist" aria-label="Escala de calificación" data-seg><button class="seg__btn" type="button" role="tab" id="tab-e0" aria-controls="panel-e0" aria-selected="true">AD</button><button class="seg__btn" type="button" role="tab" id="tab-e1" aria-controls="panel-e1" aria-selected="false" tabindex="-1">A</button><button class="seg__btn" type="button" role="tab" id="tab-e2" aria-controls="panel-e2" aria-selected="false" tabindex="-1">B</button><button class="seg__btn" type="button" role="tab" id="tab-e3" aria-controls="panel-e3" aria-selected="false" tabindex="-1">C</button></div>
+          <div class="grade panel-swap" id="panel-e0" role="tabpanel" aria-labelledby="tab-e0"><b class="grade__k">AD</b><div><p class="grade__n">Logro destacado</p><p class="grade__d">Demuestra los aprendizajes previstos con un manejo solvente y muy satisfactorio en todas las tareas.</p></div></div>
+          <div class="grade panel-swap" id="panel-e1" role="tabpanel" aria-labelledby="tab-e1" hidden><b class="grade__k">A</b><div><p class="grade__n">Logro previsto</p><p class="grade__d">Logra los aprendizajes previstos en el tiempo programado.</p></div></div>
+          <div class="grade panel-swap" id="panel-e2" role="tabpanel" aria-labelledby="tab-e2" hidden><b class="grade__k">B</b><div><p class="grade__n">En proceso</p><p class="grade__d">Está en camino de lograr los aprendizajes y recibe acompañamiento durante un tiempo razonable.</p></div></div>
+          <div class="grade panel-swap" id="panel-e3" role="tabpanel" aria-labelledby="tab-e3" hidden><b class="grade__k">C</b><div><p class="grade__n">En inicio</p><p class="grade__d">Está empezando a desarrollar los aprendizajes y recibe más tiempo de acompañamiento e intervención del docente.</p></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -313,6 +346,19 @@
         <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="6" data-cursor="Ver"><img src="assets/img/infra-lab-computo.webp" alt="Laboratorio de cómputo con estudiantes frente a las computadoras" loading="lazy"><span class="gallery__tag">Laboratorio de cómputo</span></button></li>
         <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="7" data-cursor="Ver"><img src="assets/img/infra-biblioteca.webp" alt="Biblioteca con estantes azules llenos de libros" loading="lazy"><span class="gallery__tag">Biblioteca</span></button></li>
       </ul>
+      <div class="spaces" data-reveal>
+        <h3 class="spaces__t">Además, el colegio cuenta con</h3>
+        <ul class="spaces__list">
+          <li><i class="ph-fill ph-desktop" aria-hidden="true"></i>Laboratorio de TIC</li>
+          <li><i class="ph-fill ph-flask" aria-hidden="true"></i>Laboratorio de ciencias</li>
+          <li><i class="ph-fill ph-book-open" aria-hidden="true"></i>Sala de lectura</li>
+          <li><i class="ph-fill ph-puzzle-piece" aria-hidden="true"></i>Sala de juegos</li>
+          <li><i class="ph-fill ph-first-aid" aria-hidden="true"></i>Tópico</li>
+          <li><i class="ph-fill ph-fork-knife" aria-hidden="true"></i>Comedor</li>
+          <li><i class="ph-fill ph-tree" aria-hidden="true"></i>Áreas recreativas</li>
+          <li><i class="ph-fill ph-church" aria-hidden="true"></i>Capilla de oración</li>
+        </ul>
+      </div>
     </div>
   </section>
 </main>
@@ -345,7 +391,7 @@
           <img src="assets/brand/logo-lc-192.png" alt="" width="64" height="64" class="brand__logo" loading="lazy">
           <span class="brand__text"><b>“La Católica”</b><small>Institución Educativa Privada</small></span>
         </a>
-        <p class="lc-motto">“Formamos ciudadanos íntegros con una visión global.”</p>
+        <p class="lc-motto">“Educación con valores, que transforman vidas.”</p>
       </div>
       <nav class="footer__col" aria-label="Explorar">
         <h2 class="footer__h">Explore</h2>
@@ -360,6 +406,8 @@
         <ul class="footer__contact">
           <li><i class="ph-fill ph-map-pin" aria-hidden="true"></i><span>Jr. Tarapacá 634, Cajamarca, Cajamarca</span></li>
           <li><i class="ph-fill ph-phone" aria-hidden="true"></i><a href="tel:+51944795791">944 795 791</a></li>
+          <li><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i><a href="mailto:contacto2027@iep-lacatolica.edu.pe">contacto2027@iep-lacatolica.edu.pe</a></li>
+          <li><i class="ph-fill ph-student" aria-hidden="true"></i><a href="https://ieplacatolica.cubicol.pe/principal/login" target="_blank" rel="noopener">Campus virtual Cubicol</a></li>
           <li><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><a href="https://wa.me/51944795791" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
         <ul class="socials">
@@ -388,14 +436,14 @@
         <span class="adm-pop__stamp"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>Vacantes limitadas</span>
       </div>
       <div class="adm-pop__body">
-        <p class="adm-pop__eyebrow">Matrícula abierta · Kinder · Primaria · Secundaria</p>
+        <p class="adm-pop__eyebrow">Kinder, Primaria y Secundaria</p>
         <h2 class="adm-pop__title" id="adm-pop-t"><span class="adm-pop__word">Admisión</span> <em class="adm-pop__year">2027</em></h2>
-        <p class="adm-pop__text" id="adm-pop-d">Asegure hoy el lugar de su hijo o hija en una educación católica, cercana y con visión global. Quedan <b data-seats-total>39</b> vacantes.</p>
+        <p class="adm-pop__text" id="adm-pop-d">Una educación católica, cercana y con visión global. Hay <b data-seats-total>154</b> vacantes para estudiantes nuevos y no cobramos cuota de ingreso.</p>
         <div class="adm-pop__ctas">
           <a class="btn btn--gold btn--xl btn--shine adm-pop__cta" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
           <a class="adm-pop__wa" href="https://wa.me/51944795791?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20la%20Admisi%C3%B3n%202027." target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>Consultar por WhatsApp</a>
         </div>
-        <p class="adm-pop__note">Cierre de matrícula: 28 de febrero de 2027</p>
+        <p class="adm-pop__note">Solicitudes desde el 1 de enero. Asignación de vacantes hasta el 15 de febrero de 2027.</p>
       </div>
     </div>
   </div>
@@ -413,7 +461,7 @@
     <img class="adm-toast__img" src="assets/img/hero-secundaria.webp" alt="" loading="lazy">
     <div class="adm-toast__body">
       <p class="adm-toast__k"><span class="pulse-dot" aria-hidden="true"></span> Matrículas 2027</p>
-      <p class="adm-toast__t" data-toast-text>Quedan pocas vacantes.</p>
+      <p class="adm-toast__t" data-toast-text>Vacantes para Kinder, Primaria y Secundaria.</p>
       <a class="adm-toast__a" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
     </div>
     <button class="adm-toast__x" type="button" aria-label="Cerrar anuncio"><i class="ph-fill ph-x" aria-hidden="true"></i></button>

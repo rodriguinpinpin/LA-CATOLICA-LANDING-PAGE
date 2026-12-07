@@ -643,8 +643,35 @@
       }).join('');
     }).join('');
     var foot = '<tfoot><tr><td class="area-h" aria-hidden="true"></td><th scope="row">Total de horas semanales</th>' + lv.totals.map(function (t) { return '<td>' + t + '</td>'; }).join('') + '</tr></tfoot>';
-    planBox.innerHTML = '<div class="table-wrap" tabindex="0" role="region" aria-label="Plan curricular de ' + lv.name + ' (desplazable)"><table class="lc-table plan-table"><caption>Plan curricular · horas semanales</caption>' + head + '<tbody>' + rows + '</tbody>' + foot + '</table></div>' +
-      '<p class="plan-note">Fuente: brochure Matrículas 2027. ' + (lv.totalsNote ? withTbc(lv.totalsNote) : '') + '</p>';
+    // Selector de grado: resalta su columna y dibuja sus horas por área en una barra proporcional
+    var picker = '<div class="plan-pick"><p class="plan-pick__label" id="plan-pick-l">Elija el grado</p><div class="plan-pick__btns" role="group" aria-labelledby="plan-pick-l">' +
+      lv.grades.map(function (gname, i) { return '<button type="button" class="plan-pick__btn" data-col="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(gname) + '</button>'; }).join('') + '</div>' +
+      '<div class="plan-bar" aria-live="polite"><p class="plan-bar__total"></p><div class="plan-bar__track" aria-hidden="true"></div><ul class="plan-bar__legend"></ul></div></div>';
+    planBox.innerHTML = picker + '<div class="table-wrap" tabindex="0" role="region" aria-label="Plan curricular de ' + lv.name + ' (desplazable)"><table class="lc-table plan-table"><caption>Plan de estudios 2027, horas pedagógicas semanales</caption>' + head + '<tbody>' + rows + '</tbody>' + foot + '</table></div>' +
+      '<p class="plan-note">Fuente: Plan curricular 2027. ' + (lv.totalsNote ? withTbc(lv.totalsNote) : '') + '</p>';
+    var table = $('.plan-table', planBox), track = $('.plan-bar__track', planBox), legendEl = $('.plan-bar__legend', planBox), totalEl = $('.plan-bar__total', planBox);
+    function hoursFor(col) {
+      return lv.plan.map(function (grp) {
+        var h = 0;
+        grp.rows.forEach(function (row) { var c = row[1 + col]; if (typeof c === 'number') h += c; else if (c && typeof c.v === 'number') h += c.v; });
+        return { area: grp.area, color: grp.color, h: h };
+      }).filter(function (a) { return a.h > 0; });
+    }
+    function pickCol(col) {
+      $$('.plan-pick__btn', planBox).forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-col') === col)); });
+      $$('th, td', table).forEach(function (c) { c.classList.remove('is-col'); });
+      $$('tr', table).forEach(function (tr) {
+        // las últimas g celdas de cada fila son los grados (el área con rowspan solo aparece en la primera fila)
+        var cells = tr.children, k = cells.length - g + col;
+        if (cells[k] && !cells[k].hasAttribute('colspan')) cells[k].classList.add('is-col');
+      });
+      var hrs = hoursFor(col), total = lv.totals[col];
+      totalEl.innerHTML = '<b>' + total + '</b> horas semanales en ' + esc(lv.grades[col]);
+      track.innerHTML = hrs.map(function (a) { return '<span style="--c:' + a.color + ';flex-grow:' + a.h + '"></span>'; }).join('');
+      legendEl.innerHTML = hrs.map(function (a) { return '<li style="--c:' + a.color + '"><span>' + esc(a.area) + '</span><b>' + a.h + ' h</b></li>'; }).join('');
+    }
+    $$('.plan-pick__btn', planBox).forEach(function (b) { b.addEventListener('click', function () { pickCol(+b.getAttribute('data-col')); }); });
+    pickCol(0);
   }
 
   /* ---------- Lightbox de infraestructura ---------- */
@@ -675,18 +702,37 @@
   /* ---------- Checklist de documentos (se guarda en este navegador) ---------- */
   var checks = $$('.check input');
   if (checks.length) {
-    var KEY = 'lc-docs', saved = [];
-    try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+    var KEY = 'lc-docs-2027', CASES = 'lc-docs-cases', saved = [], cases = [];
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); cases = JSON.parse(localStorage.getItem(CASES) || '[]'); } catch (e) {}
     var meterBar = $('.docs__meter-bar span'), meterTxt = $('.docs__meter p');
+    var caseBtns = $$('[data-doc-case]');
     checks.forEach(function (c) { c.checked = saved.indexOf(c.value) > -1; });
-    function update(celebrate) {
-      var done = checks.filter(function (c) { return c.checked; });
-      meterBar.style.transform = 'scaleX(' + (done.length / checks.length) + ')';
-      meterTxt.textContent = done.length === checks.length ? 'Todo listo para la matrícula.' : done.length + ' de ' + checks.length + ' documentos listos';
-      try { localStorage.setItem(KEY, JSON.stringify(done.map(function (c) { return c.value; }))); } catch (e) {}
-      if (celebrate && done.length === checks.length) confetti(meterBar);
+    // Los grupos “si aplica” (traslado, extranjero, NEE) solo cuentan cuando la familia marca su caso
+    function applyCases() {
+      caseBtns.forEach(function (b) {
+        var k = b.getAttribute('data-doc-case'), on = cases.indexOf(k) > -1;
+        b.setAttribute('aria-pressed', String(on));
+        $$('[data-doc-group="' + k + '"]').forEach(function (g) { g.hidden = !on; });
+      });
     }
+    function active() { return checks.filter(function (c) { return !c.closest('[hidden]'); }); }
+    function update(celebrate) {
+      var list = active(), done = list.filter(function (c) { return c.checked; });
+      meterBar.style.transform = 'scaleX(' + (list.length ? done.length / list.length : 0) + ')';
+      meterTxt.textContent = done.length === list.length ? 'Todo listo para la matrícula.' : done.length + ' de ' + list.length + ' documentos listos';
+      try { localStorage.setItem(KEY, JSON.stringify(checks.filter(function (c) { return c.checked; }).map(function (c) { return c.value; }))); } catch (e) {}
+      if (celebrate && done.length === list.length) confetti(meterBar);
+    }
+    caseBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-doc-case'), i = cases.indexOf(k);
+        if (i > -1) cases.splice(i, 1); else cases.push(k);
+        try { localStorage.setItem(CASES, JSON.stringify(cases)); } catch (e) {}
+        applyCases(); update(false);
+      });
+    });
     checks.forEach(function (c) { c.addEventListener('change', function () { update(c.checked); }); });
+    applyCases();
     update(false);
   }
   function confetti(origin) {

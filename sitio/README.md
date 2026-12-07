@@ -33,7 +33,8 @@ python -m http.server 5510 --directory sitio
 - Selector “¿Qué edad tiene su hijo?” (inicio) → formulario prellenado con `?nivel=Primaria&grado=3`.
 - Pruebas de la lógica: `node --test tests/`.
 
-### Datos de ejemplo
-Los cupos, fechas de admisión, testimonios y preguntas frecuentes de `window.LC_ADMISION` en `js/data.js`
-**son inventados para la presentación a la dirección**. Reemplácelos con datos reales antes de publicar;
-también las fechas del calendario académico 2027 de `admision.html` y de `tools/niveles.py`.
+### Datos oficiales 2027
+Montos, vacantes por grado, cronograma de matrícula, calendario, horarios y plan de estudios salen del
+Boletín Informativo 2027, la Calendarización 2027 y el Plan curricular 2027. Todo vive en `js/data.js`
+(`LC_LEVELS` y `LC_ADMISION`); las páginas de nivel se regeneran con `python tools/niveles.py`.
+Cuando cambien las vacantes, edite `seatsByGrade` y `seats` en `js/data.js`.

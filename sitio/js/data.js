@@ -1,4 +1,5 @@
-/* Datos de niveles extraídos de los brochures “Matrículas 2025” (Kinder, Primaria, Secundaria).
+/* Datos de niveles: plan de estudios del “Plan curricular 2027” y del Boletín Informativo 2027.
+   Perfiles del estudiante: brochures de Matrículas.
    Cualquier cambio de contenido se hace aquí. Celdas: número, "-" (no aplica),
    {v, rs} = celda que abarca rs filas, null = celda absorbida por la fila anterior,
    {v, cs:"all"} = celda que abarca todas las columnas de grado. */
@@ -10,18 +11,19 @@
 
   window.LC_LEVELS = {
     kinder: {
-      name: 'Kinder', grades: ['Kinder I', 'Kinder II', 'Kinder III'], gradeShort: ['K. I', 'K. II', 'K. III'],
-      schedule: '8:30 a.m. – 1:00 p.m.', img: 'assets/img/hero-kinder.webp',
+      name: 'Kinder', grades: ['3 años (Kinder I)', '4 años (Kinder II)', '5 años (Kinder III)'], gradeShort: ['3 años', '4 años', '5 años'],
+      schedule: '8:15 a.m. – 1:00 p.m.', img: 'assets/img/hero-kinder.webp',
       imgAlt: 'Niñas y niños de Kinder con uniforme, sonriendo y con las manos en alto',
-      intro: 'Kinder I, II y III. Aprendizaje a través del juego, la exploración y el acompañamiento cercano de docentes y familias.',
-      price: 410,
+      intro: 'Kinder I, II y III (3, 4 y 5 años). Aprenden jugando, explorando y con el acompañamiento cercano de docentes y familias.',
+      price: 500,
       plan: [
-        { area: 'Matemática', color: C.red, rows: [['Habilidades matemáticas', 2, 2, 2], ['Matemática', 4, 4, 4]] },
-        { area: 'Comunicación', color: C.blue5, rows: [['Comunicación', 2, 3, 3], ['Habilidad verbal', 2, 1, 1], ['Plan lector', 1, 1, 1], ['Grafomotricidad', 1, 1, 1]] },
-        { area: 'Ciencia y tecnología', color: C.green, rows: [['Ciencia y tecnología', 4, 4, 4]] },
-        { area: 'Personal social', color: C.lgreen, rows: [['Personal social', 2, 2, 2], ['Desarrollo socioemocional', 1, 1, 1]] },
-        { area: 'Psicomotriz', color: C.orange, rows: [['Desarrollo psicomotriz', 2, 2, 2], ['Habilidades deportivas', 1, 1, 1]] },
-        { area: 'Inglés', color: C.purple, rows: [['Newcomers', 3, 3, 3]] }
+        { area: 'Matemática', color: C.red, rows: [['Matemática', 4, 4, 4], ['Razonamiento matemático', 2, 2, 3]] },
+        { area: 'Comunicación', color: C.blue5, rows: [['Comunicación', 4, 4, 4], ['Razonamiento verbal', 2, 2, 2], ['Plan lector', 1, 1, 1]] },
+        { area: 'Personal social', color: C.navy, rows: [['Personal social', 3, 3, 3]] },
+        { area: 'Ciencia y ambiente', color: C.green, rows: [['Ciencia y ambiente', 2, 2, 2]] },
+        { area: 'Psicomotricidad', color: C.orange, rows: [['Psicomotricidad', 2, 2, 1]] },
+        { area: 'Inglés', color: C.purple, rows: [['Inglés', 3, 3, 3]] },
+        { area: 'Talleres', color: C.magenta, rows: [['Digital Explorers', 1, 1, 1], ['Early Arts & Creativity', 1, 1, 1]] }
       ],
       totals: [25, 25, 25],
       profile: [
@@ -37,24 +39,25 @@
     },
 
     primaria: {
-      name: 'Primaria', grades: ['1.º', '2.º', '3.º', '4.º', '5.º', '6.º'], gradeShort: ['1.º', '2.º', '3.º', '4.º', '5.º', '6.º'],
-      schedule: '8:05 a.m. – 1:45 p.m.', img: 'assets/img/hero-primaria.webp',
+      name: 'Primaria', grades: ['1.º grado', '2.º grado', '3.º grado', '4.º grado', '5.º grado', '6.º grado'], gradeShort: ['1.º', '2.º', '3.º', '4.º', '5.º', '6.º'],
+      schedule: '8:00 a.m. – 1:40 p.m.', img: 'assets/img/hero-primaria.webp',
       imgAlt: 'Estudiante de primaria y compañero con uniforme, sentados y sonriendo',
-      intro: 'De 1.º a 6.º grado. Bases sólidas en matemática, comunicación, ciencias, inglés y tecnología, con formación en fe y valores.',
-      price: 450,
+      intro: 'De 1.º a 6.º grado. Bases sólidas en matemática, comunicación, ciencias, inglés y programación, con formación en fe y valores.',
+      price: 520,
       plan: [
-        { area: 'Matemática', color: C.red, rows: [['Aritmética', 2, 2, 2, 2, 2, 2], ['Álgebra', 2, 2, 2, 2, 2, 2], ['Geometría', 2, 2, 2, 2, 2, 2], ['Razonamiento matemático', 2, 2, 2, 2, 2, 2]] },
-        { area: 'Comunicación', color: C.blue5, rows: [['Lenguaje y gramática', 2, 2, 2, 2, 2, 2], ['Literatura', 2, 2, 2, 2, 2, 2], ['Plan lector', 1, 1, 1, 1, 1, 1], ['Habilidad verbal', 2, 2, 2, 2, 2, 2]] },
-        { area: 'Ciencia y tecnología', color: C.green, rows: [['Ciencia y tecnología', 4, 4, 4, '-', '-', '-'], ['Física elemental', '-', '-', '-', 2, 2, 2], ['Química elemental', '-', '-', '-', 2, 2, 2], ['Biología elemental', '-', '-', '-', 2, 2, 2]] },
-        { area: 'Personal social', color: C.navy, rows: [['Historia del Perú y universal', 2, 2, 2, 2, 2, 2], ['Geografía', 2, 2, 2, 2, 2, 2]] },
+        { area: 'Matemática', color: C.red, rows: [['Aritmética', 4, 4, 3, 2, 2, 2], ['Álgebra', 2, 2, 2, 2, 2, 2], ['Geometría', 2, 2, 2, 2, 2, 2], ['Razonamiento matemático', 2, 2, 2, 2, 2, 2]] },
+        { area: 'Comunicación', color: C.blue5, rows: [['Lenguaje y gramática', 5, 5, 4, 2, 2, 2], ['Plan lector (producción de textos)', 3, 3, 2, 2, 2, 2], ['Literatura', '-', '-', '-', 2, 2, 2], ['Razonamiento verbal', 2, 2, 2, 2, 2, 2]] },
+        { area: 'Inglés', color: C.purple, rows: [['Inglés', 4, 4, 4, 4, 4, 4]] },
+        { area: 'Personal social', color: C.navy, rows: [['Personal social', 2, 2, 3, '-', '-', '-'], ['Historia', '-', '-', '-', 2, 2, 2], ['Geografía', '-', '-', '-', 2, 2, 2]] },
+        { area: 'Arte y cultura', color: C.gold, rows: [['Arte y cultura', 2, 2, 2, 2, 2, 2]] },
+        { area: 'Ciencia y tecnología', color: C.green, rows: [['Ciencia y tecnología', 2, 2, 4, '-', '-', '-'], ['Laboratorio STEAM (Física)', '-', '-', '-', 1, 1, 1], ['Química', '-', '-', '-', 2, 2, 2], ['Biología', '-', '-', '-', 2, 2, 2]] },
         { area: 'Educación física', color: C.orange, rows: [['Habilidades deportivas', 2, 2, 2, 2, 2, 2]] },
-        { area: 'Idioma extranjero', color: C.purple, rows: [['Starters', 4, 4, '-', '-', '-', '-'], ['Little learners', '-', '-', 4, 4, '-', '-'], ['Big thinkers', '-', '-', '-', '-', 4, 4]] },
-        { area: 'Arte y cultura', color: C.gold, rows: [['Arte', 2, 2, 2, { v: 1, rs: 2 }, { v: 1, rs: 2 }, { v: 1, rs: 2 }], ['Danzas tradicionales y música', 1, 1, 1, null, null, null]] },
-        { area: 'Educación religiosa', color: C.lgreen, rows: [['Religión', 1, 1, 1, 1, 1, 1]] },
-        { area: 'Habilidades TIC', color: C.magenta, rows: [['Informática y programación', 2, 2, 2, 1, 1, 1], ['Herramientas de marketing digital', '-', '-', '-', 1, 1, 1]] },
-        { area: 'Competencias transversales', color: C.teal, rows: [['Desarrollo de la autonomía', { v: '—', cs: 'all' }], ['Ética y responsabilidad social', { v: '—', cs: 'all' }]] }
+        { area: 'Educación religiosa', color: C.lgreen, rows: [['Educación religiosa', 1, 1, 1, 1, 1, 1]] },
+        { area: 'Informática', color: C.magenta, rows: [['Informática y programación', 2, 2, 2, 2, 2, 2]] },
+        { area: 'Tutoría', color: C.teal, rows: [['Tutoría y orientación educativa', 1, 1, 1, 1, 1, 1]] }
       ],
-      totals: [35, 35, 35, 35, 35, 35],
+      totals: [36, 36, 36, 37, 37, 37],
+      totalsNote: 'De 4.º a 6.º grado hay una hora más: un día a la semana ingresan a las 7:15 a.m.',
       profile: [
         { t: 'Aprendiz autónomo y reflexivo', d: 'Capacidad para planificar y evaluar su propio aprendizaje, desarrollando hábitos de estudio.', c: C.red, i: 'magnifying-glass' },
         { t: 'Responsabilidad global', d: 'Conciencia del rol en la comunidad global y participación en proyectos de bienestar.', c: C.green, i: 'lightbulb' },
@@ -70,25 +73,25 @@
     },
 
     secundaria: {
-      name: 'Secundaria', grades: ['1.º', '2.º', '3.º', '4.º', '5.º'], gradeShort: ['1.º', '2.º', '3.º', '4.º', '5.º'],
-      schedule: '7:20 a.m. – 1:00 p.m.', img: 'assets/img/hero-secundaria.webp',
+      name: 'Secundaria', grades: ['1.º año', '2.º año', '3.º año', '4.º año', '5.º año'], gradeShort: ['1.º', '2.º', '3.º', '4.º', '5.º'],
+      schedule: '7:15 a.m. – 1:40 p.m.', img: 'assets/img/hero-secundaria.webp',
       imgAlt: 'Dos estudiantes de secundaria con uniforme levantando el pulgar',
-      intro: 'De 1.º a 5.º año. Pensamiento científico, inglés, finanzas personales y tecnología, con formación en fe y servicio.',
-      price: 450,
+      intro: 'De 1.º a 5.º año. Pensamiento científico, inglés, emprendimiento y tecnología, con formación en fe y servicio.',
+      price: 540,
       plan: [
-        { area: 'Matemática', color: C.red, rows: [['Aritmética', 2, 2, 2, 2, 2], ['Álgebra', 2, 2, 2, 2, 2], ['Geometría', 2, 2, 2, 2, 2], ['Razonamiento matemático', 2, 2, 2, 2, 2], ['Trigonometría', 2, 2, 2, 2, 2], ['Estadística y probabilidad', '-', '-', '-', 2, 2]] },
-        { area: 'Comunicación', color: C.blue5, rows: [['Lengua y gramática', 2, 2, 2, 2, 2], ['Literatura', 1, 1, 1, 1, 1], ['Plan lector', 1, 1, 1, 1, 1], ['Habilidad verbal', 2, 2, 2, 3, 3]] },
-        { area: 'Ciencia y tecnología', color: C.green, rows: [['Física I', 2, 2, 2, '-', '-'], ['Física II', '-', '-', '-', 2, 2], ['Química general', 2, 2, 2, '-', '-'], ['Química inorgánica', '-', '-', '-', 2, '-'], ['Química orgánica e inorgánica', '-', '-', '-', '-', 2], ['Biología general', 2, 2, 2, '-', '-'], ['Anatomía', '-', '-', '-', 2, 2]] },
-        { area: 'Ciencias sociales', color: C.navy, rows: [['Historia del Perú y universal', 1, 1, 1, 1, 1], ['Geografía', 1, 1, 1, 1, 1], ['Economía, ética y responsabilidad social', '-', '-', '-', 1, 1]] },
-        { area: 'Desarrollo personal, ciudadanía y cívica', color: C.blue5, rows: [['Educación cívica', 1, 1, 1, 1, 1]] },
+        { area: 'Matemática', color: C.red, rows: [['Aritmética', 2, 2, 2, 2, 2], ['Razonamiento matemático', 2, 2, 2, 2, 2], ['Álgebra', 2, 2, 2, 2, 2], ['Geometría', 2, 2, 2, 2, 2], ['Trigonometría', 2, 2, 2, 2, 2], ['Estadística', '-', '-', '-', 1, 1]] },
+        { area: 'Comunicación', color: C.blue5, rows: [['Lenguaje y gramática', 2, 2, 2, 2, 2], ['Razonamiento verbal', 2, 2, 2, 3, 3], ['Plan lector', 2, 2, 2, 1, 1], ['Literatura', 2, 2, 2, 2, 2]] },
+        { area: 'Inglés', color: C.purple, rows: [['Inglés', 4, 4, 4, 4, 4]] },
+        { area: 'Arte y cultura', color: C.gold, rows: [['Arte y cultura', 2, 2, 2, 1, 1]] },
+        { area: 'Ciencia y tecnología', color: C.green, rows: [['Biología', 2, 2, 2, 2, 2], ['Química', 2, 2, 2, 2, 2], ['Física', 2, 2, 2, 2, 2]] },
+        { area: 'Desarrollo personal, ciudadanía y cívica', color: C.blue6, rows: [['Historia universal', 2, 2, 2, 2, 2]] },
+        { area: 'Ciencias sociales', color: C.navy, rows: [['Geografía', 2, 2, 2, 2, 2], ['Historia y economía', 1, 1, 1, 1, 1]] },
         { area: 'Educación física', color: C.orange, rows: [['Habilidades deportivas', 2, 2, 2, 2, 2]] },
-        { area: 'Idioma extranjero', color: C.purple, rows: [['Inglés', 4, 4, 4, 4, 4]] },
-        { area: 'Arte y cultura', color: C.gold, rows: [['Arte', { v: 1, rs: 2 }, { v: 1, rs: 2 }, { v: 1, rs: 2 }, { v: 1, rs: 2 }, { v: 1, rs: 2 }], ['Danzas tradicionales', null, null, null, null, null]] },
-        { area: 'Educación religiosa', color: C.lgreen, rows: [['Religión', 1, 1, 1, 1, 1]] },
-        { area: 'Educación por el trabajo', color: C.magenta, rows: [['Informática y programación', 1, 1, 1, 1, 1], ['Herramientas de marketing digital', 1, 1, 1, 1, 1], ['Finanzas personales', 1, 1, 1, 1, 1]] },
-        { area: 'Competencias transversales', color: C.teal, rows: [['Desarrollo de la autonomía', { v: '—', cs: 'all' }], ['Investigación y sustentación de paper', { v: '—', cs: 'all' }]] }
+        { area: 'Educación religiosa', color: C.lgreen, rows: [['Educación religiosa', 1, 1, 1, 1, 1]] },
+        { area: 'Educación para el trabajo', color: C.magenta, rows: [['Educación para el trabajo', 2, 2, 2, 2, 2]] },
+        { area: 'Tutoría', color: C.teal, rows: [['Tutoría', 1, 1, 1, 1, 1]] }
       ],
-      totals: [36, 36, 36, 39, 39],
+      totals: [41, 41, 41, 41, 41],
       profile: [
         { t: 'Pensador crítico y analítico', d: 'Capacidad para analizar y evaluar información de manera crítica, aplicando pensamiento científico.', c: C.red, i: 'magnifying-glass' },
         { t: 'Liderazgo y trabajo en equipo', d: 'Habilidades de liderazgo colaborativo, fomentando inclusión y respeto mutuo.', c: C.green, i: 'users-three' },
@@ -115,35 +118,61 @@
     ['assets/img/infra-biblioteca.webp', 'Biblioteca']
   ];
 
-  /* DATOS DE EJEMPLO para la presentación — reemplazar con datos reales antes de publicar */
+  /* Admisión 2027 — Boletín Informativo 2027 (16/11/2026) y Calendarización 2027.
+     Vacantes disponibles por grado (Inicial suma la Sede principal y la Sede 2). */
   window.LC_ADMISION = {
     year: 2027,
-    closeDate: '2027-02-28',
-    startDate: '2027-03-06',
-    seats: { Kinder: 12, Primaria: 18, Secundaria: 9 },
-    testimonials: [
-      { name: 'Carmen R.', child: 'Kinder', text: 'Mi hija entra feliz cada mañana. Las maestras la conocen por su nombre y nos cuentan cómo avanza cada semana.' },
-      { name: 'Luis M.', child: 'Primaria', text: 'En un año su lectura y su inglés mejoraron muchísimo. Se nota el acompañamiento personalizado.' },
-      { name: 'Rosa y Jorge T.', child: 'Secundaria', text: 'Buscábamos valores y buen nivel académico. Aquí encontramos las dos cosas y un ambiente seguro.' },
-      { name: 'Patricia V.', child: 'Primaria', text: 'Tenemos dos hijos en el colegio. La comunicación con los docentes es rápida y siempre cercana.' }
+    openDate: '2027-01-01',       // presentación de solicitudes de estudiantes nuevos
+    closeDate: '2027-02-15',      // fin de la asignación de vacantes y pago de matrícula
+    startDate: '2027-03-08',
+    email: 'contacto2027@iep-lacatolica.edu.pe',
+    prices: { Kinder: 500, Primaria: 520, Secundaria: 540 },
+    seatsByGrade: {
+      Kinder: { 'Kinder I': 36, 'Kinder II': 12, 'Kinder III': 10 },
+      Primaria: { '1.º grado': 17, '2.º grado': 2, '3.º grado': 0, '4.º grado': 10, '5.º grado': 22, '6.º grado': 2 },
+      Secundaria: { '1.º año': 5, '2.º año': 9, '3.º año': 16, '4.º año': 12, '5.º año': 1 }
+    },
+    seats: { Kinder: 58, Primaria: 53, Secundaria: 43 },
+    classSize: { Kinder: '14 a 18', Primaria: '24', Secundaria: '24' },
+    // Cronograma de matrícula para estudiantes nuevos (y ratificación de antiguos)
+    phases: [
+      { from: '2026-12-17', to: '2026-12-31', label: 'Ratificación de estudiantes antiguos', who: 'antiguos', note: 'Por Cubicol. Desde el 31 de diciembre se liberan las vacantes no ratificadas.' },
+      { from: '2027-01-01', to: '2027-01-01', label: 'Presentación de solicitudes', note: 'Desde el 1 de enero recibimos las solicitudes de estudiantes nuevos.' },
+      { from: '2027-01-04', to: '2027-02-08', label: 'Revisión de solicitudes', note: 'Revisamos cada solicitud y nos comunicamos con la familia.' },
+      { from: '2027-01-04', to: '2027-02-15', label: 'Asignación de vacante y pago de matrícula', note: 'Con la vacante asignada, se paga la matrícula para asegurarla.' },
+      { from: '2027-01-11', to: '2027-02-26', label: 'Entrega de documentos', note: 'DNI y, si viene de otro colegio, los documentos de traslado.' },
+      { from: '2027-01-18', to: '2027-02-26', label: 'Registro en el SIAGIE', note: 'El colegio registra al estudiante en el sistema del Minedu.' }
     ],
+    // Año escolar 2027
+    year2027: {
+      terms: [
+        { name: 'I bimestre', from: '2027-03-08', to: '2027-05-14', units: 'Unidades I y II' },
+        { name: 'II bimestre', from: '2027-05-17', to: '2027-07-23', units: 'Unidades III y IV' },
+        { name: 'Vacaciones', from: '2027-07-26', to: '2027-08-11', rest: true },
+        { name: 'III bimestre', from: '2027-08-12', to: '2027-10-12', units: 'Unidades V y VI' },
+        { name: 'IV bimestre', from: '2027-10-13', to: '2027-12-17', units: 'Unidades VII y VIII' }
+      ],
+      events: [
+        { date: '2027-03-08', label: 'Inicio de clases' },
+        { date: '2027-03-29', label: 'Reunión general de padres de Inicial' },
+        { date: '2027-03-30', label: 'Reunión general de padres de Primaria' },
+        { date: '2027-03-31', label: 'Reunión general de padres de Secundaria' },
+        { date: '2027-12-17', label: 'Último día de clases' },
+        { date: '2027-12-20', label: 'Ceremonia de graduación' },
+        { date: '2027-12-23', label: 'Clausura del año escolar' }
+      ]
+    },
     faq: [
-      { q: '¿Cuánto cuesta la pensión y la matrícula?', a: 'Matrícula y pensión mensual 2027: S/ 410 en Kinder y S/ 450 en Primaria y Secundaria. Incluye el pack de libros.', link: '#inversion' },
-      { q: '¿Desde qué edad pueden ingresar?', a: 'Desde los 3 años cumplidos al 31 de marzo de 2027 (Kinder I). Use el selector de edad del inicio para ver el grado que le corresponde.' },
-      { q: '¿Qué documentos necesito?', a: 'DNI del estudiante y del apoderado, libreta o informe del año anterior y constancia de no adeudo. Revise la lista completa.', link: '#requisitos' },
-      { q: '¿Cuál es el horario de clases?', a: 'Kinder de 8:30 a.m. a 1:00 p.m.; Primaria de 8:05 a.m. a 1:45 p.m.; Secundaria de 7:20 a.m. a 1:00 p.m.' },
-      { q: '¿Quedan vacantes?', a: 'Sí, pero son limitadas: 12 en Kinder, 18 en Primaria y 9 en Secundaria. Se asignan por orden de solicitud.' },
-      { q: '¿Hay descuento por hermanos?', a: 'Sí: 10 % de descuento en la pensión a partir del segundo hijo matriculado.' },
-      { q: '¿Cuándo cierra la matrícula?', a: 'El 28 de febrero de 2027 o antes, si se completan las vacantes. Las clases empiezan el 6 de marzo de 2027.' },
-      { q: '¿Puedo visitar el colegio antes de matricular?', a: 'Claro. Escríbanos por WhatsApp y coordinamos una visita guiada de lunes a viernes.' }
-    ],
-    calendar: [
-      { date: '2026-12-01', label: 'Inicio de solicitudes de vacante' },
-      { date: '2027-01-11', label: 'Entrevistas con las familias' },
-      { date: '2027-01-25', label: 'Matrícula de estudiantes nuevos' },
-      { date: '2027-02-28', label: 'Cierre de matrícula' },
-      { date: '2027-03-04', label: 'Jornada de bienvenida a las familias' },
-      { date: '2027-03-06', label: 'Inicio de clases' }
+      { q: '¿Cuánto cuesta la matrícula y la pensión?', a: 'En 2027 la matrícula y cada pensión cuestan lo mismo: S/ 500 en Inicial, S/ 520 en Primaria y S/ 540 en Secundaria. Son 10 pensiones, de marzo a diciembre. No cobramos cuota de ingreso.', link: '#inversion' },
+      { q: '¿Cuándo vence cada pensión?', a: 'El último día de cada mes, de marzo a noviembre. La de diciembre vence el 17 de diciembre, último día de clases. No se cobran pensiones adelantadas.', link: '#inversion' },
+      { q: '¿Desde cuándo puedo solicitar una vacante?', a: 'Desde el 1 de enero de 2027. La asignación de vacantes y el pago de la matrícula van del 4 de enero al 15 de febrero. Si nos deja sus datos hoy, le avisamos apenas se abra.', link: '#cronograma' },
+      { q: '¿Qué documentos necesito?', a: 'DNI del estudiante y de los padres o apoderado. Si viene de otro colegio: ficha única de matrícula, constancia de no adeudo, informe de progreso y constancia de comportamiento.', link: '#requisitos' },
+      { q: '¿Cuál es el horario de clases?', a: 'Inicial de 8:15 a.m. a 1:00 p.m.; Primaria de 8:00 a.m. a 1:40 p.m.; Secundaria de 7:15 a.m. a 1:40 p.m. De 4.º a 6.º de Primaria, un día a la semana ingresan a las 7:15 a.m.' },
+      { q: '¿Cuántos estudiantes hay por aula?', a: 'En Inicial, 14 en 3 y 4 años y 18 en 5 años. En Primaria y Secundaria, 24 por aula. Cada aula reserva 2 vacantes para estudiantes con necesidades educativas especiales.' },
+      { q: '¿Qué edad debe tener para Kinder?', a: '3 años para Kinder I, 4 para Kinder II y 5 para Kinder III. Inicial funciona en dos sedes: Jr. Tarapacá 634 y Pasaje San Martín.' },
+      { q: '¿Hay que comprar libros?', a: 'Solo el libro de inglés, y los padres participan en su elección. El material educativo se entrega durante el I bimestre y los útiles se piden de forma progresiva.' },
+      { q: '¿Cuándo empiezan y terminan las clases?', a: 'Empiezan el 8 de marzo y terminan el 17 de diciembre de 2027. La clausura es el 23 de diciembre. Las vacaciones de medio año son del 26 de julio al 11 de agosto.', link: '#calendario' },
+      { q: '¿Puedo visitar el colegio antes de matricular?', a: 'Sí. Escríbanos por WhatsApp y coordinamos una visita.' }
     ]
   };
 })();

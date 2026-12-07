@@ -11,21 +11,24 @@ LEVELS = [
     dict(key="kinder", name="Kinder", fit="3.70", n="01", img="hero-kinder.webp", w=1260, h=625,
          alt="Niñas y niños de Kinder con uniforme, sonriendo y con las manos en alto",
          tagline="Curiosos e inquisitivos",
-         lead="Kinder I, II y III. Aprendizaje a través del juego, la exploración y el acompañamiento cercano de docentes y familias.",
-         grades="Kinder I, II y III", schedule="8:30 a.m. – 1:00 p.m.", hours="25 horas semanales",
-         traits=8, price=410, sticker="Exploramos jugando", form="Kinder"),
+         lead="Kinder I, II y III (3, 4 y 5 años). Aprenden jugando, explorando y con el acompañamiento cercano de docentes y familias.",
+         grades="Kinder I, II y III", schedule="8:15 a.m. – 1:00 p.m.", hours="25 horas semanales",
+         traits=8, price=500, size="14 a 18 niños por aula", sedes=True,
+         how="El juego es el centro del aprendizaje: actividades permanentes, juego libre en sectores, proyectos y psicomotricidad, con material concreto para ganar autonomía.", sticker="Exploramos jugando", form="Kinder"),
     dict(key="primaria", name="Primaria", fit="4.81", n="02", img="hero-primaria.webp", w=1120, h=710,
          alt="Estudiante de primaria y compañero con uniforme, sentados y sonriendo",
          tagline="Aprendices autónomos y reflexivos",
-         lead="De 1.º a 6.º grado. Bases sólidas en matemática, comunicación, ciencias, inglés y tecnología, con formación en fe y valores.",
-         grades="1.º a 6.º grado", schedule="8:05 a.m. – 1:45 p.m.", hours="35 horas semanales",
-         traits=10, price=450, sticker="Hábitos de estudio", form="Primaria"),
+         lead="De 1.º a 6.º grado. Bases sólidas en matemática, comunicación, ciencias, inglés y programación, con formación en fe y valores.",
+         grades="1.º a 6.º grado", schedule="8:00 a.m. – 1:40 p.m.", hours="36 a 37 horas semanales",
+         traits=10, price=520, size="24 estudiantes por aula", sedes=False,
+         how="Parten de la vivencia y del material concreto para llegar a la representación gráfica y simbólica, con hábitos de estudio y laboratorio STEAM desde 4.º grado.", sticker="Hábitos de estudio", form="Primaria"),
     dict(key="secundaria", name="Secundaria", fit="6.22", n="03", img="hero-secundaria.webp", w=920, h=775,
          alt="Dos estudiantes de secundaria con uniforme levantando el pulgar",
          tagline="Pensadores críticos y analíticos",
-         lead="De 1.º a 5.º año. Pensamiento científico, inglés, finanzas personales y tecnología, con formación en fe y servicio.",
-         grades="1.º a 5.º año", schedule="7:20 a.m. – 1:00 p.m.", hours="36 a 39 horas semanales",
-         traits=10, price=450, sticker="Pensamiento científico", form="Secundaria"),
+         lead="De 1.º a 5.º año. Pensamiento científico, inglés, emprendimiento y tecnología, con formación en fe y servicio.",
+         grades="1.º a 5.º año", schedule="7:15 a.m. – 1:40 p.m.", hours="41 horas semanales",
+         traits=10, price=540, size="24 estudiantes por aula", sedes=False,
+         how="Pensamiento crítico, argumentación, investigación y proyectos de emprendimiento, con mayor exigencia académica y su proyecto de vida.", sticker="Pensamiento científico", form="Secundaria"),
 ]
 
 WAVE = ('<svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
@@ -45,6 +48,13 @@ def lvl_card(o):
 
 
 CURRENT = ' aria-current="page"'
+
+SEDES = '''<div class="sedes" data-stagger>
+        <p class="sedes__t" data-reveal>Inicial funciona en dos sedes</p>
+        <div class="sedes__card" data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><b>Sede principal</b><span>Jr. Tarapacá 634</span></div>
+        <div class="sedes__card" data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><b>Sede 2</b><span>Pasaje San Martín</span></div>
+      </div>'''
+
 
 
 def page(L):
@@ -127,13 +137,15 @@ def page(L):
       <div class="sec-head">
         <p class="eyebrow eyebrow--gold" data-reveal>Jornada escolar</p>
         <h2 class="h-sec" id="t-jornada" data-split>Un año en <em>{L["name"]}</em></h2>
-        <p class="lead" data-reveal>Fechas del calendario de Matrículas 2027.</p>
+        <p class="lead" data-reveal>{L["how"]}</p>
       </div>
-      <div class="day" data-stagger>
+      <div class="day day--4" data-stagger>
         <div class="day-card" data-reveal><i class="ph-fill ph-clock" aria-hidden="true"></i><small>Horario de clases</small><b>{L["schedule"]}</b></div>
-        <div class="day-card" data-reveal><i class="ph-fill ph-calendar-plus" aria-hidden="true"></i><small>Inicio de clases</small><b>6 de marzo de 2027</b></div>
-        <div class="day-card" data-reveal><i class="ph-fill ph-confetti" aria-hidden="true"></i><small>Último día de clases</small><b>21 de diciembre de 2027</b></div>
+        <div class="day-card" data-reveal><i class="ph-fill ph-users-three" aria-hidden="true"></i><small>Tamaño del aula</small><b>{L["size"]}</b></div>
+        <div class="day-card" data-reveal><i class="ph-fill ph-calendar-plus" aria-hidden="true"></i><small>Inicio de clases</small><b>8 de marzo de 2027</b></div>
+        <div class="day-card" data-reveal><i class="ph-fill ph-confetti" aria-hidden="true"></i><small>Último día de clases</small><b>17 de diciembre de 2027</b></div>
       </div>
+      {SEDES if L["sedes"] else ""}
       <a class="link-arrow" href="admision.html#calendario" style="margin-top:32px" data-reveal>Ver el calendario académico completo <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
     </div>
   </section>
@@ -143,16 +155,17 @@ def page(L):
       <div>
         <p class="eyebrow" data-reveal>Inversión educativa</p>
         <h2 class="h-sec" id="t-inv" data-split>Inversión en <em>{L["name"]}</em></h2>
-        <p class="lead" data-reveal>Montos publicados en Matrículas 2027.</p>
+        <p class="lead" data-reveal>Montos del Boletín Informativo 2027. La matrícula y cada una de las 10 pensiones cuestan lo mismo.</p>
         <ul class="incl" data-reveal>
-          <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Incluye material educativo (pack de libros).</li>
-          <li><i class="ph-fill ph-x-circle" aria-hidden="true"></i>No incluye libro de inglés.</li>
+          <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Sin cuota de ingreso.</li>
+          <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i>10 pensiones, de marzo a diciembre, sin cobros adelantados.</li>
+          <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Solo se pide el libro de inglés.</li>
         </ul>
         <a class="link-arrow" href="admision.html#requisitos" style="margin-top:20px" data-reveal>Ver requisitos de matrícula <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
       </div>
       <div class="price-duo" data-stagger>
         <div class="price-tile" data-reveal="scale"><span>Matrícula</span><b><small>S/</small><span data-count="{L["price"]}">{L["price"]}</span></b></div>
-        <div class="price-tile" data-reveal="scale"><span>Mensualidad</span><b><small>S/</small><span data-count="{L["price"]}">{L["price"]}</span></b></div>
+        <div class="price-tile" data-reveal="scale"><span>Pensión mensual</span><b><small>S/</small><span data-count="{L["price"]}">{L["price"]}</span></b></div>
       </div>
     </div>
   </section>
@@ -172,7 +185,7 @@ def page(L):
     <div class="container adm-close__inner">
       <p class="eyebrow eyebrow--gold" data-reveal><span class="pulse-dot" aria-hidden="true"></span> Admisión 2027</p>
       <h2 class="h-sec" id="t-reserva" data-split>Reserve la vacante de su hijo en <em data-underline>{L["name"]}</em></h2>
-      <p class="adm-close__seats" data-reveal>Quedan <b data-seats="{L["form"]}"></b> vacantes para 2027 · Cierre de matrícula: 28 de febrero</p>
+      <p class="adm-close__seats" data-reveal><b data-seats="{L["form"]}"></b> vacantes disponibles para 2027. Solicitudes desde el 1 de enero.</p>
       <div class="adm-close__ctas" data-reveal="pop">
         <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html?nivel={L["form"]}#solicitar">Solicitar vacante en {L["name"]} <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
         <a class="adm-close__wa" href="https://wa.me/51944795791?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20{L["form"]}%202027." target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>Consultar por WhatsApp</a>

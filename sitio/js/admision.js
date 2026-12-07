@@ -58,7 +58,17 @@
     return Math.max(0, Math.round((end - today) / 86400000));
   }
 
-  var LCAdm = { GRADES: GRADES, WA: WA, gradeForAge: gradeForAge, parsePrefill: parsePrefill, formUrl: formUrl, waText: waText, daysUntil: daysUntil };
+  function isoDay(iso) { var p = String(iso).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+
+  // Estado de cada fase del cronograma respecto de hoy: 'done', 'now' o 'next'
+  function phaseStates(phases, now) {
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return phases.map(function (ph) {
+      return today > isoDay(ph.to) ? 'done' : today >= isoDay(ph.from) ? 'now' : 'next';
+    });
+  }
+
+  var LCAdm = { GRADES: GRADES, WA: WA, gradeForAge: gradeForAge, parsePrefill: parsePrefill, formUrl: formUrl, waText: waText, daysUntil: daysUntil, phaseStates: phaseStates };
 
   if (typeof module !== 'undefined' && module.exports) { module.exports = LCAdm; return; }
   window.LCAdm = LCAdm;
@@ -182,11 +192,17 @@
         if (!g) {
           box.innerHTML = '<p class="age__level">Conversemos su caso</p><p class="age__seats">Escríbanos y le orientamos sobre el grado adecuado.</p><a class="btn btn--gold btn--xl" href="' + WA + '" target="_blank" rel="noopener">Escríbanos por WhatsApp</a>';
         } else {
-          var seats = (DATA.seats || {})[g.level];
+          var seats = ((DATA.seatsByGrade || {})[g.level] || {})[g.grade];
+          var price = (DATA.prices || {})[g.level];
+          var seatTxt = seats == null ? '' : seats > 0
+            ? '<p class="age__seats"><i class="ph-fill ph-users-three" aria-hidden="true"></i> <b>' + seats + '</b> ' + (seats === 1 ? 'vacante disponible' : 'vacantes disponibles') + ' en ' + g.grade + '</p>'
+            : '<p class="age__seats"><i class="ph-fill ph-info" aria-hidden="true"></i> ' + g.grade + ' no tiene vacantes por ahora. Escríbanos y le avisamos si se libera alguna.</p>';
           box.innerHTML = '<p class="age__eyebrow">Para el año escolar 2027 le corresponde</p>' +
-            '<p class="age__level">' + g.level + ' · <em>' + g.grade + '</em></p>' +
-            (seats != null ? '<p class="age__seats"><i class="ph-fill ph-users-three" aria-hidden="true"></i> Quedan <b>' + seats + '</b> vacantes en ' + g.level + '</p>' : '') +
-            '<a class="btn btn--gold btn--xl btn--shine" href="' + formUrl(g.level, g.grade) + '">Solicitar vacante para ' + g.grade + ' <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>';
+            '<p class="age__level">' + g.level + ', <em>' + g.grade + '</em></p>' + seatTxt +
+            (price ? '<p class="age__price">Matrícula y pensión mensual: S/ ' + price + '</p>' : '') +
+            (seats === 0
+              ? '<a class="btn btn--gold btn--xl" href="' + WA + '?text=' + encodeURIComponent('Hola, deseo saber si se libera una vacante para ' + g.grade + ' (' + g.level + ') 2027.') + '" target="_blank" rel="noopener">Consultar por WhatsApp <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i></a>'
+              : '<a class="btn btn--gold btn--xl btn--shine" href="' + formUrl(g.level, g.grade) + '">Solicitar vacante para ' + g.grade + ' <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>');
         }
         box.classList.remove('is-in'); void box.offsetWidth; box.classList.add('is-in');
       });
@@ -215,22 +231,96 @@
     }).join('');
   }
 
-  /* ---------- Fechas clave de admisión ---------- */
+  /* ---------- Fechas ---------- */
   var MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-  function longDate(iso) { var p = iso.split('-'); return parseInt(p[2], 10) + ' de ' + MONTHS[parseInt(p[1], 10) - 1] + ' de ' + p[0]; }
-  function renderCalendar() {
-    var ul = $('[data-adm-calendar]');
-    if (!ul || !DATA.calendar) return;
-    ul.innerHTML = DATA.calendar.map(function (c) {
-      return '<li class="date-chip" data-reveal="scale"><small>' + esc(c.label) + '</small><b>' + longDate(c.date) + '</b></li>';
+  var MON = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'];
+  function longDate(iso, year) { var p = iso.split('-'); return parseInt(p[2], 10) + ' de ' + MONTHS[parseInt(p[1], 10) - 1] + (year ? ' de ' + p[0] : ''); }
+  function range(a, b) {
+    if (a === b) return longDate(a);
+    var pa = a.split('-'), pb = b.split('-');
+    return (pa[1] === pb[1] ? parseInt(pa[2], 10) : longDate(a)) + ' al ' + longDate(b) + (pa[0] !== pb[0] ? ' de ' + pb[0] : '');
+  }
+
+  /* ---------- Línea de tiempo con marcador de hoy (cronograma de admisión y año escolar) ---------- */
+  function timeline(box, items, opts) {
+    var start = isoDay(opts.from), end = isoDay(opts.to), span = end - start, now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    function pct(d) { return Math.max(0, Math.min(100, (d - start) / span * 100)); }
+    var states = phaseStates(items, now);
+    // Meses del eje
+    var ticks = '', m = new Date(start.getFullYear(), start.getMonth(), 1);
+    while (m <= end) {
+      if (m >= start) ticks += '<span class="tl__tick" style="left:' + pct(m).toFixed(2) + '%">' + MON[m.getMonth()] + (m.getMonth() === 0 ? ' ' + m.getFullYear() : '') + '</span>';
+      m = new Date(m.getFullYear(), m.getMonth() + 1, 1);
+    }
+    var showToday = today >= start && today <= end;
+    var rows = items.map(function (it, i) {
+      var l = pct(isoDay(it.from)), r = pct(new Date(isoDay(it.to).getTime() + 86400000));
+      var dot = it.from === it.to;
+      return '<li class="tl__row is-' + states[i] + (it.rest ? ' is-rest' : '') + '">' +
+        '<button type="button" class="tl__btn" data-i="' + i + '" aria-pressed="false">' +
+        '<span class="tl__label">' + esc(it.label || it.name) + '<small>' + range(it.from, it.to) + '</small></span>' +
+        '<span class="tl__lane" aria-hidden="true"><span class="tl__bar' + (dot ? ' tl__bar--dot' : '') + '" style="left:' + l.toFixed(2) + '%;width:' + (dot ? 0 : (r - l).toFixed(2)) + '%"></span></span>' +
+        '</button></li>';
+    }).join('');
+    box.innerHTML = '<div class="tl__axis" aria-hidden="true"><span></span><span class="tl__ticks">' + ticks + '</span></div>' +
+      '<div class="tl__body">' + (showToday ? '<span class="tl__today" style="--x:' + pct(today).toFixed(2) + '" aria-hidden="true"><b>Hoy</b></span>' : '') +
+      '<ol class="tl__rows">' + rows + '</ol></div>' +
+      '<div class="tl__detail" aria-live="polite"></div>';
+    if (showToday) { box.classList.add('has-today'); box.style.setProperty('--x', pct(today).toFixed(2)); }
+    var detail = $('.tl__detail', box), btns = $$('.tl__btn', box);
+    var STATE = { done: 'Terminó', now: 'En curso', next: 'Próximamente' };
+    function pick(i) {
+      btns.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
+      var it = items[i], st = states[i], extra = '';
+      if (st === 'next') { var d = daysUntil(it.from, now); extra = d === 1 ? 'Empieza mañana.' : 'Empieza en ' + d + ' días.'; }
+      if (st === 'now') { var e = daysUntil(it.to, now); extra = e === 0 ? 'Termina hoy.' : 'Quedan ' + e + ' días.'; }
+      detail.innerHTML = '<p class="tl__state tl__state--' + st + '">' + STATE[st] + '</p>' +
+        '<p class="tl__dt">' + esc(it.label || it.name) + '</p>' +
+        '<p class="tl__dd">' + [range(it.from, it.to), it.note || it.units, extra].filter(Boolean).map(function (t) { return esc(String(t).replace(/\.$/, '')) + '.'; }).join(' ') + '</p>';
+    }
+    btns.forEach(function (b, i) { b.addEventListener('click', function () { pick(i); }); });
+    // Abre con la fase en curso, o la próxima
+    var first = states.indexOf('now'); if (first < 0) first = states.indexOf('next'); if (first < 0) first = items.length - 1;
+    pick(first);
+  }
+  function renderTimelines() {
+    var a = $('[data-adm-timeline]');
+    if (a && DATA.phases) timeline(a, DATA.phases, { from: '2026-12-01', to: '2027-02-28' });
+    var y = $('[data-year-timeline]');
+    if (y && DATA.year2027) timeline(y, DATA.year2027.terms, { from: '2027-03-01', to: '2027-12-31' });
+    var ev = $('[data-year-events]');
+    if (ev && DATA.year2027) ev.innerHTML = DATA.year2027.events.map(function (e) {
+      return '<li><b>' + longDate(e.date) + '</b><span>' + esc(e.label) + '</span></li>';
     }).join('');
   }
 
-  /* ---------- Cuenta regresiva al cierre de matrícula ---------- */
+  /* ---------- Vacantes disponibles por grado (Admisión) ---------- */
+  function renderGradeSeats() {
+    $$('[data-grade-seats]').forEach(function (ul) {
+      var lvl = ul.getAttribute('data-grade-seats'), map = (DATA.seatsByGrade || {})[lvl] || {};
+      var max = 0; Object.keys(map).forEach(function (k) { max = Math.max(max, map[k]); });
+      ul.innerHTML = GRADES[lvl].map(function (gname, i) {
+        var n = map[gname] || 0;
+        return '<li class="gs' + (n ? '' : ' gs--full') + '">' +
+          '<span class="gs__g">' + gname + '</span>' +
+          '<span class="gs__bar" aria-hidden="true"><span style="--w:' + (max ? n / max : 0).toFixed(3) + '"></span></span>' +
+          '<b class="gs__n">' + (n ? n : 'Completo') + '</b>' +
+          (n ? '<a class="gs__go" href="' + formUrl(lvl, gname) + '" aria-label="Solicitar vacante para ' + gname + ' de ' + lvl + '"><i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>' : '<span class="gs__go gs__go--off" aria-hidden="true"></span>') +
+          '</li>';
+      }).join('');
+    });
+  }
+
+  /* ---------- Cuenta regresiva: apertura de solicitudes y luego cierre de la asignación ---------- */
   function fillCountdown() {
     if (!DATA.closeDate) return;
-    var d = LCAdm.daysUntil(DATA.closeDate, new Date());
+    var now = new Date(), before = DATA.openDate && daysUntil(DATA.openDate, now) > 0;
+    var target = before ? DATA.openDate : DATA.closeDate;
+    var d = daysUntil(target, now);
     $$('[data-days-left]').forEach(function (el) { el.textContent = d; el.setAttribute('data-count', d); });
+    $$('[data-days-label]').forEach(function (el) { el.firstChild.nodeValue = before ? 'días para que se abran las solicitudes' : 'días para el cierre de la asignación de vacantes'; });
+    $$('[data-days-date]').forEach(function (el) { el.textContent = longDate(target, true); });
   }
 
   /* ---------- Reels: carrusel 3D; el del centro carga el reproductor oficial de Instagram ---------- */
@@ -314,9 +404,10 @@
     var txt = $('[data-toast-text]', box), k = 0, timer = null, hideT = null;
     var seats = 0; Object.keys(DATA.seats || {}).forEach(function (s) { seats += DATA.seats[s]; });
     var msgs = [
-      'Quedan solo <b>' + seats + '</b> vacantes para Kinder, Primaria y Secundaria.',
-      'Faltan <b>' + (DATA.closeDate ? LCAdm.daysUntil(DATA.closeDate, new Date()) : '') + ' días</b> para el cierre de matrícula.',
-      'Agende una <b>visita guiada</b> y conozca el colegio con su hijo.'
+      '<b>' + seats + '</b> vacantes para Kinder, Primaria y Secundaria en 2027.',
+      'Solicitudes de vacante desde el <b>1 de enero</b>. Déjenos sus datos y le avisamos.',
+      'Sin cuota de ingreso. Matrícula desde <b>S/ ' + ((DATA.prices || {}).Kinder || 500) + '</b>.',
+      'Agende una <b>visita</b> y conozca el colegio con su hijo.'
     ];
     function blocked() {
       return html.classList.contains('adm-pop-open') || document.body.classList.contains('menu-open') ||
@@ -343,7 +434,8 @@
   initReels();
   initToast();
   renderFaq();
-  renderCalendar();
+  renderTimelines();
+  renderGradeSeats();
   initAgePicker();
   initTestimonials();
   initPopup();
