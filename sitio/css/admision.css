@@ -626,3 +626,11 @@ html.a11y-links :is(main, footer, .ask) a:not(.btn) { text-decoration: underline
 html.a11y-links :is(main, footer, header, .ask) :is(a.btn, button.btn, .hub__lvl > a, .age__btn, .sites__tab) { box-shadow: 0 0 0 3px var(--gold-500); }
 /* Lectura cómoda */
 html.a11y-spacing :is(main, footer, .ask) :is(p, li, summary, dd, .ask__msg) { line-height: 1.85 !important; letter-spacing: .03em !important; word-spacing: .12em !important; }
+
+/* Portada del inicio: crece con su contenido para que la onda nunca tape los botones (pantallas bajas de PC) */
+.hs--static { height: auto; min-height: max(560px, calc(100svh - var(--trust-h))); }
+.hs--static .hs__inner { height: auto; min-height: inherit; padding-bottom: calc(clamp(56px, 8vw, 110px) + 36px); }
+@media (min-width: 768px) and (max-height: 820px) {
+  .hs--static .hs__title--mat { font-size: clamp(56px, 15vh, 128px); }
+  .hs--static .hs__inner { padding-top: calc(var(--chrome-h) + 40px); }
+}
