@@ -8,6 +8,19 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var phone = window.matchMedia('(max-width: 767px)');
 
+  /* ====================== Vidrio líquido ====================== */
+  // La refracción del borde solo la dibuja Chromium (Safari y Firefox muestran vidrio esmerilado)
+  var ua = navigator.userAgent;
+  if (/Chrome\//.test(ua) && !/Edg\/|OPR\/|SamsungBrowser|Firefox/.test(ua) && !/iPhone|iPad/.test(ua)) html.classList.add('lg-refract');
+  // Brillo que sigue al mouse o al dedo dentro de cada botón de vidrio
+  document.addEventListener('pointermove', function (e) {
+    var b = e.target.closest && e.target.closest('.a11y-btn, .header-cubicol, .menu-btn, .ask__fab');
+    if (!b) return;
+    var r = b.getBoundingClientRect();
+    b.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    b.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+  }, { passive: true });
+
   /* ====================== Hoja (sheet) ====================== */
   var scrim = $('[data-scrim]'), current = null, trigger = null;
   var FOCUSABLE = 'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])';

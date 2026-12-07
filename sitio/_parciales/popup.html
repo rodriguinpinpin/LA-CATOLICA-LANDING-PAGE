@@ -1,3 +1,12 @@
+  <!-- Filtro de refracción del vidrio líquido (solo lo dibujan los navegadores Chromium; ver css/glass.css) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="lg-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="2" seed="7" result="n"/>
+      <feGaussianBlur in="n" stdDeviation="1.5" result="nb"/>
+      <feDisplacementMap in="SourceGraphic" in2="nb" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
   <!-- Pop-up “Admisión 2027” (se muestra una vez por visita; lógica en js/admision.js) -->
   <div class="adm-pop" role="dialog" aria-modal="true" aria-labelledby="adm-pop-t" aria-describedby="adm-pop-d" hidden>
     <div class="adm-pop__backdrop" data-adm-close></div>

@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="css/bundle.css?v=15">
   <link rel="stylesheet" href="css/site.css?v=22">
   <link rel="stylesheet" href="css/admision.css?v=20">
+  <link rel="stylesheet" href="css/glass.css?v=1">
   <script>
     /* Movimiento: sigue la preferencia del sistema operativo. ?motion=on fuerza animaciones (solo esa visita). */
     (function (h) {
@@ -40,7 +41,7 @@
       setTimeout(function () { h.classList.add('is-ready'); }, 4000);
     })(document.documentElement);
   </script>
-  <script src="js/a11y.js?v=1" defer></script>
+  <script src="js/a11y.js?v=2" defer></script>
   <script src="js/data.js?v=18" defer></script>
   <script src="js/admision.js?v=18" defer></script>
   <script src="js/app.js?v=17" defer></script>
@@ -329,6 +330,15 @@
   </footer>
 <!-- @end footer -->
 <!-- @include popup -->
+  <!-- Filtro de refracción del vidrio líquido (solo lo dibujan los navegadores Chromium; ver css/glass.css) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="lg-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="2" seed="7" result="n"/>
+      <feGaussianBlur in="n" stdDeviation="1.5" result="nb"/>
+      <feDisplacementMap in="SourceGraphic" in2="nb" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
   <!-- Pop-up “Admisión 2027” (se muestra una vez por visita; lógica en js/admision.js) -->
   <div class="adm-pop" role="dialog" aria-modal="true" aria-labelledby="adm-pop-t" aria-describedby="adm-pop-d" hidden>
     <div class="adm-pop__backdrop" data-adm-close></div>

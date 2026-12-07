@@ -1,0 +1,66 @@
+/* “La Católica” — Vidrio líquido en los botones de arriba y en “¿Tiene alguna pregunta?”.
+   Chromium dibuja además la refracción del borde (filtro SVG #lg-refract en _parciales/popup.html);
+   Safari muestra vidrio esmerilado. Con alto contraste o sin transparencias, todo queda sólido. */
+
+/* ---------- Botones de arriba sobre la portada (fondo oscuro) ---------- */
+.a11y-btn, .header-cubicol, .menu-btn {
+  border: 1px solid rgba(255, 255, 255, .42);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, .04) 60%), rgba(255, 255, 255, .08);
+  -webkit-backdrop-filter: blur(14px) saturate(1.8);
+  backdrop-filter: blur(14px) saturate(1.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -1px 1px rgba(255, 255, 255, .1), 0 8px 22px -10px rgba(0, 20, 48, .55);
+}
+.header-cta {
+  border: 1px solid rgba(255, 255, 255, .55);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 55%), rgba(241, 179, 0, .9);
+  -webkit-backdrop-filter: blur(14px) saturate(1.8);
+  backdrop-filter: blur(14px) saturate(1.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -2px 3px rgba(122, 79, 0, .18), 0 10px 24px -10px rgba(122, 79, 0, .6);
+}
+
+/* ---------- Al bajar, la barra es clara: vidrio claro con borde azul suave ---------- */
+.chrome.is-scrolled .a11y-btn, .chrome.is-scrolled .header-cubicol, .chrome.is-scrolled .menu-btn {
+  border-color: rgba(0, 37, 89, .16);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .45) 60%), rgba(0, 54, 108, .06);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 1px rgba(0, 37, 89, .06), 0 6px 16px -8px rgba(0, 37, 89, .35);
+}
+.menu-open .menu-btn { border-color: rgba(255, 255, 255, .42); background: rgba(255, 255, 255, .1); }
+.a11y-btn.is-active { background: linear-gradient(150deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 55%), rgba(241, 179, 0, .92); border-color: rgba(255, 255, 255, .6); color: var(--navy-900); }
+
+/* ---------- “¿Tiene alguna pregunta?”: vidrio azul ---------- */
+.ask__fab {
+  border: 1px solid rgba(255, 255, 255, .5);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, 0) 55%), rgba(0, 112, 183, .82);
+  -webkit-backdrop-filter: blur(14px) saturate(1.8);
+  backdrop-filter: blur(14px) saturate(1.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -2px 4px rgba(0, 37, 89, .25), 0 14px 30px -10px rgba(0, 37, 89, .55);
+}
+
+/* ---------- Refracción (Chromium) ---------- */
+.lg-refract :is(.a11y-btn, .header-cubicol, .menu-btn, .header-cta, .ask__fab) {
+  -webkit-backdrop-filter: url(#lg-refract) blur(8px) saturate(1.8);
+  backdrop-filter: url(#lg-refract) blur(8px) saturate(1.8);
+}
+
+/* ---------- Brillo que sigue al dedo o al mouse al tocar ---------- */
+.a11y-btn, .menu-btn, .ask__fab { position: relative; overflow: hidden; isolation: isolate; }
+.a11y-btn::after, .header-cubicol::after, .menu-btn::after, .ask__fab::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(60% 80% at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .45), transparent 70%);
+  opacity: 0; transition: opacity 260ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .a11y-btn:hover::after, .header-cubicol:hover::after, .menu-btn:hover::after, .ask__fab:hover::after { opacity: 1; }
+}
+.a11y-btn:active::after, .header-cubicol:active::after, .menu-btn:active::after, .ask__fab:active::after { opacity: 1; }
+
+/* ---------- Sin transparencias ---------- */
+html.a11y-contrast :is(.a11y-btn, .header-cubicol, .menu-btn, .header-cta, .ask__fab) { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+html.a11y-contrast :is(.a11y-btn, .header-cubicol, .menu-btn) { background: var(--navy-900); color: #fff; border: 2px solid #fff; }
+html.a11y-contrast .header-cta { background: var(--gold-500); border: 2px solid var(--navy-900); }
+html.a11y-contrast .ask__fab { background: var(--blue-600); border: 2px solid #fff; }
+@media (prefers-reduced-transparency: reduce) {
+  :is(.a11y-btn, .header-cubicol, .menu-btn, .header-cta, .ask__fab) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .ask__fab { background: var(--blue-600); }
+  .header-cta { background: var(--gold-500); }
+}
