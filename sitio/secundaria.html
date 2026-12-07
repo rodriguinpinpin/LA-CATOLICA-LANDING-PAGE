@@ -23,8 +23,8 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <link rel="stylesheet" href="css/tokens.css?v=15">
   <link rel="stylesheet" href="css/bundle.css?v=15">
-  <link rel="stylesheet" href="css/site.css?v=21">
-  <link rel="stylesheet" href="css/admision.css?v=16">
+  <link rel="stylesheet" href="css/site.css?v=22">
+  <link rel="stylesheet" href="css/admision.css?v=18">
   <script>
     /* Movimiento: sigue la preferencia del sistema operativo. ?motion=on fuerza animaciones (solo esa visita). */
     (function (h) {
@@ -36,8 +36,8 @@
       setTimeout(function () { h.classList.add('is-ready'); }, 4000);
     })(document.documentElement);
   </script>
-  <script src="js/data.js?v=16" defer></script>
-  <script src="js/admision.js?v=16" defer></script>
+  <script src="js/data.js?v=17" defer></script>
+  <script src="js/admision.js?v=17" defer></script>
   <script src="js/app.js?v=17" defer></script>
 <!-- @end head -->
 </head>
@@ -64,7 +64,7 @@
         <div class="topbar__right">
           <a href="tel:+51944795791"><i class="ph-fill ph-phone" aria-hidden="true"></i>944 795 791</a>
           <a href="https://www.facebook.com/ieplacatolicape" target="_blank" rel="noopener" aria-label="Facebook @ieplacatolicape"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a>
-          <a href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener" aria-label="Instagram @ieplacatolicape"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i></a>
+          <a class="topbar__ig" href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i><span class="topbar__ig-k">Síganos en Instagram</span> <b>@ieplacatolicape</b></a>
         </div>
       </div>
     </div>
@@ -90,6 +90,7 @@
             <li><a href="admision.html" data-nav="admision">Admisión</a></li>
           </ul>
         </nav>
+        <a class="btn btn--sm header-cubicol" href="https://iep-lacatolica.cubicol.pe/principal/login" target="_blank" rel="noopener" aria-label="Cubicol: intranet para padres y estudiantes (se abre en otra pestaña)"><img src="assets/logos/cubicol-icon.png" alt="" width="22" height="22"><span>Cubicol</span></a>
         <a class="btn btn--gold btn--sm btn--shine header-cta" href="admision.html#solicitar">Solicitar vacante</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
           <span class="menu-btn__lines" aria-hidden="true"><span></span><span></span></span>
@@ -127,8 +128,10 @@
       </div>
       <div class="menu__foot">
         <a class="btn btn--gold btn--xl" href="admision.html#solicitar">Solicitar vacante</a>
+        <a class="btn btn--ghost" href="https://iep-lacatolica.cubicol.pe/principal/login" target="_blank" rel="noopener"><img src="assets/logos/cubicol-icon.png" alt="" width="22" height="22">Intranet Cubicol</a>
         <a class="btn btn--ghost" href="https://wa.me/51944795791" target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>944 795 791</a>
-        <p class="menu__contact"><i class="ph-fill ph-map-pin" aria-hidden="true"></i>Jr. Tarapacá 634 · @ieplacatolicape</p>
+        <a class="btn btn--ig" href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i>@ieplacatolicape</a>
+        <p class="menu__contact"><i class="ph-fill ph-map-pin" aria-hidden="true"></i>Sede 1: Jr. Tarapacá 634 · Sede 2 (Inicial): Pasaje San Martín</p>
       </div>
     </div>
   </div>
@@ -298,10 +301,11 @@
       <div class="footer__col">
         <h2 class="footer__h">Contacto</h2>
         <ul class="footer__contact">
-          <li><i class="ph-fill ph-map-pin" aria-hidden="true"></i><span>Jr. Tarapacá 634, Cajamarca, Cajamarca</span></li>
+          <li><i class="ph-fill ph-map-pin" aria-hidden="true"></i><span><b>Sede 1:</b> Jr. Tarapacá 634, Cajamarca</span></li>
+          <li><i class="ph-fill ph-map-pin" aria-hidden="true"></i><span><b>Sede 2 (Inicial):</b> Pasaje San Martín, Cajamarca</span></li>
           <li><i class="ph-fill ph-phone" aria-hidden="true"></i><a href="tel:+51944795791">944 795 791</a></li>
           <li><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i><a href="mailto:contacto2027@iep-lacatolica.edu.pe">contacto2027@iep-lacatolica.edu.pe</a></li>
-          <li><i class="ph-fill ph-student" aria-hidden="true"></i><a href="https://ieplacatolica.cubicol.pe/principal/login" target="_blank" rel="noopener">Campus virtual Cubicol</a></li>
+          <li><i class="ph-fill ph-student" aria-hidden="true"></i><a href="https://iep-lacatolica.cubicol.pe/principal/login" target="_blank" rel="noopener">Intranet Cubicol</a></li>
           <li><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><a href="https://wa.me/51944795791" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
         <ul class="socials">
@@ -350,16 +354,32 @@
   <!-- WhatsApp fijo (abajo a la izquierda) -->
   <a class="wa-fab" href="https://wa.me/51944795791?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20las%20Matr%C3%ADculas%202027%20en%20%E2%80%9CLa%20Cat%C3%B3lica%E2%80%9D." target="_blank" rel="noopener" aria-label="Escríbanos por WhatsApp"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><span class="wa-fab__txt">¿Dudas? Escríbanos</span></a>
 
-  <!-- Anuncio pequeño que aparece cada cierto tiempo (lógica en js/admision.js) -->
-  <aside class="adm-toast" aria-label="Anuncio Matrículas 2027" hidden>
-    <img class="adm-toast__img" src="assets/img/hero-secundaria.webp" alt="" loading="lazy">
-    <div class="adm-toast__body">
-      <p class="adm-toast__k"><span class="pulse-dot" aria-hidden="true"></span> Matrículas 2027</p>
-      <p class="adm-toast__t" data-toast-text>Vacantes para Kinder, Primaria y Secundaria.</p>
-      <a class="adm-toast__a" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+  <!-- Asistente de preguntas frecuentes, con salida a WhatsApp (lógica en js/admision.js) -->
+  <div class="ask" data-ask>
+    <div class="ask__panel" id="ask-panel" role="dialog" aria-labelledby="ask-t" hidden>
+      <div class="ask__head">
+        <span class="ask__avatar"><img src="assets/brand/logo-lc-192.png" alt="" width="40" height="40"></span>
+        <p class="ask__who"><b id="ask-t">Preguntas frecuentes</b><small><span class="ask__dot" aria-hidden="true"></span>Respuestas al instante</small></p>
+        <button class="ask__close" type="button" aria-label="Cerrar preguntas frecuentes"><i class="ph-fill ph-x" aria-hidden="true"></i></button>
+      </div>
+      <div class="ask__log" data-ask-log aria-live="polite"></div>
+      <div class="ask__chips" data-ask-chips aria-label="Preguntas sugeridas"></div>
+      <form class="ask__form" data-ask-form>
+        <label class="visually-hidden" for="ask-q">Escriba su pregunta</label>
+        <input id="ask-q" type="text" placeholder="Escriba su pregunta…" autocomplete="off" maxlength="160">
+        <button type="submit" aria-label="Preguntar"><i class="ph-fill ph-paper-plane-right" aria-hidden="true"></i></button>
+      </form>
+      <a class="ask__wa" data-ask-wa href="https://wa.me/51944795791" target="_blank" rel="noopener">
+        <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>
+        <span><b>Preguntar por WhatsApp</b><small>Le responde una persona del colegio</small></span>
+        <i class="ph-fill ph-arrow-right ask__wa-go" aria-hidden="true"></i>
+      </a>
     </div>
-    <button class="adm-toast__x" type="button" aria-label="Cerrar anuncio"><i class="ph-fill ph-x" aria-hidden="true"></i></button>
-  </aside>
+    <button class="ask__fab" type="button" aria-expanded="false" aria-controls="ask-panel">
+      <i class="ph-fill ph-chat-circle-dots" aria-hidden="true"></i>
+      <span class="ask__fab-txt">¿Tiene preguntas?</span>
+    </button>
+  </div>
 <!-- @end popup -->
 </body>
 </html>

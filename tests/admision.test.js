@@ -65,3 +65,16 @@ test('phaseStates: marca fases terminadas, en curso y próximas', () => {
   assert.deepEqual(LCAdm.phaseStates(phases, new Date(2027, 0, 20)), ['done', 'now', 'now']);
   assert.deepEqual(LCAdm.phaseStates(phases, new Date(2027, 1, 16)), ['done', 'done', 'now']);
 });
+
+test('matchFaq encuentra la pregunta por palabras clave, sin tildes ni mayúsculas', () => {
+  const faq = [
+    { q: '¿Cuánto cuesta la matrícula y la pensión?', a: 'S/ 500.', k: 'precio costo mensualidad pagar' },
+    { q: '¿Dónde queda el colegio?', a: 'Jr. Tarapacá 634.', k: 'direccion ubicacion sede local mapa' },
+    { q: '¿Cuál es el horario de clases?', a: '8:00 a.m.', k: 'hora entrada salida' }
+  ];
+  assert.equal(LCAdm.matchFaq('cuanto es la PENSION?', faq), 0);
+  assert.equal(LCAdm.matchFaq('¿Dónde están ubicados?', faq), 1);
+  assert.equal(LCAdm.matchFaq('a que hora salen', faq), 2);
+  assert.equal(LCAdm.matchFaq('tienen piscina olímpica', faq), -1);
+  assert.equal(LCAdm.matchFaq('', faq), -1);
+});

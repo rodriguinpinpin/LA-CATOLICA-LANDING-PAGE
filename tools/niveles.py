@@ -51,8 +51,8 @@ CURRENT = ' aria-current="page"'
 
 SEDES = '''<div class="sedes" data-stagger>
         <p class="sedes__t" data-reveal>Inicial funciona en dos sedes</p>
-        <div class="sedes__card" data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><b>Sede principal</b><span>Jr. Tarapacá 634</span></div>
-        <div class="sedes__card" data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><b>Sede 2</b><span>Pasaje San Martín</span></div>
+        <a class="sedes__card" href="https://www.google.com/maps/search/?api=1&amp;query=Jr.+Tarapac%C3%A1+634%2C+Cajamarca%2C+Per%C3%BA" target="_blank" rel="noopener" data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><b>Sede 1</b><span>Jr. Tarapacá 634</span><i class="ph-fill ph-arrow-up-right sedes__go" aria-hidden="true"></i></a>
+        <a class="sedes__card" href="https://www.google.com/maps/search/?api=1&amp;query=Pasaje+San+Mart%C3%ADn%2C+Cajamarca%2C+Per%C3%BA" target="_blank" rel="noopener" data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><b>Sede 2</b><span>Pasaje San Martín</span><i class="ph-fill ph-arrow-up-right sedes__go" aria-hidden="true"></i></a>
       </div>'''
 
 

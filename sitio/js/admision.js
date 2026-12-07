@@ -68,7 +68,29 @@
     });
   }
 
-  var LCAdm = { GRADES: GRADES, WA: WA, gradeForAge: gradeForAge, parsePrefill: parsePrefill, formUrl: formUrl, waText: waText, daysUntil: daysUntil, phaseStates: phaseStates };
+  // Asistente: índice de la pregunta frecuente que mejor responde a lo que escribió el padre (-1 si ninguna)
+  var STOP = ' a al con de del el en es hay la las le lo los me mi o para por que se son su sus un una y colegio ustedes tienen tiene hijo hija hijos quiero saber puedo '.split(' ').join(' ');
+  function words(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9ñ]+/g, ' ').trim().split(' ')
+      .filter(function (w) { return w.length > 1 && STOP.indexOf(' ' + w + ' ') < 0; });
+  }
+  function same(a, b) { return a === b || (a.length >= 5 && b.length >= 5 && a.slice(0, 5) === b.slice(0, 5)); }
+  function matchFaq(text, faq) {
+    var qw = words(text), best = -1, top = 1;
+    if (!qw.length) return -1;
+    (faq || []).forEach(function (f, i) {
+      var head = words(f.q + ' ' + (f.k || '')), body = words(f.a), score = 0;
+      qw.forEach(function (w) {
+        if (head.some(function (h) { return same(w, h); })) score += 2;
+        else if (body.some(function (h) { return same(w, h); })) score += 1;
+      });
+      if (score > top) { top = score; best = i; }
+    });
+    return best;
+  }
+
+  var LCAdm = { matchFaq: matchFaq, GRADES: GRADES, WA: WA, gradeForAge: gradeForAge, parsePrefill: parsePrefill, formUrl: formUrl, waText: waText, daysUntil: daysUntil, phaseStates: phaseStates };
 
   if (typeof module !== 'undefined' && module.exports) { module.exports = LCAdm; return; }
   window.LCAdm = LCAdm;
@@ -221,13 +243,31 @@
   }
 
   /* ---------- Preguntas frecuentes (acordeón accesible con <details>) ---------- */
+  // Respuesta con las vacantes reales y enlace que funciona desde cualquier página
+  function faqAnswer(f) {
+    var seats = DATA.seats || {}, total = 0;
+    Object.keys(seats).forEach(function (k) { total += seats[k]; });
+    return String(f.a).replace(/\{(\w+)\}/g, function (m, k) { return k === 'total' ? total : (seats[k] != null ? seats[k] : m); });
+  }
+  function faqLink(f) {
+    if (!f.link) return '';
+    if (/^https?:/.test(f.link)) return f.link;
+    return (document.body.getAttribute('data-page') === 'admision' ? '' : 'admision.html') + f.link;
+  }
+  function faqLinkHtml(f, label) {
+    var href = faqLink(f);
+    if (!href) return '';
+    var ext = /^https?:/.test(href);
+    return '<a href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + (label || (ext ? 'Abrir Cubicol' : 'Ver detalle')) + '</a>';
+  }
+
   function renderFaq() {
     var list = $('[data-faq]');
     if (!list || !DATA.faq) return;
     list.innerHTML = DATA.faq.map(function (f, i) {
       return '<details class="faq__item" data-reveal style="--d:' + Math.min(i, 6) * 60 + 'ms"' + (i === 0 ? ' open' : '') + '>' +
         '<summary><span>' + esc(f.q) + '</span><i class="ph-fill ph-plus" aria-hidden="true"></i></summary>' +
-        '<div class="faq__a"><p>' + esc(f.a) + (f.link ? ' <a href="' + f.link + '">Ver detalle</a>' : '') + '</p></div></details>';
+        '<div class="faq__a"><p>' + esc(faqAnswer(f)) + (f.link ? ' ' + faqLinkHtml(f) : '') + '</p></div></details>';
     }).join('');
   }
 
@@ -398,41 +438,116 @@
   }
 
   /* ---------- Anuncio pequeño "Matrículas 2027" que aparece cada cierto tiempo ---------- */
-  function initToast() {
-    var box = $('.adm-toast');
+  /* ---------- Asistente de preguntas frecuentes + WhatsApp ---------- */
+  function initAsk() {
+    var box = $('[data-ask]');
+    if (!box || !DATA.faq) return;
+    var fab = $('.ask__fab', box), panel = $('.ask__panel', box), log = $('[data-ask-log]', box),
+      chips = $('[data-ask-chips]', box), form = $('[data-ask-form]', box), input = $('input', form),
+      wa = $('[data-ask-wa]', box), greeted = false;
+    var WA_BASE = 'Hola, tengo una consulta sobre “La Católica”';
+
+    function setWa(q) {
+      wa.href = WA + '?text=' + encodeURIComponent(WA_BASE + (q ? ': ' + q : '.'));
+    }
+    function say(who, htmlText) {
+      var b = document.createElement('div');
+      b.className = 'ask__msg ask__msg--' + who;
+      b.innerHTML = htmlText;
+      log.appendChild(b);
+      log.scrollTop = log.scrollHeight;
+      return b;
+    }
+    function botSay(htmlText) {
+      if (!html.classList.contains('motion-full')) { say('bot', htmlText); return; }
+      var t = say('bot ask__msg--typing', '<span class="ask__typing"><i></i><i></i><i></i></span>');
+      t.setAttribute('aria-hidden', 'true');
+      setTimeout(function () { log.removeChild(t); say('bot', htmlText); }, 550);
+    }
+    function answer(i, asked) {
+      say('me', esc(asked));
+      var f = DATA.faq[i];
+      if (f) {
+        setWa(f.q);
+        botSay(esc(faqAnswer(f)) + (f.link ? '<br>' + faqLinkHtml(f) : ''));
+      } else {
+        setWa(asked);
+        botSay('Todavía no tengo esa respuesta. Pregúntenos por WhatsApp: ya dejé su pregunta escrita, solo tiene que enviarla.');
+        wa.classList.remove('is-nudge'); void wa.offsetWidth; wa.classList.add('is-nudge');
+      }
+      renderChips(i);
+    }
+    function renderChips(skip) {
+      var order = DATA.faq.map(function (f, i) { return i; }).filter(function (i) { return i !== skip; }).slice(0, 6);
+      chips.innerHTML = order.map(function (i) {
+        return '<button type="button" class="ask__chip" data-i="' + i + '">' + esc(DATA.faq[i].q) + '</button>';
+      }).join('');
+    }
+    function open() {
+      panel.hidden = false;
+      fab.setAttribute('aria-expanded', 'true');
+      box.classList.add('is-open');
+      if (!greeted) {
+        greeted = true;
+        say('bot', '¡Hola! Soy el asistente de “La Católica”. Toque una pregunta o escriba la suya.');
+        renderChips(-1);
+        setWa('');
+      }
+      setTimeout(function () { (matchMedia('(pointer: fine)').matches ? input : $('.ask__close', box)).focus(); }, 60);
+    }
+    function close() {
+      box.classList.remove('is-open');
+      fab.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+      fab.focus();
+    }
+    fab.addEventListener('click', function () { if (panel.hidden) open(); else close(); });
+    $('.ask__close', box).addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
+    chips.addEventListener('click', function (e) {
+      var b = e.target.closest('.ask__chip');
+      if (b) answer(+b.getAttribute('data-i'), b.textContent);
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      answer(LCAdm.matchFaq(q, DATA.faq), q);
+    });
+    $$('[data-ask-open]').forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
+  }
+
+  /* ---------- Sedes: cambia el mapa y el enlace “Cómo llegar” ---------- */
+  function initSites() {
+    var box = $('[data-sites]');
     if (!box) return;
-    var txt = $('[data-toast-text]', box), k = 0, timer = null, hideT = null;
-    var seats = 0; Object.keys(DATA.seats || {}).forEach(function (s) { seats += DATA.seats[s]; });
-    var msgs = [
-      '<b>' + seats + '</b> vacantes para Kinder, Primaria y Secundaria en 2027.',
-      'Solicitudes de vacante desde el <b>1 de enero</b>. Déjenos sus datos y le avisamos.',
-      'Sin cuota de ingreso. Matrícula desde <b>S/ ' + ((DATA.prices || {}).Kinder || 500) + '</b>.',
-      'Agende una <b>visita</b> y conozca el colegio con su hijo.'
-    ];
-    function blocked() {
-      return html.classList.contains('adm-pop-open') || document.body.classList.contains('menu-open') ||
-        ($('#solicitar') && (function (r) { return r.top < innerHeight && r.bottom > 0; })($('#solicitar').getBoundingClientRect()));
+    var tabs = $$('.sites__tab', box), frame = $('iframe', box), go = $('[data-sites-go]', box);
+    function pick(t) {
+      var q = t.getAttribute('data-map'), name = $('b', t).textContent;
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); x.tabIndex = x === t ? 0 : -1; });
+      frame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(q) + '&output=embed';
+      frame.title = 'Mapa: ' + name + ', ' + q;
+      go.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
     }
-    function show() {
-      if (blocked()) { schedule(15000); return; }
-      txt.innerHTML = msgs[k++ % msgs.length];
-      box.hidden = false;
-      requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('is-in'); }); });
-      clearTimeout(hideT); hideT = setTimeout(hide, 9000);
-      schedule(45000);
-    }
-    function hide() { box.classList.remove('is-in'); setTimeout(function () { if (!box.classList.contains('is-in')) box.hidden = true; }, 500); }
-    function schedule(ms) { clearTimeout(timer); timer = setTimeout(show, ms); }
-    $('.adm-toast__x', box).addEventListener('click', function () { hide(); schedule(90000); });
-    box.addEventListener('pointerenter', function () { clearTimeout(hideT); });
-    box.addEventListener('pointerleave', function () { clearTimeout(hideT); hideT = setTimeout(hide, 4000); });
-    schedule(document.body.getAttribute('data-page') === 'inicio' ? 18000 : 12000);
+    tabs.forEach(function (t, i) {
+      t.tabIndex = i ? -1 : 0;
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var n = tabs[(i + d + tabs.length) % tabs.length];
+        n.focus(); pick(n);
+      });
+    });
   }
 
   fillSeats();
   fillCountdown();
   initReels();
-  initToast();
+  initAsk();
+  initSites();
   renderFaq();
   renderTimelines();
   renderGradeSeats();

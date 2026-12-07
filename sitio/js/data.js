@@ -163,16 +163,19 @@
       ]
     },
     faq: [
-      { q: '¿Cuánto cuesta la matrícula y la pensión?', a: 'En 2027 la matrícula y cada pensión cuestan lo mismo: S/ 500 en Inicial, S/ 520 en Primaria y S/ 540 en Secundaria. Son 10 pensiones, de marzo a diciembre. No cobramos cuota de ingreso.', link: '#inversion' },
-      { q: '¿Cuándo vence cada pensión?', a: 'El último día de cada mes, de marzo a noviembre. La de diciembre vence el 17 de diciembre, último día de clases. No se cobran pensiones adelantadas.', link: '#inversion' },
-      { q: '¿Desde cuándo puedo solicitar una vacante?', a: 'Desde el 1 de enero de 2027. La asignación de vacantes y el pago de la matrícula van del 4 de enero al 15 de febrero. Si nos deja sus datos hoy, le avisamos apenas se abra.', link: '#cronograma' },
-      { q: '¿Qué documentos necesito?', a: 'DNI del estudiante y de los padres o apoderado. Si viene de otro colegio: ficha única de matrícula, constancia de no adeudo, informe de progreso y constancia de comportamiento.', link: '#requisitos' },
-      { q: '¿Cuál es el horario de clases?', a: 'Inicial de 8:15 a.m. a 1:00 p.m.; Primaria de 8:00 a.m. a 1:40 p.m.; Secundaria de 7:15 a.m. a 1:40 p.m. De 4.º a 6.º de Primaria, un día a la semana ingresan a las 7:15 a.m.' },
-      { q: '¿Cuántos estudiantes hay por aula?', a: 'En Inicial, 14 en 3 y 4 años y 18 en 5 años. En Primaria y Secundaria, 24 por aula. Cada aula reserva 2 vacantes para estudiantes con necesidades educativas especiales.' },
-      { q: '¿Qué edad debe tener para Kinder?', a: '3 años para Kinder I, 4 para Kinder II y 5 para Kinder III. Inicial funciona en dos sedes: Jr. Tarapacá 634 y Pasaje San Martín.' },
-      { q: '¿Hay que comprar libros?', a: 'Solo el libro de inglés, y los padres participan en su elección. El material educativo se entrega durante el I bimestre y los útiles se piden de forma progresiva.' },
-      { q: '¿Cuándo empiezan y terminan las clases?', a: 'Empiezan el 8 de marzo y terminan el 17 de diciembre de 2027. La clausura es el 23 de diciembre. Las vacaciones de medio año son del 26 de julio al 11 de agosto.', link: '#calendario' },
-      { q: '¿Puedo visitar el colegio antes de matricular?', a: 'Sí. Escríbanos por WhatsApp y coordinamos una visita.' }
+      { q: '¿Cuánto cuesta la matrícula y la pensión?', k: 'precio costo cuesta mensualidad pagar pago monto cuota ingreso soles', a: 'En 2027 la matrícula y cada pensión cuestan lo mismo: S/ 500 en Inicial, S/ 520 en Primaria y S/ 540 en Secundaria. Son 10 pensiones, de marzo a diciembre. No cobramos cuota de ingreso.', link: '#inversion' },
+      { q: '¿Cuándo vence cada pensión?', k: 'vencimiento fecha pago mes mensualidad plazo', a: 'El último día de cada mes, de marzo a noviembre. La de diciembre vence el 17 de diciembre, último día de clases. No se cobran pensiones adelantadas.', link: '#inversion' },
+      { q: '¿Desde cuándo puedo solicitar una vacante?', k: 'inscripcion inscribir postular admision cuando empieza fecha separar', a: 'Desde el 1 de enero de 2027. La asignación de vacantes y el pago de la matrícula van del 4 de enero al 15 de febrero. Si nos deja sus datos hoy, le avisamos apenas se abra.', link: '#cronograma' },
+      { q: '¿Qué documentos necesito?', k: 'requisitos papeles dni partida traslado ficha constancia', a: 'DNI del estudiante y de los padres o apoderado. Si viene de otro colegio: ficha única de matrícula, constancia de no adeudo, informe de progreso y constancia de comportamiento.', link: '#requisitos' },
+      { q: '¿Cuál es el horario de clases?', k: 'hora horas entrada salida ingreso sale entran', a: 'Inicial de 8:15 a.m. a 1:00 p.m.; Primaria de 8:00 a.m. a 1:40 p.m.; Secundaria de 7:15 a.m. a 1:40 p.m. De 4.º a 6.º de Primaria, un día a la semana ingresan a las 7:15 a.m.' },
+      { q: '¿Cuántos estudiantes hay por aula?', k: 'alumnos salon cantidad ninos aula tamano', a: 'En Inicial, 14 en 3 y 4 años y 18 en 5 años. En Primaria y Secundaria, 24 por aula. Cada aula reserva 2 vacantes para estudiantes con necesidades educativas especiales.' },
+      { q: '¿Qué edad debe tener para Kinder?', k: 'edad anos inicial nido kinder pequeno', a: '3 años para Kinder I, 4 para Kinder II y 5 para Kinder III. Inicial funciona en dos sedes: Jr. Tarapacá 634 y Pasaje San Martín.' },
+      { q: '¿Hay que comprar libros?', k: 'libros utiles material lista textos', a: 'Solo el libro de inglés, y los padres participan en su elección. El material educativo se entrega durante el I bimestre y los útiles se piden de forma progresiva.' },
+      { q: '¿Cuándo empiezan y terminan las clases?', k: 'inicio fin vacaciones calendario empiezan terminan', a: 'Empiezan el 8 de marzo y terminan el 17 de diciembre de 2027. La clausura es el 23 de diciembre. Las vacaciones de medio año son del 26 de julio al 11 de agosto.', link: '#calendario' },
+      { q: '¿Dónde queda el colegio?', k: 'direccion ubicacion ubicados sede sedes local mapa llegar queda', a: 'Tenemos dos sedes en Cajamarca. La sede principal está en Jr. Tarapacá 634 (Inicial, Primaria y Secundaria). La Sede 2 está en Pasaje San Martín (Inicial).', link: '#ubicacion' },
+      { q: '¿Cuántas vacantes quedan?', k: 'vacantes cupos disponibles quedan lugar espacio', a: 'Para 2027 hay {total} vacantes para estudiantes nuevos: {Kinder} en Kinder, {Primaria} en Primaria y {Secundaria} en Secundaria.', link: '#vacantes' },
+      { q: '¿Cómo entro a Cubicol?', k: 'cubicol intranet plataforma notas asistencia usuario contrasena clave ingresar', a: 'Cubicol es la plataforma del colegio para ver notas, asistencia y comunicados, y ratificar la matrícula. Ingrese con el usuario que le dio el colegio. Si no lo tiene, pídalo por WhatsApp.', link: 'https://iep-lacatolica.cubicol.pe/principal/login' },
+      { q: '¿Puedo visitar el colegio antes de matricular?', k: 'visita conocer recorrido cita instalaciones', a: 'Sí. Escríbanos por WhatsApp y coordinamos una visita.' }
     ]
   };
 })();
