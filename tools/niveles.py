@@ -47,7 +47,7 @@ def lvl_card(o):
         </a>'''
 
 
-# Cómo aprenden en cada nivel (texto del colegio). Secundaria aún no tiene esta sección.
+# Cómo aprenden en cada nivel (texto del colegio).
 LEARN = {
     "kinder": dict(eyebrow="Propuesta pedagógica", title="Así aprenden en <em>Kinder</em>", items=[
         ("puzzle-piece", "Aprender jugando", "Con el juego y proyectos reales, los niños exploran, preguntan y experimentan: ganan curiosidad, autonomía y ganas de aprender."),
@@ -62,6 +62,13 @@ LEARN = {
         ("translate", "Bilingüismo contextual", "Inglés con enfoque en ciencia, arte y tecnología, con las metodologías CLIL y Storytelling para un aprendizaje activo."),
         ("users-three", "Aprendizaje colaborativo", "Trabajan en equipo y comparten responsabilidades: fortalecen su autonomía, la empatía y el pensamiento crítico."),
         ("heart", "Educación socioemocional y espíritu", "Educación emocional y formación cristiana, con mindfulness, reflexión y servicio a la comunidad."),
+    ]),
+    "secundaria": dict(eyebrow="¿Cómo aprendemos?", title="Así aprenden en <em>Secundaria</em>", items=[
+        ("brain", "Aprendizaje con pensamiento crítico", "Desarrollan el pensamiento analítico y lógico para resolver problemas y tomar decisiones fundamentadas."),
+        ("smiley", "Autoconocimiento y autogestión", "Promovemos la autoconciencia, la gestión de las emociones y el bienestar integral como base del aprendizaje."),
+        ("laptop", "Competencias digitales avanzadas", "Uso creativo y ético de la tecnología para fortalecer la alfabetización digital y prepararse para un mundo global."),
+        ("users-three", "Liderazgo y trabajo colaborativo", "Desarrollan liderazgo y cooperación desde la inclusión, el respeto y la convivencia escolar."),
+        ("graduation-cap", "Formación integral para la universidad", "Potenciamos sus habilidades académicas y vocacionales para un ingreso universitario exitoso."),
     ]),
 }
 
