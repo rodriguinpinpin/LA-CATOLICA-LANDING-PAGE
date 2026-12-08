@@ -251,6 +251,8 @@ html:not(.first-visit) .curtain__bar { display: none; }
 .wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(56px, 8vw, 110px); display: block; z-index: 3; pointer-events: none; }
 .js.motion-full .wave { clip-path: inset(0 100% 0 0); }
 .js.motion-full .is-ready .wave, .js.motion-full.is-ready .wave { clip-path: inset(0 0 0 0); transition: clip-path 1500ms var(--ease-in-out) 500ms; }
+/* La onda termina en blanco; si la sección siguiente es suave, su último trazo toma ese fondo para que no quede una franja blanca. */
+:has(> .wave):has(+ .sec--soft) .wave path:last-child { fill: var(--surface-soft); }
 
 /* =========================================================================
    INICIO
