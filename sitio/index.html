@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="css/tokens.css?v=15">
   <link rel="stylesheet" href="css/bundle.css?v=15">
   <link rel="stylesheet" href="css/site.css?v=24">
-  <link rel="stylesheet" href="css/admision.css?v=22">
+  <link rel="stylesheet" href="css/admision.css?v=27">
   <link rel="stylesheet" href="css/glass.css?v=1">
   <script>
     /* Movimiento: sigue la preferencia del sistema operativo. ?motion=on fuerza animaciones (solo esa visita). */
@@ -48,7 +48,7 @@
   </script>
   <script src="js/a11y.js?v=2" defer></script>
   <script src="js/data.js?v=20" defer></script>
-  <script src="js/admision.js?v=19" defer></script>
+  <script src="js/admision.js?v=20" defer></script>
   <script src="js/app.js?v=19" defer></script>
 <!-- @end head -->
 </head>
@@ -200,15 +200,20 @@
   </section>
 <!-- @end logos -->
 
-  <!-- 1a. Visita guiada: tres datos y se abre WhatsApp con el mensaje listo (js/app.js → #visit-form) -->
-  <section class="sec sec--soft visita" id="visita" aria-labelledby="t-visita">
-    <div class="container visita__grid">
-      <div class="visita__intro">
-        <p class="eyebrow" data-reveal>Visita guiada</p>
-        <h2 class="h-sec" id="t-visita" data-split>Conozca el colegio <em>en persona</em></h2>
-        <p class="lead" data-reveal>Recorra las aulas, los laboratorios y el campo deportivo con nuestro equipo. Déjenos tres datos y coordinamos el día por WhatsApp.</p>
-      </div>
-      <form class="visit-form" id="visit-form" novalidate data-reveal>
+  <!-- 1a. Visita guiada: direcciones, formulario → WhatsApp (js/app.js → #visit-form) y fotos de los espacios -->
+  <section class="sec sec--grad on-dark visita" id="visita" aria-labelledby="t-visita">
+    <div class="container">
+      <div class="visita__grid">
+        <div class="visita__intro">
+          <p class="eyebrow eyebrow--gold" data-reveal>Visita guiada</p>
+          <h2 class="h-sec" id="t-visita" data-split>Conozca el colegio</h2>
+          <p class="lead" data-reveal>Recorra las aulas, los laboratorios y el campo deportivo con nuestro equipo.</p>
+        </div>
+        <form class="visit-form" id="visit-form" novalidate data-reveal="right">
+          <div class="visit-form__head">
+            <span class="visit-form__icon" aria-hidden="true"><i class="ph-fill ph-calendar-check"></i></span>
+            <span><b>Agende su visita</b><small>Gratis y sin compromiso · Le respondemos por WhatsApp</small></span>
+          </div>
         <div class="field">
           <label for="v-padre">Nombre del padre, madre o apoderado</label>
           <input id="v-padre" name="padre" type="text" autocomplete="name" autocapitalize="words" required aria-describedby="e-padre">
@@ -225,8 +230,24 @@
           <p class="field__error" id="e-grado" aria-live="polite"></p>
         </div>
         <button class="btn btn--gold btn--shine visit-form__btn" type="submit">Agendar visita <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i></button>
-        <p class="visit-form__note" data-visit-note role="status">Se abrirá WhatsApp con su mensaje listo para el 944 795 791.</p>
-      </form>
+          <p class="visit-form__note" data-visit-note role="status">Se abrirá WhatsApp con su mensaje listo para el 944 795 791.</p>
+        </form>
+        <div class="visita__donde">
+          <ul class="visita__sedes" data-stagger>
+            <li data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><span><b>Sede principal</b>Jr. Tarapacá 634, Cajamarca<small>Inicial, Primaria y Secundaria</small></span></li>
+            <li data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><span><b>Sede Kinder</b>Pasaje San Martín, Cajamarca<small>Inicial (Kinder)</small></span></li>
+          </ul>
+          <a class="btn btn--ghost magnetic visita__map" href="admision.html#ubicacion" data-reveal><i class="ph-fill ph-map-trifold" aria-hidden="true"></i>Ver ubicación</a>
+        </div>
+      </div>
+      <div class="visita__fotos" data-stagger>
+        <figure class="visita__foto visita__foto--big" data-reveal="clip" data-rotate="deporte"><img src="assets/img/fotos/deporte-campo.webp" alt="Campo deportivo techado con césped sintético en la sede principal" loading="lazy" decoding="async"><figcaption>Campo deportivo</figcaption></figure>
+        <figure class="visita__foto" data-reveal="clip" data-rotate="inicial" data-rotate-sm><img src="assets/img/fotos/i-kids-1-sm.webp" alt="Espacio Kids de Inicial con módulos de espuma y casitas de colores" loading="lazy" decoding="async"><figcaption>Espacio Kids de Inicial</figcaption></figure>
+        <figure class="visita__foto" data-reveal="clip" data-rotate="aulas" data-rotate-sm><img src="assets/img/fotos/i-aula-sm.webp" alt="Aula de Inicial con niñas y niños en mesas de colores" loading="lazy" decoding="async"><figcaption>Aulas</figcaption></figure>
+        <figure class="visita__foto" data-reveal="clip" data-rotate="laboratorio" data-rotate-sm><img src="assets/img/fotos/s-lab-anatomia-sm.webp" alt="Laboratorio de ciencias con estudiantes y su profesor" loading="lazy" decoding="async"><figcaption>Laboratorio de ciencias</figcaption></figure>
+        <figure class="visita__foto" data-reveal="clip" data-rotate="computo" data-rotate-sm><img src="assets/img/fotos/computo-sala-sm.webp" alt="Laboratorio de cómputo con una computadora por estudiante" loading="lazy" decoding="async"><figcaption>Laboratorio de cómputo</figcaption></figure>
+      </div>
+      <a class="link-arrow visita__more" href="propuesta.html#infraestructura" data-reveal>Ver toda la infraestructura <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
     </div>
   </section>
 
