@@ -11,10 +11,10 @@
 
   window.LC_LEVELS = {
     kinder: {
-      name: 'Kinder', grades: ['3 años (Kinder I)', '4 años (Kinder II)', '5 años (Kinder III)'], gradeShort: ['3 años', '4 años', '5 años'],
+      name: 'Inicial', grades: ['3 años', '4 años', '5 años'], gradeShort: ['3 años', '4 años', '5 años'],
       schedule: '8:15 a.m. – 1:00 p.m.', img: 'assets/img/fotos/k-bloques.webp',
-      imgAlt: 'Niñas y niños de Kinder con uniforme, sonriendo y con las manos en alto',
-      intro: 'Kinder I, II y III (3, 4 y 5 años). Aprenden jugando, explorando y con el acompañamiento cercano de docentes y familias.',
+      imgAlt: 'Niñas y niños de Inicial con uniforme, sonriendo y con las manos en alto',
+      intro: 'Para niñas y niños de 3, 4 y 5 años. Aprenden jugando, explorando y con el acompañamiento cercano de docentes y familias.',
       price: 500,
       plan: [
         { area: 'Matemática', color: C.red, rows: [['Matemática', 4, 4, 4], ['Razonamiento matemático', 2, 2, 3]] },
@@ -114,9 +114,9 @@
   window.LC_PHOTOS = {
     // Fotos grupales: portada, cabeceras, tarjetas grandes y pop-up
     kinder: [
-      ['k-bloques', 'Niñas y niños de Kinder armando bloques en su mesa'],
-      ['k-logro', 'Niñas y niños de Kinder con trajes típicos en el Día del Logro'],
-      ['i-aula', 'Aula de Kinder con niñas y niños en mesas de colores']
+      ['k-bloques', 'Niñas y niños de Inicial armando bloques en su mesa'],
+      ['k-logro', 'Niñas y niños de Inicial con trajes típicos en el Día del Logro'],
+      ['i-aula', 'Aula de Inicial con niñas y niños en mesas de colores']
     ],
     primaria: [
       ['p-8071', 'Dos estudiantes de Primaria con su tangram en la tiendita del aula', '50% 30%'],
@@ -124,8 +124,8 @@
     ],
     // Retratos individuales: solo en recuadros secundarios (miniaturas)
     'kinder-retratos': [
-      ['k-alfabeto', 'Niño de Kinder mostrando el abecedario que hizo con chapitas', '50% 30%'],
-      ['k-aula', 'Niña de Kinder sonriendo con los brazos en alto en su aula', '50% 25%']
+      ['k-alfabeto', 'Niño de Inicial mostrando el abecedario que hizo con chapitas', '50% 30%'],
+      ['k-aula', 'Niña de Inicial sonriendo con los brazos en alto en su aula', '50% 25%']
     ],
     'primaria-retratos': [
       ['p-8066', 'Estudiante de Primaria sonriendo junto a su proyecto del Día del Logro', '50% 25%'],
@@ -172,11 +172,11 @@
     ],
     aulas: [
       ['i-aula', 'Aula de Inicial con niñas y niños en mesas de colores'],
-      ['k-bloques', 'Niñas y niños de Kinder trabajando en su mesa de clase']
+      ['k-bloques', 'Niñas y niños de Inicial trabajando en su mesa de clase']
     ],
     // Portada del inicio: estudiantes aprendiendo en clase
     clase: [
-      ['k-bloques', 'Niñas y niños de Kinder de La Católica armando bloques en su mesa'],
+      ['k-bloques', 'Niñas y niños de Inicial de La Católica armando bloques en su mesa'],
       ['s-lab-quimica', 'Estudiantes de Secundaria en el laboratorio de química de La Católica'],
       ['s-lab-anatomia', 'Estudiantes de Secundaria y su profesor en el laboratorio de ciencias de La Católica'],
       ['s-computo', 'Estudiantes de La Católica en el laboratorio de cómputo']
@@ -195,21 +195,21 @@
   ];
 
   /* Admisión 2027 — Boletín Informativo 2027 (16/11/2026) y Calendarización 2027.
-     Vacantes disponibles por grado (Inicial suma la Sede principal y la Sede 2). */
+     Vacantes disponibles por grado (Inicial suma la Sede principal y Católica Kids). */
   window.LC_ADMISION = {
     year: 2027,
     openDate: '2027-01-01',       // presentación de solicitudes de estudiantes nuevos
     closeDate: '2027-02-15',      // fin de la asignación de vacantes y pago de matrícula
     startDate: '2027-03-08',
     email: 'contacto2027@iep-lacatolica.edu.pe',
-    prices: { Kinder: 500, Primaria: 520, Secundaria: 540 },
+    prices: { Inicial: 500, Primaria: 520, Secundaria: 540 },
     seatsByGrade: {
-      Kinder: { 'Kinder I': 36, 'Kinder II': 12, 'Kinder III': 10 },
+      Inicial: { '3 años': 36, '4 años': 12, '5 años': 10 },
       Primaria: { '1.º grado': 17, '2.º grado': 2, '3.º grado': 0, '4.º grado': 10, '5.º grado': 22, '6.º grado': 2 },
       Secundaria: { '1.º año': 5, '2.º año': 9, '3.º año': 16, '4.º año': 12, '5.º año': 1 }
     },
-    seats: { Kinder: 58, Primaria: 53, Secundaria: 43 },
-    classSize: { Kinder: '14 a 18', Primaria: '24', Secundaria: '24' },
+    seats: { Inicial: 58, Primaria: 53, Secundaria: 43 },
+    classSize: { Inicial: '14 a 18', Primaria: '24', Secundaria: '24' },
     // Cronograma de matrícula para estudiantes nuevos (y ratificación de antiguos)
     phases: [
       { from: '2026-12-17', to: '2026-12-31', label: 'Ratificación de estudiantes antiguos', who: 'antiguos', note: 'Por Cubicol. Desde el 31 de diciembre se liberan las vacantes no ratificadas.' },
@@ -245,13 +245,13 @@
       { q: '¿Qué documentos necesito?', k: 'requisitos papeles dni partida traslado ficha constancia', a: 'DNI del estudiante y de los padres o apoderado. Si viene de otro colegio: ficha única de matrícula, constancia de no adeudo, informe de progreso y constancia de comportamiento.', link: '#requisitos' },
       { q: '¿Cuál es el horario de clases?', k: 'hora horas entrada salida ingreso sale entran', a: 'Inicial de 8:15 a.m. a 1:00 p.m.; Primaria de 8:00 a.m. a 1:40 p.m.; Secundaria de 7:15 a.m. a 1:40 p.m. De 4.º a 6.º de Primaria, un día a la semana ingresan a las 7:15 a.m.' },
       { s: 3, q: '¿Cuántos alumnos hay por aula?', k: 'estudiantes salon cantidad ninos aula tamano', a: 'En Inicial, 14 en 3 y 4 años y 18 en 5 años. En Primaria y Secundaria, 24 por aula. Cada aula reserva 2 vacantes para estudiantes con necesidades educativas especiales.' },
-      { q: '¿Qué edad debe tener para Kinder?', k: 'edad anos inicial nido kinder pequeno', a: '3 años para Kinder I, 4 para Kinder II y 5 para Kinder III. Inicial funciona en dos sedes: Jr. Tarapacá 634 y Pasaje San Martín.' },
+      { q: '¿Qué edad debe tener para Inicial?', k: 'edad anos inicial nido kinder pequeno', a: 'Inicial recibe a niñas y niños de 3, 4 y 5 años. Funciona en dos locales: la sede principal de Jr. Tarapacá 634 y Católica Kids, en Pasaje San Martín.' },
       { q: '¿Hay que comprar libros?', k: 'libros utiles material lista textos', a: 'Solo el libro de inglés, y los padres participan en su elección. El material educativo se entrega durante el I bimestre y los útiles se piden de forma progresiva.' },
       { s: 5, q: '¿Cuándo inician las clases?', k: 'inicio empiezan comienzan fin terminan vacaciones calendario', a: 'Empiezan el 8 de marzo y terminan el 17 de diciembre de 2027. La clausura es el 23 de diciembre. Las vacaciones de medio año son del 26 de julio al 11 de agosto.', link: '#calendario' },
-      { s: 1, q: '¿Dónde queda el colegio?', k: 'direccion ubicacion ubicados sede sedes local mapa llegar queda', a: 'Tenemos dos sedes en Cajamarca. La sede principal está en Jr. Tarapacá 634 (Inicial, Primaria y Secundaria). La Sede 2 está en Pasaje San Martín (Inicial).', link: '#ubicacion' },
-      { q: '¿Cuántas vacantes quedan?', k: 'vacantes cupos disponibles quedan lugar espacio', a: 'Para 2027 hay {total} vacantes para estudiantes nuevos: {Kinder} en Kinder, {Primaria} en Primaria y {Secundaria} en Secundaria.', link: '#vacantes' },
+      { s: 1, q: '¿Dónde queda el colegio?', k: 'direccion ubicacion ubicados sede sedes local mapa llegar queda', a: 'Tenemos dos sedes en Cajamarca. La sede principal está en Jr. Tarapacá 634 (Inicial, Primaria y Secundaria). Católica Kids, el local de Inicial, está en Pasaje San Martín.', link: '#ubicacion' },
+      { q: '¿Cuántas vacantes quedan?', k: 'vacantes cupos disponibles quedan lugar espacio', a: 'Para 2027 hay {total} vacantes para estudiantes nuevos: {Inicial} en Inicial, {Primaria} en Primaria y {Secundaria} en Secundaria.', link: '#vacantes' },
       { q: '¿Cómo entro a Cubicol?', k: 'cubicol intranet plataforma notas asistencia usuario contrasena clave ingresar', a: 'Cubicol es la plataforma del colegio para ver notas, asistencia y comunicados, y ratificar la matrícula. Ingrese con el usuario que le dio el colegio. Si no lo tiene, pídalo por WhatsApp.', link: 'https://iep-lacatolica.cubicol.pe/principal/login' },
-      { s: 2, q: '¿Cuántas sedes hay en Inicial?', k: 'sedes sede local locales nido kinder', a: 'Dos. Inicial funciona en la Sede 1, Jr. Tarapacá 634, y en la Sede 2, Pasaje San Martín. Primaria y Secundaria están en la Sede 1.', link: '#ubicacion' },
+      { s: 2, q: '¿Cuántas sedes hay en Inicial?', k: 'sedes sede local locales nido kinder', a: 'Dos. Inicial funciona en la sede principal, Jr. Tarapacá 634, y en Católica Kids, Pasaje San Martín. Primaria y Secundaria están en la sede principal.', link: '#ubicacion' },
       { s: 4, q: '¿Cuál es el teléfono?', k: 'telefono numero celular llamar contacto whatsapp correo comunicarme', a: 'Llámenos o escríbanos por WhatsApp al 944 795 791. También puede escribir a contacto2027@iep-lacatolica.edu.pe.' },
       { s: 6, q: '¿Hay cursos vacacionales?', k: 'cursos vacacional vacacionales verano ciclo recuperacion enero febrero', a: 'Sí. En el verano 2027 hay ciclo de verano y programa de recuperación: empiezan el 4 de enero y terminan entre el 12 y el 19 de febrero. Para conocer los cursos, horarios y costos, escríbanos por WhatsApp.' },
       { s: 7, q: '¿Dictan talleres?', k: 'taller talleres dictan extracurricular deporte deportes futbol voley zumba arte dibujo pintura musica danza oratoria', a: 'Sí. Talleres deportivos (fútbol, vóley mixto y zumba), culturales (dibujo y pintura, música, danza tradicional, oratoria y liderazgo) y concursos escolares.', link: 'propuesta.html#talleres' },
