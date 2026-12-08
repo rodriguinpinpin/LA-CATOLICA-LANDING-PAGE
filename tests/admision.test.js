@@ -78,3 +78,10 @@ test('matchFaq encuentra la pregunta por palabras clave, sin tildes ni mayúscul
   assert.equal(LCAdm.matchFaq('tienen piscina olímpica', faq), -1);
   assert.equal(LCAdm.matchFaq('', faq), -1);
 });
+
+test('visitText arma el mensaje de visita guiada con el nivel solo cuando hace falta', () => {
+  const p = LCAdm.visitText({ padre: 'Ana Díaz', estudiante: 'Luis Pérez', grado: '3.º grado', nivel: 'Primaria' });
+  assert.equal(p, 'Hola, deseo agendar una visita guiada a “La Católica”.\nPadre, madre o apoderado: Ana Díaz\nEstudiante: Luis Pérez\nGrado al que postula en 2027: 3.º grado de Primaria');
+  const k = LCAdm.visitText({ padre: 'Ana', estudiante: 'Sofía', grado: 'Kinder II', nivel: 'Kinder' });
+  assert.match(k, /Grado al que postula en 2027: Kinder II$/);
+});

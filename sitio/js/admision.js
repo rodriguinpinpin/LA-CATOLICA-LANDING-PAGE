@@ -1,6 +1,6 @@
 /* “La Católica” — Admisión 2027: lógica del recorrido hacia “Solicitar vacante”.
    Funciones puras (probadas con `node --test tests/`) + interfaz (pop-up, botón fijo,
-   selector de edad, testimonios, preguntas frecuentes) que solo corre en el navegador. */
+   testimonios, preguntas frecuentes) que solo corre en el navegador. */
 (function () {
   'use strict';
 
@@ -50,6 +50,17 @@
     ].join('\n');
   }
 
+  // Mensaje de WhatsApp para agendar una visita guiada (formulario del inicio)
+  function visitText(f) {
+    var grado = f.grado + (f.nivel && f.grado.indexOf(f.nivel) !== 0 ? ' de ' + f.nivel : '');
+    return [
+      'Hola, deseo agendar una visita guiada a “La Católica”.',
+      'Padre, madre o apoderado: ' + f.padre,
+      'Estudiante: ' + f.estudiante,
+      'Grado al que postula en 2027: ' + grado
+    ].join('\n');
+  }
+
   // Días enteros que faltan hasta una fecha 'AAAA-MM-DD' (0 si ya llegó o pasó)
   function daysUntil(iso, now) {
     var p = String(iso).split('-');
@@ -90,7 +101,7 @@
     return best;
   }
 
-  var LCAdm = { matchFaq: matchFaq, GRADES: GRADES, WA: WA, gradeForAge: gradeForAge, parsePrefill: parsePrefill, formUrl: formUrl, waText: waText, daysUntil: daysUntil, phaseStates: phaseStates };
+  var LCAdm = { matchFaq: matchFaq, GRADES: GRADES, WA: WA, gradeForAge: gradeForAge, parsePrefill: parsePrefill, formUrl: formUrl, waText: waText, visitText: visitText, daysUntil: daysUntil, phaseStates: phaseStates };
 
   if (typeof module !== 'undefined' && module.exports) { module.exports = LCAdm; return; }
   window.LCAdm = LCAdm;
@@ -199,36 +210,6 @@
     window.addEventListener('scroll', req, { passive: true });
     window.addEventListener('resize', req);
     req();
-  }
-
-  /* ---------- Selector “¿Qué edad tiene su hijo?” ---------- */
-  function initAgePicker() {
-    var box = $('[data-age-result]');
-    if (!box) return;
-    var btns = $$('[data-age]');
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        var age = parseInt(b.getAttribute('data-age'), 10), g = gradeForAge(age);
-        box.hidden = false;
-        if (!g) {
-          box.innerHTML = '<p class="age__level">Conversemos su caso</p><p class="age__seats">Escríbanos y le orientamos sobre el grado adecuado.</p><a class="btn btn--gold btn--xl" href="' + WA + '" target="_blank" rel="noopener">Escríbanos por WhatsApp</a>';
-        } else {
-          var seats = ((DATA.seatsByGrade || {})[g.level] || {})[g.grade];
-          var price = (DATA.prices || {})[g.level];
-          var seatTxt = seats == null ? '' : seats > 0
-            ? '<p class="age__seats"><i class="ph-fill ph-users-three" aria-hidden="true"></i> <b>' + seats + '</b> ' + (seats === 1 ? 'vacante disponible' : 'vacantes disponibles') + ' en ' + g.grade + '</p>'
-            : '<p class="age__seats"><i class="ph-fill ph-info" aria-hidden="true"></i> ' + g.grade + ' no tiene vacantes por ahora. Escríbanos y le avisamos si se libera alguna.</p>';
-          box.innerHTML = '<p class="age__eyebrow">Para el año escolar 2027 le corresponde</p>' +
-            '<p class="age__level">' + g.level + ', <em>' + g.grade + '</em></p>' + seatTxt +
-            (price ? '<p class="age__price">Matrícula y pensión mensual: S/ ' + price + '</p>' : '') +
-            (seats === 0
-              ? '<a class="btn btn--gold btn--xl" href="' + WA + '?text=' + encodeURIComponent('Hola, deseo saber si se libera una vacante para ' + g.grade + ' (' + g.level + ') 2027.') + '" target="_blank" rel="noopener">Consultar por WhatsApp <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i></a>'
-              : '<a class="btn btn--gold btn--xl btn--shine" href="' + formUrl(g.level, g.grade) + '">Solicitar vacante para ' + g.grade + ' <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>');
-        }
-        box.classList.remove('is-in'); void box.offsetWidth; box.classList.add('is-in');
-      });
-    });
   }
 
   /* ---------- Testimonios de familias ---------- */
@@ -540,7 +521,6 @@
   renderFaq();
   renderTimelines();
   renderGradeSeats();
-  initAgePicker();
   initTestimonials();
   initPopup();
   initStickyCta();

@@ -862,6 +862,47 @@
     });
   }
 
+  /* ---------- Visita guiada (inicio): tres datos → WhatsApp ---------- */
+  var visit = $('#visit-form');
+  if (visit && window.LCAdm) {
+    var vNote = $('[data-visit-note]', visit), vNoteTxt = vNote.textContent;
+    var vRules = {
+      padre: function (v) { return v.trim().length >= 3 ? '' : 'Escriba su nombre completo.'; },
+      estudiante: function (v) { return v.trim().length >= 2 ? '' : 'Escriba el nombre del estudiante.'; },
+      grado: function (v) { return v ? '' : 'Elija el grado al que postula.'; }
+    };
+    function vCheck(name, shake) {
+      var el = visit.elements[name], msg = vRules[name](el.value), field = el.closest('.field');
+      field.classList.toggle('is-invalid', !!msg);
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      $('.field__error', field).textContent = msg;
+      if (msg && shake) { field.classList.remove('shake'); void field.offsetWidth; field.classList.add('shake'); }
+      return !msg;
+    }
+    Object.keys(vRules).forEach(function (n) {
+      var el = visit.elements[n];
+      el.addEventListener('blur', function () { if (el.value) vCheck(n); });
+      // Corrige en vivo solo un campo que ya marcó error: no regaña mientras se escribe por primera vez
+      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function () { if (el.closest('.is-invalid')) vCheck(n); });
+    });
+    visit.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = Object.keys(vRules).filter(function (n) { return !vCheck(n, true); });
+      if (bad.length) { visit.elements[bad[0]].focus(); return; }
+      var f = visit.elements, opt = f.grado.options[f.grado.selectedIndex];
+      var text = LCAdm.visitText({
+        padre: f.padre.value.trim(), estudiante: f.estudiante.value.trim(),
+        grado: f.grado.value, nivel: opt && opt.parentNode.label
+      });
+      window.open(LCAdm.WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      vNote.textContent = 'Listo: abrimos WhatsApp con su mensaje. Si no se abrió, escríbanos al 944 795 791.';
+      vNote.classList.add('is-sent');
+    });
+    visit.addEventListener('input', function () {
+      if (vNote.classList.contains('is-sent')) { vNote.textContent = vNoteTxt; vNote.classList.remove('is-sent'); }
+    });
+  }
+
   /* ---------- Subnavegación de página: sección actual ---------- */
   var subLinks = $$('.subnav a');
   if (subLinks.length) {

@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="css/tokens.css?v=15">
   <link rel="stylesheet" href="css/bundle.css?v=15">
   <link rel="stylesheet" href="css/site.css?v=24">
-  <link rel="stylesheet" href="css/admision.css?v=21">
+  <link rel="stylesheet" href="css/admision.css?v=22">
   <link rel="stylesheet" href="css/glass.css?v=1">
   <script>
     /* Movimiento: sigue la preferencia del sistema operativo. ?motion=on fuerza animaciones (solo esa visita). */
@@ -48,8 +48,8 @@
   </script>
   <script src="js/a11y.js?v=2" defer></script>
   <script src="js/data.js?v=20" defer></script>
-  <script src="js/admision.js?v=18" defer></script>
-  <script src="js/app.js?v=18" defer></script>
+  <script src="js/admision.js?v=19" defer></script>
+  <script src="js/app.js?v=19" defer></script>
 <!-- @end head -->
 </head>
 <body data-page="inicio" id="top">
@@ -164,7 +164,7 @@
           <p class="hs__text hs__fade" style="--fd:620ms">“Educación con valores, que transforman vidas.” <b data-seats-total>154</b> vacantes para estudiantes nuevos y solicitudes desde el 1 de enero.</p>
           <div class="hs__ctas hs__fade" style="--fd:760ms">
             <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-            <a class="btn btn--ghost magnetic" href="#edad">¿Qué grado le corresponde?</a>
+            <a class="btn btn--ghost magnetic" href="#visita"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i>Agendar visita guiada</a>
           </div>
         </article>
       </div>
@@ -199,6 +199,36 @@
     </div>
   </section>
 <!-- @end logos -->
+
+  <!-- 1a. Visita guiada: tres datos y se abre WhatsApp con el mensaje listo (js/app.js → #visit-form) -->
+  <section class="sec sec--soft visita" id="visita" aria-labelledby="t-visita">
+    <div class="container visita__grid">
+      <div class="visita__intro">
+        <p class="eyebrow" data-reveal>Visita guiada</p>
+        <h2 class="h-sec" id="t-visita" data-split>Conozca el colegio <em>en persona</em></h2>
+        <p class="lead" data-reveal>Recorra las aulas, los laboratorios y el campo deportivo con nuestro equipo. Déjenos tres datos y coordinamos el día por WhatsApp.</p>
+      </div>
+      <form class="visit-form" id="visit-form" novalidate data-reveal>
+        <div class="field">
+          <label for="v-padre">Nombre del padre, madre o apoderado</label>
+          <input id="v-padre" name="padre" type="text" autocomplete="name" autocapitalize="words" required aria-describedby="e-padre">
+          <p class="field__error" id="e-padre" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="v-estudiante">Nombre del estudiante</label>
+          <input id="v-estudiante" name="estudiante" type="text" autocomplete="off" autocapitalize="words" required aria-describedby="e-estudiante">
+          <p class="field__error" id="e-estudiante" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="v-grado">Grado al que postula en 2027</label>
+          <select id="v-grado" name="grado" required aria-describedby="e-grado"><option value="">Seleccione el grado</option><optgroup label="Kinder"><option value="Kinder I">Kinder I · 3 años</option><option value="Kinder II">Kinder II · 4 años</option><option value="Kinder III">Kinder III · 5 años</option></optgroup><optgroup label="Primaria"><option value="1.º grado">1.º grado</option><option value="2.º grado">2.º grado</option><option value="3.º grado">3.º grado</option><option value="4.º grado">4.º grado</option><option value="5.º grado">5.º grado</option><option value="6.º grado">6.º grado</option></optgroup><optgroup label="Secundaria"><option value="1.º año">1.º año</option><option value="2.º año">2.º año</option><option value="3.º año">3.º año</option><option value="4.º año">4.º año</option><option value="5.º año">5.º año</option></optgroup></select>
+          <p class="field__error" id="e-grado" aria-live="polite"></p>
+        </div>
+        <button class="btn btn--gold btn--shine visit-form__btn" type="submit">Agendar visita <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i></button>
+        <p class="visit-form__note" data-visit-note role="status">Se abrirá WhatsApp con su mensaje listo para el 944 795 791.</p>
+      </form>
+    </div>
+  </section>
 
   <!-- 1a. Admisión 2027 en marcha: vacantes por nivel y cuenta regresiva -->
   <section class="sec hub" aria-labelledby="t-hub">
@@ -326,20 +356,6 @@
         <div class="cf__dots" aria-hidden="true"></div>
         <button class="cf__arrow" type="button" data-cf-go="1" aria-label="Reel siguiente"><i class="ph-fill ph-caret-right" aria-hidden="true"></i></button>
       </div>
-    </div>
-  </section>
-
-  <!-- 1b. Selector de edad: ¿qué grado le corresponde? -->
-  <section class="sec age" id="edad" aria-labelledby="t-edad">
-    <div class="container">
-      <div class="sec-head">
-        <p class="eyebrow" data-reveal>Admisión 2027</p>
-        <h2 class="h-sec" id="t-edad" data-split>¿Qué edad tiene <em data-underline>su hijo?</em></h2>
-        <p class="lead" data-reveal>Toque la edad y le mostramos el grado que le corresponde en 2027 y cuántas vacantes tiene ese grado.</p>
-      </div>
-      <div class="age__grid" data-reveal="cascade" role="group" aria-label="Edad del estudiante"><button class="age__btn" type="button" data-age="3" aria-pressed="false"><b>3</b><small>años</small></button><button class="age__btn" type="button" data-age="4" aria-pressed="false"><b>4</b><small>años</small></button><button class="age__btn" type="button" data-age="5" aria-pressed="false"><b>5</b><small>años</small></button><button class="age__btn" type="button" data-age="6" aria-pressed="false"><b>6</b><small>años</small></button><button class="age__btn" type="button" data-age="7" aria-pressed="false"><b>7</b><small>años</small></button><button class="age__btn" type="button" data-age="8" aria-pressed="false"><b>8</b><small>años</small></button><button class="age__btn" type="button" data-age="9" aria-pressed="false"><b>9</b><small>años</small></button><button class="age__btn" type="button" data-age="10" aria-pressed="false"><b>10</b><small>años</small></button><button class="age__btn" type="button" data-age="11" aria-pressed="false"><b>11</b><small>años</small></button><button class="age__btn" type="button" data-age="12" aria-pressed="false"><b>12</b><small>años</small></button><button class="age__btn" type="button" data-age="13" aria-pressed="false"><b>13</b><small>años</small></button><button class="age__btn" type="button" data-age="14" aria-pressed="false"><b>14</b><small>años</small></button><button class="age__btn" type="button" data-age="15" aria-pressed="false"><b>15</b><small>años</small></button><button class="age__btn" type="button" data-age="16" aria-pressed="false"><b>16</b><small>años</small></button></div>
-      <p class="age__note" data-reveal>Edad cumplida al 31 de marzo de 2027.</p>
-      <div class="age__result" data-age-result aria-live="polite" hidden></div>
     </div>
   </section>
 
