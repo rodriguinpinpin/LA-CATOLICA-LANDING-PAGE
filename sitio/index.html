@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <link rel="stylesheet" href="css/tokens.css?v=15">
   <link rel="stylesheet" href="css/bundle.css?v=15">
-  <link rel="stylesheet" href="css/site.css?v=22">
+  <link rel="stylesheet" href="css/site.css?v=23">
   <link rel="stylesheet" href="css/admision.css?v=21">
   <link rel="stylesheet" href="css/glass.css?v=1">
   <script>
@@ -43,9 +43,9 @@
     })(document.documentElement);
   </script>
   <script src="js/a11y.js?v=2" defer></script>
-  <script src="js/data.js?v=18" defer></script>
+  <script src="js/data.js?v=19" defer></script>
   <script src="js/admision.js?v=18" defer></script>
-  <script src="js/app.js?v=17" defer></script>
+  <script src="js/app.js?v=18" defer></script>
 <!-- @end head -->
 </head>
 <body data-page="inicio" id="top">
@@ -88,9 +88,9 @@
             <li class="has-drop">
               <button class="drop-trigger" type="button" aria-expanded="false" aria-controls="drop-niveles" data-nav="niveles">Niveles <i class="ph-fill ph-caret-down" aria-hidden="true"></i></button>
               <div class="drop" id="drop-niveles">
-                <a href="kinder.html" class="drop__item"><img src="assets/img/hero-kinder.webp" alt="" width="64" height="48" loading="lazy"><span><b>Kinder</b><small>Kinder I, II y III</small></span></a>
-                <a href="primaria.html" class="drop__item"><img src="assets/img/hero-primaria.webp" alt="" width="64" height="48" loading="lazy"><span><b>Primaria</b><small>1.º a 6.º grado</small></span></a>
-                <a href="secundaria.html" class="drop__item"><img src="assets/img/hero-secundaria.webp" alt="" width="64" height="48" loading="lazy"><span><b>Secundaria</b><small>1.º a 5.º año</small></span></a>
+                <a href="kinder.html" class="drop__item"><img src="assets/img/fotos/k-bloques-sm.webp" alt="" width="64" height="48" loading="lazy"><span><b>Kinder</b><small>Kinder I, II y III</small></span></a>
+                <a href="primaria.html" class="drop__item"><img src="assets/img/fotos/p-8066-sm.webp" alt="" width="64" height="48" loading="lazy"><span><b>Primaria</b><small>1.º a 6.º grado</small></span></a>
+                <a href="secundaria.html" class="drop__item"><img src="assets/img/fotos/s-lab-quimica-sm.webp" alt="" width="64" height="48" loading="lazy"><span><b>Secundaria</b><small>1.º a 5.º año</small></span></a>
               </div>
             </li>
             <li><a href="propuesta.html" data-nav="propuesta">Propuesta</a></li>
@@ -149,7 +149,7 @@
 
   <!-- 1. Portada fija: Matrículas 2027 -->
   <section class="hs hs--static" aria-label="Matrículas 2027">
-    <div class="hs__bg"><div class="hs__layer"><img src="assets/img/hero-kinder.webp" alt="Niñas y niños de Kinder de La Católica saludando" fetchpriority="high" decoding="async"></div></div>
+    <div class="hs__bg"><div class="hs__layer" data-rotate="clase"><img src="assets/img/fotos/k-bloques.webp" alt="Niñas y niños de Kinder de La Católica armando bloques en su mesa" fetchpriority="high" decoding="async"></div></div>
     <div class="hs__veil" aria-hidden="true"></div>
     <div class="hs__pattern" aria-hidden="true"></div>
     <div class="container hs__inner">
@@ -212,7 +212,7 @@
       <ul class="hub__levels" data-stagger>
         <li class="hub__lvl" data-reveal>
           <a href="admision.html?nivel=Kinder#solicitar">
-            <span class="hub__img"><img src="assets/img/hero-kinder.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="hub__img" data-rotate="kinder" data-rotate-sm><img src="assets/img/fotos/k-bloques-sm.webp" alt="" loading="lazy" decoding="async"></span>
             <span class="hub__body">
               <small>3 a 5 años, desde S/ 500</small>
               <b class="hub__name">Kinder</b>
@@ -224,7 +224,7 @@
         </li>
         <li class="hub__lvl" data-reveal>
           <a href="admision.html?nivel=Primaria#solicitar">
-            <span class="hub__img"><img src="assets/img/hero-primaria.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="hub__img" data-rotate="primaria" data-rotate-sm><img src="assets/img/fotos/p-8066-sm.webp" alt="" loading="lazy" decoding="async"></span>
             <span class="hub__body">
               <small>6 a 11 años, S/ 520</small>
               <b class="hub__name">Primaria</b>
@@ -236,7 +236,7 @@
         </li>
         <li class="hub__lvl" data-reveal>
           <a href="admision.html?nivel=Secundaria#solicitar">
-            <span class="hub__img"><img src="assets/img/hero-secundaria.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="hub__img" data-rotate="secundaria" data-rotate-sm><img src="assets/img/fotos/s-lab-quimica-sm.webp" alt="" loading="lazy" decoding="async"></span>
             <span class="hub__body">
               <small>12 a 16 años, S/ 540</small>
               <b class="hub__name">Secundaria</b>
@@ -396,7 +396,7 @@
           <p class="hx__hint"><i class="ph-fill ph-arrow-right" aria-hidden="true"></i>Siga bajando para recorrerlos</p>
         </div>
         <a class="lvl" href="kinder.html" data-cursor="Ver">
-          <span class="lvl__img"><img src="assets/img/hero-kinder.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="lvl__img" data-rotate="kinder"><img src="assets/img/fotos/k-bloques.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="lvl__n">01</span><span class="lvl__tag">8:15 a.m. – 1:00 p.m.</span>
           <span class="lvl__seats"><span class="pulse-dot" aria-hidden="true"></span><b data-seats="Kinder">–</b> vacantes 2027</span>
           <h3>Kinder</h3>
@@ -405,7 +405,7 @@
           <span class="lvl__go">Conocer Kinder <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></span>
         </a>
         <a class="lvl" href="primaria.html" data-cursor="Ver">
-          <span class="lvl__img"><img src="assets/img/hero-primaria.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="lvl__img" data-rotate="primaria"><img src="assets/img/fotos/p-8066.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="lvl__n">02</span><span class="lvl__tag">8:00 a.m. – 1:40 p.m.</span>
           <span class="lvl__seats"><span class="pulse-dot" aria-hidden="true"></span><b data-seats="Primaria">–</b> vacantes 2027</span>
           <h3>Primaria</h3>
@@ -414,7 +414,7 @@
           <span class="lvl__go">Conocer Primaria <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></span>
         </a>
         <a class="lvl" href="secundaria.html" data-cursor="Ver">
-          <span class="lvl__img"><img src="assets/img/hero-secundaria.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="lvl__img" data-rotate="secundaria"><img src="assets/img/fotos/s-lab-quimica.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="lvl__n">03</span><span class="lvl__tag">7:15 a.m. – 1:40 p.m.</span>
           <span class="lvl__seats"><span class="pulse-dot" aria-hidden="true"></span><b data-seats="Secundaria">–</b> vacantes 2027</span>
           <h3>Secundaria</h3>
@@ -530,7 +530,7 @@
     <div class="adm-pop__card">
       <button class="adm-pop__close" type="button" aria-label="Cerrar" data-adm-close><i class="ph-fill ph-x" aria-hidden="true"></i></button>
       <div class="adm-pop__media">
-        <img src="assets/img/hero-primaria.webp" alt="" width="900" height="900" loading="lazy">
+        <img src="assets/img/fotos/p-8066.webp" alt="" width="1200" height="1472" loading="lazy" style="object-position:50% 25%">
         <svg class="adm-pop__wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56 C 380 -14, 900 36, 1440 76 L1440 140 L0 140 Z" fill="#F1B300"/><path d="M0 82 C 380 12, 900 62, 1440 100 L1440 140 L0 140 Z" fill="#DE0612"/><path d="M0 92 C 380 30, 900 76, 1440 122 L1440 140 L0 140 Z" fill="#002559"/></svg>
         <span class="adm-pop__stamp"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>Vacantes limitadas</span>
       </div>

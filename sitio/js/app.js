@@ -469,6 +469,72 @@
     })(0);
   })();
 
+  /* ---------- Fotos que se intercalan por tema ----------
+     <span data-rotate="primaria"><img src="assets/img/fotos/p-8066.webp"></span>
+     Alterna solo entre las fotos del mismo tema (window.LC_PHOTOS en js/data.js), con un fundido.
+     data-rotate-sm usa las miniaturas. Cada recuadro va a destiempo para que no cambien todos juntos.
+     Se detiene fuera de pantalla, con la pestaña oculta y bajo el puntero o el foco.
+     Con movimiento reducido la foto queda fija. */
+  var PHOTOS = window.LC_PHOTOS || {};
+  var ROT_EVERY = 6000, ROT_FADE = 900;
+  function photoUrl(name, small) { return 'assets/img/fotos/' + name + (small ? '-sm' : '') + '.webp'; }
+  var rotators = $$('[data-rotate]').map(function (box, k) {
+    var set = PHOTOS[box.getAttribute('data-rotate')] || [];
+    var img = $('img', box);
+    if (!img || set.length < 2) return null;
+    var small = box.hasAttribute('data-rotate-sm');
+    var at = 0;
+    set.forEach(function (p, i) { if ((img.getAttribute('src') || '').indexOf('/' + p[0] + (small ? '-sm' : '') + '.webp') > -1) at = i; });
+    if (set[at][2]) img.style.objectPosition = set[at][2];
+    var r = { box: box, img: img, set: set, small: small, i: at, busy: false, held: false, inView: false,
+      wait: ROT_EVERY + (k % 5) * 1300, decorative: img.getAttribute('alt') === '' };
+    var host = box.closest('a, button, figure, li') || box;
+    host.addEventListener('pointerenter', function () { r.held = true; });
+    host.addEventListener('pointerleave', function () { r.held = false; });
+    host.addEventListener('focusin', function () { r.held = true; });
+    host.addEventListener('focusout', function () { r.held = false; });
+    return r;
+  }).filter(Boolean);
+
+  function rotate(r) {
+    var next = (r.i + 1) % r.set.length, p = r.set[next], url = photoUrl(p[0], r.small);
+    r.busy = true;
+    var top = new Image();
+    top.alt = ''; top.decoding = 'async'; top.className = 'rot__top';
+    top.setAttribute('aria-hidden', 'true');
+    top.style.objectPosition = p[2] || '';
+    top.src = url;
+    function fail() { r.busy = false; r.wait = ROT_EVERY; }
+    (top.decode ? top.decode() : Promise.resolve()).then(function () {
+      r.img.insertAdjacentElement('afterend', top);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { top.classList.add('is-on'); }); });
+      setTimeout(function () {
+        r.img.src = url;
+        r.img.style.objectPosition = p[2] || '';
+        if (!r.decorative) r.img.alt = p[1];
+        function fin() { top.remove(); r.i = next; r.busy = false; r.wait = ROT_EVERY; }
+        (r.img.decode ? r.img.decode() : Promise.resolve()).then(fin, fin);
+      }, ROT_FADE + 50);
+    }, fail);
+  }
+
+  if (rotators.length) {
+    var rotIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { rotators.forEach(function (r) { if (r.box === e.target) r.inView = e.isIntersecting; }); });
+    }, { rootMargin: '10% 0px 10% 0px' });
+    rotators.forEach(function (r) { rotIO.observe(r.box); });
+    var rotLast = 0;
+    setInterval(function () {
+      var now = performance.now(), dt = rotLast ? now - rotLast : 0; rotLast = now;
+      if (!full() || document.hidden || !html.classList.contains('is-ready')) return;
+      rotators.forEach(function (r) {
+        if (r.busy || r.held || !r.inView) return;
+        r.wait -= dt;
+        if (r.wait <= 0) rotate(r);
+      });
+    }, 250);
+  }
+
   /* ---------- Animaciones nuevas: zoom del inicio y testimonios que se deslizan ---------- */
   if (full()) {
     var hsSec = $('.hs'), hsBg = hsSec && $('.hs__bg', hsSec);
@@ -679,7 +745,10 @@
   function lbShow(i, animate) {
     lbI = (i + gal.length) % gal.length;
     var img = $('.lightbox__img', lb);
-    img.src = gal[lbI][0]; img.alt = gal[lbI][1];
+    // Si el recuadro intercala fotos, abre la que se ve en ese momento (en tamaño completo)
+    var shown = $('[data-lightbox="' + lbI + '"] img');
+    img.src = shown ? shown.getAttribute('src').replace(/-sm\.webp$/, '.webp') : gal[lbI][0];
+    img.alt = (shown && shown.alt) || gal[lbI][1];
     $('.lightbox__cap', lb).textContent = gal[lbI][1] + ' · ' + (lbI + 1) + ' / ' + gal.length;
     if (animate && full() && img.animate) img.animate([{ opacity: 0, transform: 'scale(.98)', filter: 'blur(3px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 280, easing: EASE_OUT });
   }

@@ -12,7 +12,7 @@
   window.LC_LEVELS = {
     kinder: {
       name: 'Kinder', grades: ['3 años (Kinder I)', '4 años (Kinder II)', '5 años (Kinder III)'], gradeShort: ['3 años', '4 años', '5 años'],
-      schedule: '8:15 a.m. – 1:00 p.m.', img: 'assets/img/hero-kinder.webp',
+      schedule: '8:15 a.m. – 1:00 p.m.', img: 'assets/img/fotos/k-bloques.webp',
       imgAlt: 'Niñas y niños de Kinder con uniforme, sonriendo y con las manos en alto',
       intro: 'Kinder I, II y III (3, 4 y 5 años). Aprenden jugando, explorando y con el acompañamiento cercano de docentes y familias.',
       price: 500,
@@ -40,7 +40,7 @@
 
     primaria: {
       name: 'Primaria', grades: ['1.º grado', '2.º grado', '3.º grado', '4.º grado', '5.º grado', '6.º grado'], gradeShort: ['1.º', '2.º', '3.º', '4.º', '5.º', '6.º'],
-      schedule: '8:00 a.m. – 1:40 p.m.', img: 'assets/img/hero-primaria.webp',
+      schedule: '8:00 a.m. – 1:40 p.m.', img: 'assets/img/fotos/p-8066.webp',
       imgAlt: 'Estudiante de primaria y compañero con uniforme, sentados y sonriendo',
       intro: 'De 1.º a 6.º grado. Bases sólidas en matemática, comunicación, ciencias, inglés y programación, con formación en fe y valores.',
       price: 520,
@@ -74,7 +74,7 @@
 
     secundaria: {
       name: 'Secundaria', grades: ['1.º año', '2.º año', '3.º año', '4.º año', '5.º año'], gradeShort: ['1.º', '2.º', '3.º', '4.º', '5.º'],
-      schedule: '7:15 a.m. – 1:40 p.m.', img: 'assets/img/hero-secundaria.webp',
+      schedule: '7:15 a.m. – 1:40 p.m.', img: 'assets/img/fotos/s-lab-quimica.webp',
       imgAlt: 'Dos estudiantes de secundaria con uniforme levantando el pulgar',
       intro: 'De 1.º a 5.º año. Pensamiento científico, inglés, emprendimiento y tecnología, con formación en fe y servicio.',
       price: 540,
@@ -107,15 +107,83 @@
     }
   };
 
+  /* Fotos que se intercalan (js/app.js → [data-rotate="tema"]). Cada tema reúne fotos de lo mismo:
+     un recuadro de Primaria solo alterna con otras fotos de Primaria, el de deporte con otras de deporte, etc.
+     Archivo: assets/img/fotos/<nombre>.webp (y <nombre>-sm.webp, miniatura de 640 px).
+     [nombre, texto alternativo, encuadre opcional (object-position)]. Para sumar una foto: agréguela al tema. */
+  window.LC_PHOTOS = {
+    kinder: [
+      ['k-bloques', 'Niñas y niños de Kinder armando bloques en su mesa'],
+      ['k-alfabeto', 'Niño de Kinder mostrando el abecedario que hizo con chapitas', '50% 30%'],
+      ['k-logro', 'Niñas y niños de Kinder con trajes típicos en el Día del Logro'],
+      ['k-aula', 'Niña de Kinder sonriendo con los brazos en alto en su aula', '50% 25%']
+    ],
+    primaria: [
+      ['p-8066', 'Estudiante de Primaria sonriendo junto a su proyecto del Día del Logro', '50% 25%'],
+      ['p-8069', 'Estudiante de Primaria junto a su problema de matemática', '50% 25%'],
+      ['p-8071', 'Dos estudiantes de Primaria con su tangram en la tiendita del aula', '50% 30%'],
+      ['p-8075', 'Estudiante de Primaria junto a la tienda que armó para aprender matemática', '50% 25%'],
+      ['p-8087', 'Estudiante de Primaria presentando su proyecto sobre las palabras', '60% 30%'],
+      ['p-8097', 'Estudiante de Primaria con su cordón de honor en el Día del Logro', '50% 25%'],
+      ['p-8099', 'Estudiante de primer grado con su diploma del Día del Logro', '50% 25%'],
+      ['p-8129', 'Estudiante de Primaria con su pasaporte de viaje por el Perú', '50% 30%'],
+      ['p-8073', 'Estudiante de Primaria en la feria del Día del Logro', '50% 25%'],
+      ['p-8090', 'Estudiante de Primaria frente a su mural de animales y palabras', '60% 30%']
+    ],
+    ciencias: [
+      ['c-8135', 'Estudiante de Primaria con mandil exponiendo el aparato locomotor', '40% 35%'],
+      ['c-8136', 'Estudiante de Primaria con mandil y micrófono explicando su proyecto de ciencias', '45% 30%']
+    ],
+    secundaria: [
+      ['s-lab-quimica', 'Estudiantes de Secundaria con la tabla periódica en el laboratorio de química'],
+      ['s-lab-anatomia', 'Estudiantes de Secundaria y su profesor con el modelo anatómico en el laboratorio'],
+      ['s-biblioteca', 'Estudiantes de Secundaria leyendo en la biblioteca'],
+      ['s-lab-pipeta', 'Profesor midiendo con una pipeta junto a estudiantes de Secundaria'],
+      ['s-computo', 'Profesor acompañando a estudiantes de Secundaria en el laboratorio de cómputo']
+    ],
+    laboratorio: [
+      ['s-lab-anatomia', 'Estudiantes y su profesor con el modelo anatómico en el laboratorio de ciencias'],
+      ['s-lab-quimica', 'Estudiantes con la tabla periódica en el laboratorio de química'],
+      ['s-lab-pipeta', 'Profesor midiendo con una pipeta junto a estudiantes en el laboratorio']
+    ],
+    computo: [
+      ['s-computo', 'Profesor acompañando a estudiantes en el laboratorio de cómputo'],
+      ['computo-sala', 'Laboratorio de cómputo con un estudiante en cada computadora']
+    ],
+    biblioteca: [
+      ['s-biblioteca', 'Estudiantes leyendo en la biblioteca']
+    ],
+    deporte: [
+      ['deporte-campo', 'Estudiantes en educación física en el campo deportivo']
+    ],
+    inicial: [
+      ['i-kids-1', 'Espacio Kids de Inicial con módulos de espuma y casitas de colores'],
+      ['i-kids-2', 'Módulos de espuma y casitas de madera en el patio de Inicial'],
+      ['i-kids-3', 'Patio techado de Inicial con módulos de colores y casitas', '50% 60%'],
+      ['i-kids-4', 'Pasillo de bienvenida del espacio Kids de Inicial']
+    ],
+    aulas: [
+      ['i-aula', 'Aula de Inicial con niñas y niños en mesas de colores'],
+      ['k-bloques', 'Niñas y niños de Kinder trabajando en su mesa de clase']
+    ],
+    // Portada del inicio: estudiantes aprendiendo en clase
+    clase: [
+      ['k-bloques', 'Niñas y niños de Kinder de La Católica armando bloques en su mesa'],
+      ['s-lab-quimica', 'Estudiantes de Secundaria en el laboratorio de química de La Católica'],
+      ['s-biblioteca', 'Estudiantes de La Católica leyendo en la biblioteca'],
+      ['s-computo', 'Estudiantes de La Católica en el laboratorio de cómputo']
+    ]
+  };
+
   window.LC_GALLERY = [
-    ['assets/img/infra-patio-principal.webp', 'Patio principal'],
-    ['assets/img/infra-patio-inicial.webp', 'Patio inicial'],
+    ['assets/img/fotos/deporte-campo.webp', 'Patio principal'],
+    ['assets/img/fotos/i-kids-1.webp', 'Patio inicial'],
     ['assets/img/infra-area-recreativa.webp', 'Área recreativa'],
-    ['assets/img/infra-aulas.webp', 'Aulas de clase'],
-    ['assets/img/infra-lab-ciencias.webp', 'Laboratorio de ciencias'],
+    ['assets/img/fotos/i-aula.webp', 'Aulas de clase'],
+    ['assets/img/fotos/s-lab-anatomia.webp', 'Laboratorio de ciencias'],
     ['assets/img/infra-terraza.webp', 'Terraza'],
-    ['assets/img/infra-lab-computo.webp', 'Laboratorio de cómputo'],
-    ['assets/img/infra-biblioteca.webp', 'Biblioteca']
+    ['assets/img/fotos/s-computo.webp', 'Laboratorio de cómputo'],
+    ['assets/img/fotos/s-biblioteca.webp', 'Biblioteca']
   ];
 
   /* Admisión 2027 — Boletín Informativo 2027 (16/11/2026) y Calendarización 2027.

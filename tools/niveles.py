@@ -8,22 +8,22 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "sitio"
 
 LEVELS = [
-    dict(key="kinder", name="Kinder", fit="3.70", n="01", img="hero-kinder.webp", w=1260, h=625,
-         alt="Niñas y niños de Kinder con uniforme, sonriendo y con las manos en alto",
+    dict(key="kinder", name="Kinder", fit="3.70", n="01", img="fotos/k-bloques.webp", w=1800, h=1350,
+         alt="Niñas y niños de Kinder armando bloques en su mesa",
          tagline="Curiosos e inquisitivos",
          lead="Kinder I, II y III (3, 4 y 5 años). Aprenden jugando, explorando y con el acompañamiento cercano de docentes y familias.",
          grades="Kinder I, II y III", schedule="8:15 a.m. – 1:00 p.m.", hours="25 horas semanales",
          traits=8, price=500, size="14 a 18 niños por aula", sedes=True,
          how="El juego es el centro del aprendizaje: actividades permanentes, juego libre en sectores, proyectos y psicomotricidad, con material concreto para ganar autonomía.", sticker="Exploramos jugando", form="Kinder"),
-    dict(key="primaria", name="Primaria", fit="4.81", n="02", img="hero-primaria.webp", w=1120, h=710,
-         alt="Estudiante de primaria y compañero con uniforme, sentados y sonriendo",
+    dict(key="primaria", name="Primaria", fit="4.81", n="02", img="fotos/p-8066.webp", w=1200, h=1472,
+         alt="Estudiante de Primaria sonriendo junto a su proyecto del Día del Logro",
          tagline="Aprendices autónomos y reflexivos",
          lead="De 1.º a 6.º grado. Bases sólidas en matemática, comunicación, ciencias, inglés y programación, con formación en fe y valores.",
          grades="1.º a 6.º grado", schedule="8:00 a.m. – 1:40 p.m.", hours="36 a 37 horas semanales",
          traits=10, price=520, size="24 estudiantes por aula", sedes=False,
          how="Parten de la vivencia y del material concreto para llegar a la representación gráfica y simbólica, con hábitos de estudio y laboratorio STEAM desde 4.º grado.", sticker="Hábitos de estudio", form="Primaria"),
-    dict(key="secundaria", name="Secundaria", fit="6.22", n="03", img="hero-secundaria.webp", w=920, h=775,
-         alt="Dos estudiantes de secundaria con uniforme levantando el pulgar",
+    dict(key="secundaria", name="Secundaria", fit="6.22", n="03", img="fotos/s-lab-quimica.webp", w=1800, h=1350,
+         alt="Estudiantes de Secundaria con la tabla periódica en el laboratorio de química",
          tagline="Pensadores críticos y analíticos",
          lead="De 1.º a 5.º año. Pensamiento científico, inglés, emprendimiento y tecnología, con formación en fe y servicio.",
          grades="1.º a 5.º año", schedule="7:15 a.m. – 1:40 p.m.", hours="41 horas semanales",
@@ -39,7 +39,7 @@ WAVE = ('<svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" ari
 
 def lvl_card(o):
     return f'''        <a class="lvl" href="{o["key"]}.html" data-cursor="Ver" data-reveal>
-          <span class="lvl__img"><img src="assets/img/{o["img"]}" alt="" loading="lazy" decoding="async"></span>
+          <span class="lvl__img" data-rotate="{o["key"]}"><img src="assets/img/{o["img"]}" alt="" loading="lazy" decoding="async"></span>
           <span class="lvl__n">{o["n"]}</span><span class="lvl__tag">{o["schedule"]}</span>
           <h3>{o["name"]}</h3>
           <span class="lvl__meta"><span><i class="ph-fill ph-student" aria-hidden="true"></i>{o["grades"]}</span><span><i class="ph-fill ph-books" aria-hidden="true"></i>{o["hours"]}</span></span>
@@ -102,7 +102,7 @@ def page(L):
         <nav class="lv-switch" aria-label="Otros niveles" data-reveal>{switch}</nav>
       </div>
       <div class="phero__media">
-        <figure class="phero__photo" data-reveal="clip"><img src="assets/img/{L["img"]}" alt="{L["alt"]}" width="{L["w"]}" height="{L["h"]}" fetchpriority="high"></figure>
+        <figure class="phero__photo" data-reveal="clip" data-rotate="{L["key"]}"><img src="assets/img/{L["img"]}" alt="{L["alt"]}" width="{L["w"]}" height="{L["h"]}" fetchpriority="high"></figure>
         <p class="phero__sticker" data-reveal="scale"><i class="ph-fill ph-sparkle" aria-hidden="true"></i>{L["sticker"]}</p>
       </div>
     </div>

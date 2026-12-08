@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <link rel="stylesheet" href="css/tokens.css?v=15">
   <link rel="stylesheet" href="css/bundle.css?v=15">
-  <link rel="stylesheet" href="css/site.css?v=22">
+  <link rel="stylesheet" href="css/site.css?v=23">
   <link rel="stylesheet" href="css/admision.css?v=21">
   <link rel="stylesheet" href="css/glass.css?v=1">
   <script>
@@ -42,9 +42,9 @@
     })(document.documentElement);
   </script>
   <script src="js/a11y.js?v=2" defer></script>
-  <script src="js/data.js?v=18" defer></script>
+  <script src="js/data.js?v=19" defer></script>
   <script src="js/admision.js?v=18" defer></script>
-  <script src="js/app.js?v=17" defer></script>
+  <script src="js/app.js?v=18" defer></script>
 <!-- @end head -->
 </head>
 <body data-page="propuesta" id="top">
@@ -87,9 +87,9 @@
             <li class="has-drop">
               <button class="drop-trigger" type="button" aria-expanded="false" aria-controls="drop-niveles" data-nav="niveles">Niveles <i class="ph-fill ph-caret-down" aria-hidden="true"></i></button>
               <div class="drop" id="drop-niveles">
-                <a href="kinder.html" class="drop__item"><img src="assets/img/hero-kinder.webp" alt="" width="64" height="48" loading="lazy"><span><b>Kinder</b><small>Kinder I, II y III</small></span></a>
-                <a href="primaria.html" class="drop__item"><img src="assets/img/hero-primaria.webp" alt="" width="64" height="48" loading="lazy"><span><b>Primaria</b><small>1.º a 6.º grado</small></span></a>
-                <a href="secundaria.html" class="drop__item"><img src="assets/img/hero-secundaria.webp" alt="" width="64" height="48" loading="lazy"><span><b>Secundaria</b><small>1.º a 5.º año</small></span></a>
+                <a href="kinder.html" class="drop__item"><img src="assets/img/fotos/k-bloques-sm.webp" alt="" width="64" height="48" loading="lazy"><span><b>Kinder</b><small>Kinder I, II y III</small></span></a>
+                <a href="primaria.html" class="drop__item"><img src="assets/img/fotos/p-8066-sm.webp" alt="" width="64" height="48" loading="lazy"><span><b>Primaria</b><small>1.º a 6.º grado</small></span></a>
+                <a href="secundaria.html" class="drop__item"><img src="assets/img/fotos/s-lab-quimica-sm.webp" alt="" width="64" height="48" loading="lazy"><span><b>Secundaria</b><small>1.º a 5.º año</small></span></a>
               </div>
             </li>
             <li><a href="propuesta.html" data-nav="propuesta">Propuesta</a></li>
@@ -165,9 +165,9 @@
         </div>
       </div>
       <div class="phero__mosaic" aria-hidden="true">
-        <figure data-reveal="clip"><img src="assets/img/infra-lab-ciencias.webp" alt="" loading="eager"></figure>
-        <figure data-reveal="clip" style="--d:120ms"><img src="assets/img/infra-biblioteca.webp" alt=""></figure>
-        <figure data-reveal="clip" style="--d:240ms"><img src="assets/img/infra-lab-computo.webp" alt=""></figure>
+        <figure data-reveal="clip" data-rotate="laboratorio" data-rotate-sm><img src="assets/img/fotos/s-lab-anatomia-sm.webp" alt="" loading="eager"></figure>
+        <figure data-reveal="clip" style="--d:120ms" data-rotate="biblioteca" data-rotate-sm><img src="assets/img/fotos/s-biblioteca-sm.webp" alt=""></figure>
+        <figure data-reveal="clip" style="--d:240ms" data-rotate="computo" data-rotate-sm><img src="assets/img/fotos/s-computo-sm.webp" alt=""></figure>
       </div>
     </div>
     <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 56 C 380 -14, 900 36, 1440 76 L1440 140 L0 140 Z" fill="#F1B300"/><path d="M0 82 C 380 12, 900 62, 1440 100 L1440 140 L0 140 Z" fill="#DE0612"/><path d="M0 92 C 380 30, 900 76, 1440 122 L1440 140 L0 140 Z" fill="#FFFFFF"/></svg>
@@ -259,7 +259,7 @@
           <div><h3>Apoyo de lectura<span>Reading Resource</span></h3><p>Ofrece apoyo en pequeños grupos para estudiantes de los primeros grados de primaria que necesitan nivelación en lectura y escritura o enfrentan dificultades de aprendizaje.</p></div>
         </article>
         <article class="svc" style="--accent:var(--blue-500);--accent-text:var(--blue-600)" data-reveal>
-          <span class="svc__photo"><img src="assets/img/serv-habilidades.webp" alt="Estudiantes con mandil presentando un proyecto de ciencias" loading="lazy"></span>
+          <span class="svc__photo" data-rotate="ciencias" data-rotate-sm><img src="assets/img/fotos/c-8135-sm.webp" alt="Estudiante de Primaria con mandil exponiendo el aparato locomotor" loading="lazy"></span>
           <div><h3>Apoyo de habilidades especiales<span>Optimal Match</span></h3><p>Se potencia el talento de estudiantes de primaria excepcionales mediante actividades de investigación y proyectos creativos.</p></div>
         </article>
         <article class="svc" style="--accent:var(--navy-800);--accent-text:var(--navy-800)" data-reveal>
@@ -347,14 +347,14 @@
         <p class="lead" data-reveal>Seleccione una foto para verla más grande.</p>
       </div>
       <ul class="gallery" data-stagger>
-        <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="0" data-cursor="Ver"><img src="assets/img/infra-patio-principal.webp" alt="Patio principal con césped sintético y estudiantes en educación física" loading="lazy"><span class="gallery__tag">Patio principal</span></button></li>
-        <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="1" data-cursor="Ver"><img src="assets/img/infra-patio-inicial.webp" alt="Patio de inicial con módulos de espuma de colores" loading="lazy"><span class="gallery__tag">Patio inicial</span></button></li>
+        <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="0" data-cursor="Ver" data-rotate="deporte" data-rotate-sm><img src="assets/img/fotos/deporte-campo-sm.webp" alt="Estudiantes en educación física en el campo deportivo" loading="lazy"><span class="gallery__tag">Patio principal</span></button></li>
+        <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="1" data-cursor="Ver" data-rotate="inicial" data-rotate-sm><img src="assets/img/fotos/i-kids-1-sm.webp" alt="Espacio Kids de Inicial con módulos de espuma y casitas de colores" loading="lazy"><span class="gallery__tag">Patio inicial</span></button></li>
         <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="2" data-cursor="Ver"><img src="assets/img/infra-area-recreativa.webp" alt="Área recreativa con juegos y toboganes" loading="lazy"><span class="gallery__tag">Área recreativa</span></button></li>
-        <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="3" data-cursor="Ver"><img src="assets/img/infra-aulas.webp" alt="Aula de clase con estudiantes atendiendo al docente" loading="lazy"><span class="gallery__tag">Aulas de clase</span></button></li>
-        <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="4" data-cursor="Ver"><img src="assets/img/infra-lab-ciencias.webp" alt="Laboratorio de ciencias con estudiantes en mandil blanco" loading="lazy"><span class="gallery__tag">Laboratorio de ciencias</span></button></li>
+        <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="3" data-cursor="Ver" data-rotate="aulas" data-rotate-sm><img src="assets/img/fotos/i-aula-sm.webp" alt="Aula de Inicial con niñas y niños en mesas de colores" loading="lazy"><span class="gallery__tag">Aulas de clase</span></button></li>
+        <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="4" data-cursor="Ver" data-rotate="laboratorio" data-rotate-sm><img src="assets/img/fotos/s-lab-anatomia-sm.webp" alt="Estudiantes y su profesor con el modelo anatómico en el laboratorio de ciencias" loading="lazy"><span class="gallery__tag">Laboratorio de ciencias</span></button></li>
         <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="5" data-cursor="Ver"><img src="assets/img/infra-terraza.webp" alt="Terraza techada con césped sintético" loading="lazy"><span class="gallery__tag">Terraza</span></button></li>
-        <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="6" data-cursor="Ver"><img src="assets/img/infra-lab-computo.webp" alt="Laboratorio de cómputo con estudiantes frente a las computadoras" loading="lazy"><span class="gallery__tag">Laboratorio de cómputo</span></button></li>
-        <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="7" data-cursor="Ver"><img src="assets/img/infra-biblioteca.webp" alt="Biblioteca con estantes azules llenos de libros" loading="lazy"><span class="gallery__tag">Biblioteca</span></button></li>
+        <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="6" data-cursor="Ver" data-rotate="computo" data-rotate-sm><img src="assets/img/fotos/s-computo-sm.webp" alt="Profesor acompañando a estudiantes en el laboratorio de cómputo" loading="lazy"><span class="gallery__tag">Laboratorio de cómputo</span></button></li>
+        <li data-reveal="clip"><button class="gallery__item" type="button" data-lightbox="7" data-cursor="Ver" data-rotate="biblioteca" data-rotate-sm><img src="assets/img/fotos/s-biblioteca-sm.webp" alt="Estudiantes leyendo en la biblioteca" loading="lazy"><span class="gallery__tag">Biblioteca</span></button></li>
       </ul>
       <div class="spaces" data-reveal>
         <h3 class="spaces__t">Además, el colegio cuenta con</h3>
@@ -451,7 +451,7 @@
     <div class="adm-pop__card">
       <button class="adm-pop__close" type="button" aria-label="Cerrar" data-adm-close><i class="ph-fill ph-x" aria-hidden="true"></i></button>
       <div class="adm-pop__media">
-        <img src="assets/img/hero-primaria.webp" alt="" width="900" height="900" loading="lazy">
+        <img src="assets/img/fotos/p-8066.webp" alt="" width="1200" height="1472" loading="lazy" style="object-position:50% 25%">
         <svg class="adm-pop__wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56 C 380 -14, 900 36, 1440 76 L1440 140 L0 140 Z" fill="#F1B300"/><path d="M0 82 C 380 12, 900 62, 1440 100 L1440 140 L0 140 Z" fill="#DE0612"/><path d="M0 92 C 380 30, 900 76, 1440 122 L1440 140 L0 140 Z" fill="#002559"/></svg>
         <span class="adm-pop__stamp"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>Vacantes limitadas</span>
       </div>
