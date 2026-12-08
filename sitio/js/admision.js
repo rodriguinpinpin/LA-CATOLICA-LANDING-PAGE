@@ -423,7 +423,7 @@
   function initAsk() {
     var box = $('[data-ask]');
     if (!box || !DATA.faq) return;
-    var fab = $('.ask__fab', box), panel = $('.ask__panel', box), log = $('[data-ask-log]', box),
+    var fab = $('.ask__fab', box), panel = $('.ask__panel', box), log = $('[data-ask-log]', box), body = $('[data-ask-body]', box),
       chips = $('[data-ask-chips]', box), more = $('[data-ask-more]', box), form = $('[data-ask-form]', box),
       input = $('input', form), wa = $('[data-ask-wa]', box);
     var WA_BASE = 'Hola, tengo una consulta sobre “La Católica”';
@@ -435,7 +435,8 @@
       b.className = 'ask__msg ask__msg--' + who;
       b.innerHTML = htmlText;
       log.appendChild(b);
-      log.scrollTo({ top: log.scrollHeight, behavior: html.classList.contains('motion-full') ? 'smooth' : 'auto' });
+      var top = who.indexOf('bot') === 0 ? b.offsetTop - 12 : body.scrollHeight;
+      body.scrollTo({ top: top, behavior: html.classList.contains('motion-full') ? 'smooth' : 'auto' });
       return b;
     }
     function botSay(htmlText) {
@@ -452,7 +453,7 @@
         botSay(esc(faqAnswer(f)) + (f.link ? ' ' + faqLinkHtml(f) : ''));
       } else {
         setWa(asked);
-        botSay('Aún no tengo esa respuesta. Toque “Pregúntenos por WhatsApp”: su pregunta ya va escrita.');
+        botSay('Aún no tengo esa respuesta. Toque “Prefiero hablar por WhatsApp”: su pregunta ya va escrita.');
         wa.classList.remove('is-nudge'); void wa.offsetWidth; wa.classList.add('is-nudge');
       }
       renderChips(i, 3);
@@ -460,12 +461,12 @@
     function renderChips(skip, n) {
       var order = DATA.faq.map(function (f, i) { return i; }).filter(function (i) { return i !== skip; });
       if (skip >= 0) order = order.slice(skip).concat(order.slice(0, skip)); // sugiere las siguientes, no siempre las mismas
-      more.textContent = skip < 0 ? 'Toque una pregunta o escriba la suya.' : 'Otras preguntas';
+      more.hidden = !log.querySelector('.ask__msg--me'); // “Otras preguntas” aparece después de la primera respuesta
       chips.innerHTML = order.slice(0, n).map(function (i) {
         return '<button type="button" class="ask__chip" data-i="' + i + '">' + esc(DATA.faq[i].q) + '</button>';
       }).join('');
     }
-    renderChips(-1, 5);
+    renderChips(-1, 4);
     setWa('');
 
     fab.addEventListener('click', function () {
@@ -484,12 +485,28 @@
       var q = input.value.trim();
       if (!q) return;
       input.value = '';
+      send.disabled = true;
       answer(LCAdm.matchFaq(q, DATA.faq), q);
     });
+    var send = $('button', form);
+    input.addEventListener('input', function () { send.disabled = !input.value.trim(); });
     $$('[data-ask-open]').forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); if (Sheet) Sheet.open(panel, fab); }); });
   }
 
   /* ---------- Sedes: cambia el mapa y el enlace “Cómo llegar” ---------- */
+  /* ---------- Lema (Nosotros): en computadora se abre el panel que se señala o toca ---------- */
+  function initLema() {
+    var panels = $$('.lema__panel');
+    if (!panels.length) return;
+    function show(p) { panels.forEach(function (x) { x.classList.toggle('is-open', x === p); }); }
+    show(panels[0]);
+    panels.forEach(function (p) {
+      p.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(p); });
+      p.addEventListener('focus', function () { show(p); });
+      p.addEventListener('click', function () { show(p); });
+    });
+  }
+
   function initSites() {
     var box = $('[data-sites]');
     if (!box) return;
@@ -519,6 +536,7 @@
   initReels();
   initAsk();
   initSites();
+  initLema();
   renderFaq();
   renderTimelines();
   renderGradeSeats();

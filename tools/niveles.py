@@ -47,6 +47,50 @@ def lvl_card(o):
         </a>'''
 
 
+# Cómo aprenden en cada nivel (texto del colegio). Secundaria aún no tiene esta sección.
+LEARN = {
+    "kinder": dict(eyebrow="Propuesta pedagógica", title="Así aprenden en <em>Kinder</em>", items=[
+        ("puzzle-piece", "Aprender jugando", "Con el juego y proyectos reales, los niños exploran, preguntan y experimentan: ganan curiosidad, autonomía y ganas de aprender."),
+        ("translate", "Bilingüismo con sentido", "Inmersión gradual y contextual en inglés y español, con experiencias reales de comunicación."),
+        ("users-three", "Aprender juntos", "En pequeños grupos colaboran en proyectos y juegos, asumen roles y resuelven problemas con diálogo y creatividad."),
+        ("hands-praying", "Valores y fe", "Viven los valores cada día y crecen en su espiritualidad, guiados por la identidad cristiana del colegio."),
+        ("shapes", "Desarrollo integral", "Comunicación, ciencia, arte y psicomotricidad en espacios de exploración que fortalecen sus emociones, su autoestima y sus valores, junto a las familias."),
+    ]),
+    "primaria": dict(eyebrow="¿Cómo aprendemos?", title="Así aprenden en <em>Primaria</em>", items=[
+        ("compass", "Aprendizaje por proyectos y exploración", "En 1.º y 2.º grado resuelven problemas reales integrando Comunicación, Matemática, Ciencia, Arte y más. De 3.º a 6.º fortalecen su investigación, curiosidad y creatividad."),
+        ("hand-heart", "Formación integral y valores", "Integramos áreas y valores que fortalecen la convivencia, la responsabilidad y el compromiso con la comunidad."),
+        ("translate", "Bilingüismo contextual", "Inglés con enfoque en ciencia, arte y tecnología, con las metodologías CLIL y Storytelling para un aprendizaje activo."),
+        ("users-three", "Aprendizaje colaborativo", "Trabajan en equipo y comparten responsabilidades: fortalecen su autonomía, la empatía y el pensamiento crítico."),
+        ("heart", "Educación socioemocional y espíritu", "Educación emocional y formación cristiana, con mindfulness, reflexión y servicio a la comunidad."),
+    ]),
+}
+
+
+def learn(L):
+    d = LEARN.get(L["key"])
+    if not d:
+        return ""
+    cards = "\n".join(
+        f'''        <li class="why__card" data-reveal>
+          <span class="why__icon"><i class="ph-fill ph-{i}" aria-hidden="true"></i></span>
+          <h3>{t}</h3>
+          <p>{x}</p>
+        </li>''' for i, t, x in d["items"])
+    return f'''  <section class="sec sec--soft why" id="aprendizaje" aria-labelledby="t-aprende">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>{d["eyebrow"]}</p>
+        <h2 class="h-sec" id="t-aprende" data-split>{d["title"]}</h2>
+      </div>
+      <ul class="why__grid why__grid--5" data-stagger>
+{cards}
+      </ul>
+    </div>
+  </section>
+
+'''
+
+
 CURRENT = ' aria-current="page"'
 
 SEDES = '''<div class="sedes" data-stagger>
@@ -109,7 +153,7 @@ def page(L):
     {WAVE}
   </section>
 
-  <section class="sec" id="perfil" aria-labelledby="t-perfil">
+{learn(L)}  <section class="sec" id="perfil" aria-labelledby="t-perfil">
     <p class="ghost ghost--top" data-speed="0.25" data-axis="x" aria-hidden="true">Perfil</p>
     <div class="container">
       <div class="sec-head">

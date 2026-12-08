@@ -496,55 +496,104 @@ a.sedes__card { text-decoration: none; transition: background-color var(--d-ui) 
 }
 .motion-reduced .sheet, .motion-reduced .sheet-scrim { transition: none; }
 
-/* =================== Asistente de preguntas frecuentes =================== */
+/* =================== Asistente: tarjeta azul marino con acentos dorados =================== */
 .ask { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 960; transition: bottom 400ms var(--ease-out); }
-.ask__fab { display: inline-flex; align-items: center; gap: 9px; height: 56px; padding: 0 22px 0 18px; border: 0; border-radius: 99px; background: var(--blue-600); color: #fff; font: 600 15px/1 var(--font-sans); cursor: pointer; box-shadow: 0 0 0 3px rgba(255, 255, 255, .92), 0 14px 30px -10px rgba(0, 37, 89, .55); transition: transform 220ms var(--ease-out), opacity 200ms ease; }
-.ask__fab i { font-size: 24px; }
+.ask.is-open { z-index: 1001; } /* tarjeta y botón quedan sobre el velo */
+
+/* Botón “Pregúntenos”: al abrir se vuelve un círculo con la X */
+.ask__fab { display: inline-flex; align-items: center; gap: 9px; height: 54px; padding: 0 22px 0 18px; border: 0; border-radius: 99px; background: var(--blue-600); color: #fff; font: 700 15px/1 var(--font-sans); letter-spacing: .01em; cursor: pointer; box-shadow: 0 14px 30px -10px rgba(0, 37, 89, .55); transition: transform 220ms var(--ease-out), opacity 200ms ease, padding 320ms var(--ease-sheet), gap 320ms var(--ease-sheet); }
+.ask__fab-ico { position: relative; flex: none; width: 22px; height: 22px; }
+.ask__fab-ico > * { position: absolute; inset: 0; display: grid; place-items: center; width: 22px; height: 22px; font-size: 22px; transition: opacity 220ms ease, transform 320ms var(--ease-sheet); }
+.ask__fab-open { color: var(--gold-500); }
+.ask__fab-close { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.ask__fab-txt { display: inline-block; max-width: 140px; overflow: hidden; white-space: nowrap; transition: max-width 320ms var(--ease-sheet), opacity 200ms ease; }
+.ask.is-open .ask__fab { gap: 0; padding: 0 16px; }
+.ask.is-open .ask__fab-txt { max-width: 0; opacity: 0; }
+.ask.is-open .ask__fab-open { opacity: 0; transform: rotate(90deg) scale(.6); }
+.ask.is-open .ask__fab-close { opacity: 1; transform: none; }
 .ask__fab:active { transform: scale(.94); }
 @media (hover: hover) and (pointer: fine) { .ask__fab:hover { transform: translateY(-2px); } }
 .ask__fab:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 5px; }
 .motion-full .ask__fab { animation: fab-in 700ms var(--ease-sheet) 1.4s both; }
 @keyframes fab-in { from { opacity: 0; transform: translateY(18px) scale(.9); } }
+.motion-full .ask:not(.is-open) .ask__fab-open { animation: ask-spark 4.8s ease-in-out 3s infinite; }
+@keyframes ask-spark { 0%, 86%, 100% { transform: none; } 90% { transform: rotate(18deg) scale(1.18); } 94% { transform: rotate(-8deg) scale(.95); } }
 
-.ask__log { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; padding: 6px 22px 10px; }
-.ask__log:empty { display: none; }
-.ask__msg { font: 400 15px/1.6 var(--font-sans); color: var(--navy-900); }
-.ask__msg--me { align-self: flex-end; max-width: 85%; padding: 8px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-soft); font-weight: 500; color: var(--navy-800); }
-.ask__msg--bot { padding-left: 14px; border-left: 2px solid var(--blue-600); }
-.ask__msg--typing { border-left-color: var(--line); }
-.ask__msg a { color: var(--blue-600); font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
+/* Tarjeta */
+.ask .ask__panel { overflow: hidden; border: 1px solid rgba(255, 255, 255, .12); border-radius: 22px; background: linear-gradient(180deg, rgba(0, 66, 128, .97), rgba(0, 37, 89, .98) 45%); color: #fff; box-shadow: 0 30px 70px -20px rgba(0, 20, 48, .7), inset 0 1px 0 rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+.ask__head.sheet__head { gap: 12px; padding: 16px 14px 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.ask__logo { flex: none; width: 44px; height: 44px; padding: 3px; border-radius: 13px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.ask__id { flex: 1; min-width: 0; }
+.ask__name { margin: 0; font: 800 16px/1.2 var(--font-display); letter-spacing: .01em; color: #fff; }
+.ask__status { display: flex; align-items: center; gap: 7px; margin: 3px 0 0; font: 400 13px/1.2 var(--font-sans); color: var(--navy-100); }
+.ask__dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-green-light); }
+.motion-full .ask__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ask-live 2s ease-out infinite; }
+@keyframes ask-live { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
+.ask .sheet__close { width: 40px; height: 40px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); color: #fff; font-size: 15px; }
+@media (hover: hover) and (pointer: fine) { .ask .sheet__close:hover { background: rgba(255, 255, 255, .16); } }
+
+.ask__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 18px 16px 14px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
+.ask__log { display: flex; flex-direction: column; gap: 10px; }
+.ask__msg { max-width: 88%; font: 400 15px/1.55 var(--font-sans); overflow-wrap: anywhere; }
+.ask__msg--bot { align-self: flex-start; padding: 12px 15px; border-radius: 16px 16px 16px 6px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .1); color: #fff; }
+.ask__msg--me { align-self: flex-end; padding: 10px 14px; border-radius: 16px 16px 6px 16px; background: var(--gold-500); color: var(--navy-900); font-weight: 600; }
+.ask__msg a { color: var(--gold-500); font-weight: 700; text-underline-offset: 3px; }
 .motion-full .ask__msg { animation: ask-msg 340ms var(--ease-sheet); }
 @keyframes ask-msg { from { opacity: 0; transform: translateY(6px); } }
-.ask__typing { display: inline-flex; gap: 5px; padding: 6px 0; }
-.ask__typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-muted); animation: ask-dot 1s ease-in-out infinite; }
+.ask__typing { display: inline-flex; gap: 5px; padding: 4px 0; }
+.ask__typing i { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: ask-dot 1s ease-in-out infinite; }
 .ask__typing i:nth-child(2) { animation-delay: .15s; }
 .ask__typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes ask-dot { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
-.ask__more { flex: none; margin: 4px 22px 0; font: 400 13.5px/1.4 var(--font-sans); color: var(--ink-muted); }
-.ask__chips { flex: none; display: flex; flex-direction: column; max-height: 42svh; overflow-y: auto; padding: 0 22px; }
-.ask__chip { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 50px; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--navy-800); font: 500 15px/1.35 var(--font-sans); text-align: left; cursor: pointer; transition: color var(--d-ui) ease; }
-.ask__chip:last-child { border-bottom: 0; }
-.ask__chip::after { content: ""; flex: none; width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); opacity: .4; transition: transform var(--d-ui) var(--ease-out), opacity var(--d-ui) ease; }
-.ask__chip:active { color: var(--blue-600); }
-@media (hover: hover) and (pointer: fine) { .ask__chip:hover { color: var(--blue-600); } .ask__chip:hover::after { opacity: 1; transform: translateX(3px) rotate(45deg); } }
-.ask__form { flex: none; display: flex; gap: 8px; padding: 12px 16px 6px; }
-.ask__form input { flex: 1; min-width: 0; height: 48px; padding: 0 18px; border: 0; border-radius: 99px; background: var(--surface-soft); color: var(--navy-900); font: 400 16px/1 var(--font-sans); }
-.ask__form input::placeholder { color: var(--ink-muted); }
-.ask__form input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--blue-600); }
-.ask__form button { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--blue-600); color: #fff; font-size: 20px; cursor: pointer; transition: transform var(--d-press) var(--ease-out); }
-.ask__form button:active { transform: scale(.9); }
-.ask__wa { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px 16px 12px; padding: 10px 8px; border-radius: 12px; color: var(--ink-muted); font: 400 13.5px/1.35 var(--font-sans); text-align: center; text-decoration: none; }
-.ask__wa i { flex: none; font-size: 22px; color: var(--accent-green); }
-.ask__wa b { color: var(--accent-green-text); font-weight: 600; }
+.ask__more { margin: 4px 2px -4px; font: 400 13px/1.4 var(--font-sans); color: var(--navy-100); }
+.ask__chips { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.ask__chip { display: inline-flex; max-width: 100%; padding: 10px 16px; border: 1px solid rgba(241, 179, 0, .55); border-radius: 18px; background: rgba(241, 179, 0, .1); color: #fff; font: 600 14.5px/1.3 var(--font-sans); text-align: left; cursor: pointer; transition: background-color var(--d-ui) ease, border-color var(--d-ui) ease, transform var(--d-press) var(--ease-out); }
+.ask__chip:active { transform: scale(.97); background: rgba(241, 179, 0, .24); }
+@media (hover: hover) and (pointer: fine) { .ask__chip:hover { background: rgba(241, 179, 0, .22); border-color: var(--gold-500); } }
+.ask__chip:focus-visible, .ask__wa:focus-visible, .ask .sheet__close:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 2px; }
+.motion-full .ask__chip { animation: ask-msg 380ms var(--ease-sheet) both; }
+.motion-full .ask__chip:nth-child(2) { animation-delay: 60ms; }
+.motion-full .ask__chip:nth-child(3) { animation-delay: 120ms; }
+.motion-full .ask__chip:nth-child(4) { animation-delay: 180ms; }
+
+.ask__foot { flex: none; padding: 12px 14px 8px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.ask__form { display: flex; gap: 10px; }
+.ask__form input { flex: 1; min-width: 0; height: 48px; padding: 0 18px; border: 1.5px solid rgba(241, 179, 0, .6); border-radius: 99px; background: rgba(255, 255, 255, .06); color: #fff; font: 400 16px/1 var(--font-sans); transition: border-color var(--d-ui) ease, box-shadow var(--d-ui) ease; }
+.ask__form input::placeholder { color: rgba(200, 214, 232, .75); }
+.ask__form input:focus { outline: none; border-color: var(--gold-500); box-shadow: 0 0 0 3px rgba(241, 179, 0, .25); }
+.ask__form button { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--gold-500); color: var(--navy-900); font-size: 20px; cursor: pointer; transition: transform var(--d-press) var(--ease-out), background-color var(--d-ui) ease, color var(--d-ui) ease; }
+.ask__form button:disabled { background: rgba(241, 179, 0, .22); color: rgba(255, 255, 255, .55); cursor: default; }
+.ask__form button:not(:disabled):active { transform: scale(.9); }
+.ask__wa { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 6px; padding: 8px; border-radius: 12px; color: var(--navy-100); font: 400 13.5px/1.3 var(--font-sans); text-decoration: none; transition: color var(--d-ui) ease, background-color var(--d-ui) ease; }
+.ask__wa i { font-size: 18px; color: #25d366; }
+@media (hover: hover) and (pointer: fine) { .ask__wa:hover { color: #fff; } }
 .motion-full .ask__wa.is-nudge { animation: ask-nudge 1.4s ease; }
-@keyframes ask-nudge { 15%, 60% { background: #e6f6ec; } 100% { background: transparent; } }
+@keyframes ask-nudge { 15%, 60% { background: rgba(37, 211, 102, .2); color: #fff; } 100% { background: transparent; } }
 .adm-pop-open .ask, .menu-open .ask { opacity: 0; pointer-events: none; }
+
+/* Computadora: la tarjeta flota sobre el botón */
+@media (min-width: 768px) {
+  .ask .ask__panel { right: 24px; bottom: 90px; width: 384px; max-height: min(620px, calc(100vh - 130px)); transform: translateY(14px) scale(.97); transform-origin: bottom right; }
+  .ask .ask__panel.is-open { transform: none; }
+}
+/* Celular: también flota sobre el botón (no es hoja), con margen a los lados */
 @media (max-width: 767px) {
   .ask { right: 14px; }
-  .ask__fab { width: 56px; padding: 0; justify-content: center; }
-  .ask__fab-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ask .ask__panel { left: 12px; right: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); max-height: calc(100svh - 108px - env(safe-area-inset-bottom)); padding-bottom: 0; opacity: 0; transform: translateY(18px) scale(.97); transform-origin: bottom right; transition: opacity 220ms ease, transform 380ms var(--ease-sheet); }
+  .ask .ask__panel.is-open { opacity: 1; transform: none; }
+  .ask .ask__panel.is-dragging { transition: none; }
+  .ask__head.sheet__head { padding-top: 16px; }
   .adm-bar.is-shown ~ .ask { bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .sheet-open .adm-bar.is-shown ~ .ask { bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .sheet-open .ask.is-open .ask__fab { opacity: 1; pointer-events: auto; }
 }
+.motion-reduced .ask__fab, .motion-reduced .ask__fab-ico > *, .motion-reduced .ask__fab-txt { transition: none; }
+
+/* Alto contraste y sin transparencias: tarjeta sólida */
+html.a11y-contrast .ask .ask__panel { background: var(--navy-900); border: 2px solid #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.a11y-contrast .ask__chip { border: 2px solid #fff; background: transparent; }
+html.a11y-contrast .ask__form input { border: 2px solid #fff; }
+@media (prefers-reduced-transparency: reduce) { .ask .ask__panel { background: var(--navy-900); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
 /* WhatsApp fijo: entra con el asistente y late solo dos veces */
 .motion-full .wa-fab { animation: fab-in 700ms var(--ease-sheet) 1.25s both; }
@@ -666,3 +715,53 @@ html.a11y-spacing :is(main, footer, .ask) :is(p, li, summary, dd, .ask__msg) { l
 }
 @media (hover: hover) and (pointer: fine) { .visita__foto:hover img { transform: scale(1.05); } }
 .visita__more { margin-top: var(--space-6, 24px); }
+
+/* =================== Pilares educativos (4 tarjetas que se apilan) =================== */
+@media (min-width: 768px) { .motion-full .pin--4 { height: 400vh; } }
+@media (max-width: 767px) { .motion-full .pin--4 { height: 380vh; } .motion-full .pin--4 .stack { margin-top: 44px; } }
+.stack--4 .stack__card h3 { font-size: clamp(26px, 7.2vw, 50px); line-height: 1.02; letter-spacing: -.01em; margin-bottom: 12px; text-wrap: balance; }
+.stack__card--acomp { background: var(--blue-600); }
+.stack__card--integral { background: #b3121b; }
+.stack__card--tec { background: var(--gold-500); color: var(--navy-900); }
+.stack__card--tec .stack__icon { background: rgba(0, 37, 89, .1); }
+.stack__card--docente { background: var(--accent-green-text); }
+@media (min-width: 768px) { .stack--4 .stack__card h3 { font-size: clamp(34px, 3.6vw, 50px); } }
+
+/* =================== Lema: Dios, virtud y sabiduría =================== */
+.lema__row { display: grid; gap: 14px; margin-top: var(--space-10, 40px); }
+.lema__panel { position: relative; isolation: isolate; overflow: hidden; min-height: 340px; border-radius: var(--radius-xl, 28px); color: #fff; outline-offset: 4px; cursor: default; }
+.lema__panel:focus-visible { outline: 3px solid var(--gold-500); }
+.lema__panel img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.lema__panel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 37, 89, .05) 25%, rgba(0, 37, 89, .9) 82%); }
+.lema__panel { display: flex; flex-direction: column; justify-content: flex-end; }
+.lema__body { position: relative; display: grid; grid-template-rows: auto 1fr; padding: clamp(22px, 3vw, 36px); }
+.lema__panel h3 { font: 900 clamp(36px, 4.4vw, 60px)/1 var(--font-display); color: #fff; }
+.lema__panel h3::after { content: ""; display: block; width: 44px; height: 4px; margin-top: 14px; border-radius: 4px; background: var(--gold-500); }
+.lema__panel p { min-height: 0; overflow: hidden; margin-top: 14px; font: 400 15.5px/1.6 var(--font-sans); color: rgba(255, 255, 255, .92); max-width: 48ch; }
+@media (min-width: 900px) {
+  .lema__row { display: flex; height: clamp(440px, 62vh, 560px); }
+  .lema__panel { flex: 1 1 0; min-width: 0; min-height: 0; transition: flex-grow 700ms var(--ease-sheet); }
+  .lema__body { position: absolute; left: 0; right: 0; bottom: 0; }
+  .lema__panel.is-open { flex-grow: 2; }
+  .lema__panel h3 { font-size: clamp(28px, 2.8vw, 44px); }
+  .lema__body { padding: clamp(22px, 2.4vw, 32px); }
+  .lema__body { grid-template-rows: auto 0fr; transition: grid-template-rows 600ms var(--ease-sheet); }
+  .lema__panel p { min-width: 34ch; opacity: 0; transition: opacity 300ms ease; }
+  .lema__panel.is-open .lema__body { grid-template-rows: auto 1fr; }
+  .lema__panel.is-open p { opacity: 1; transition-delay: 220ms; }
+  .lema__panel.is-open img { transform: scale(1.04); }
+}
+.motion-reduced .lema__panel, .motion-reduced .lema__body, .motion-reduced .lema__panel p, .motion-reduced .lema__panel img { transition: none; }
+
+/* =================== Razones, cómo aprenden y espacios =================== */
+@media (min-width: 1100px) { .why__grid--8 { grid-template-columns: repeat(4, 1fr); } .why__grid--8 .why__card { padding: 24px; } }
+@media (min-width: 1000px) { .why__grid--5 { grid-template-columns: repeat(3, 1fr); } }
+.why__card h3 { text-wrap: balance; }
+.why__fact { display: flex; align-items: flex-start; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font: 600 14px/1.45 var(--font-sans); color: var(--accent-green-text); }
+.why__fact i { flex: none; margin-top: 1px; font-size: 18px; }
+.mv-card p + p { margin-top: 1em; }
+.spaces__list--desc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 14px; }
+.spaces__list--desc li { display: flex; align-items: flex-start; gap: 14px; padding: 18px; border-radius: 20px; font: 400 14.5px/1.5 var(--font-sans); color: var(--ink-600, #44546a); }
+.spaces__list--desc i { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--navy-900); color: var(--gold-500); font-size: 22px; }
+.spaces__list--desc b { display: block; margin-bottom: 4px; font: 700 16px/1.3 var(--font-sans); color: var(--navy-800); }
+.footer__brand .lc-lema { margin-top: 10px; font: 700 14px/1.4 var(--font-sans); letter-spacing: .02em; color: var(--gold-500); }
