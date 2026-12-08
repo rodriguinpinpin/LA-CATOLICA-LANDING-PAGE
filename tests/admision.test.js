@@ -85,3 +85,27 @@ test('visitText arma el mensaje de visita guiada con el nivel solo cuando hace f
   const k = LCAdm.visitText({ padre: 'Ana', estudiante: 'Sofía', grado: 'Kinder II', nivel: 'Kinder' });
   assert.match(k, /Grado al que postula en 2027: Kinder II$/);
 });
+
+// Preguntas reales de padres por WhatsApp: cada una debe llevar a su respuesta y salir al abrir el asistente
+test('asistente: las 7 preguntas de los padres tienen respuesta y salen por defecto, en orden', () => {
+  global.window = {};
+  delete require.cache[require.resolve('../sitio/js/data.js')];
+  require('../sitio/js/data.js');
+  const faq = global.window.LC_ADMISION.faq;
+  const asked = {
+    'Dónde queda el colegio': '¿Dónde queda el colegio?',
+    'Cuantas sedes son en inicial': '¿Cuántas sedes hay en Inicial?',
+    'Cuántos alumnos son por aula': '¿Cuántos alumnos hay por aula?',
+    'Cuál es el teléfono': '¿Cuál es el teléfono?',
+    'Cuando inician las clases': '¿Cuándo inician las clases?',
+    'Hay cursos vacacionales': '¿Hay cursos vacacionales?',
+    'Dictan talleres': '¿Dictan talleres?'
+  };
+  Object.keys(asked).forEach((q) => {
+    const i = LCAdm.matchFaq(q, faq);
+    assert.ok(i >= 0, 'sin respuesta: ' + q);
+    assert.equal(faq[i].q, asked[q], q);
+  });
+  assert.deepEqual(LCAdm.startFaq(faq).map((i) => faq[i].q), Object.values(asked));
+  delete global.window;
+});

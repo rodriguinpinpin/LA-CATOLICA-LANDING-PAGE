@@ -87,6 +87,12 @@
       .filter(function (w) { return w.length > 1 && STOP.indexOf(' ' + w + ' ') < 0; });
   }
   function same(a, b) { return a === b || (a.length >= 5 && b.length >= 5 && a.slice(0, 5) === b.slice(0, 5)); }
+  // Preguntas que salen al abrir el asistente: las marcadas con s (1, 2, 3…), en ese orden
+  function startFaq(faq) {
+    return (faq || []).map(function (f, i) { return i; })
+      .filter(function (i) { return faq[i].s; })
+      .sort(function (a, b) { return faq[a].s - faq[b].s; });
+  }
   function matchFaq(text, faq) {
     var qw = words(text), best = -1, top = 1;
     if (!qw.length) return -1;
@@ -101,7 +107,7 @@
     return best;
   }
 
-  var LCAdm = { matchFaq: matchFaq, GRADES: GRADES, WA: WA, gradeForAge: gradeForAge, parsePrefill: parsePrefill, formUrl: formUrl, waText: waText, visitText: visitText, daysUntil: daysUntil, phaseStates: phaseStates };
+  var LCAdm = { matchFaq: matchFaq, startFaq: startFaq, GRADES: GRADES, WA: WA, gradeForAge: gradeForAge, parsePrefill: parsePrefill, formUrl: formUrl, waText: waText, visitText: visitText, daysUntil: daysUntil, phaseStates: phaseStates };
 
   if (typeof module !== 'undefined' && module.exports) { module.exports = LCAdm; return; }
   window.LCAdm = LCAdm;
@@ -233,7 +239,7 @@
   }
   function faqLink(f) {
     if (!f.link) return '';
-    if (/^https?:/.test(f.link)) return f.link;
+    if (/^https?:/.test(f.link) || /\.html/.test(f.link)) return f.link;
     return (document.body.getAttribute('data-page') === 'admision' ? '' : 'admision.html') + f.link;
   }
   function faqLinkHtml(f, label) {
@@ -461,12 +467,13 @@
     function renderChips(skip, n) {
       var order = DATA.faq.map(function (f, i) { return i; }).filter(function (i) { return i !== skip; });
       if (skip >= 0) order = order.slice(skip).concat(order.slice(0, skip)); // sugiere las siguientes, no siempre las mismas
+      else { order = startFaq(DATA.faq); n = order.length; } // al abrir: las preguntas más frecuentes de los padres
       more.hidden = !log.querySelector('.ask__msg--me'); // “Otras preguntas” aparece después de la primera respuesta
       chips.innerHTML = order.slice(0, n).map(function (i) {
         return '<button type="button" class="ask__chip" data-i="' + i + '">' + esc(DATA.faq[i].q) + '</button>';
       }).join('');
     }
-    renderChips(-1, 4);
+    renderChips(-1);
     setWa('');
 
     fab.addEventListener('click', function () {
