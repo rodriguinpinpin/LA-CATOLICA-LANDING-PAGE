@@ -15,8 +15,8 @@ LEVELS = [
          grades="Kinder I, II y III", schedule="8:15 a.m. – 1:00 p.m.", hours="25 horas semanales",
          traits=8, price=500, size="14 a 18 niños por aula", sedes=True,
          how="El juego es el centro del aprendizaje: actividades permanentes, juego libre en sectores, proyectos y psicomotricidad, con material concreto para ganar autonomía.", sticker="Exploramos jugando", form="Kinder"),
-    dict(key="primaria", name="Primaria", fit="4.81", n="02", img="fotos/p-8066.webp", w=1200, h=1472,
-         alt="Estudiante de Primaria sonriendo junto a su proyecto del Día del Logro",
+    dict(key="primaria", name="Primaria", fit="4.81", n="02", img="fotos/p-8071.webp", w=1800, h=1292,
+         alt="Dos estudiantes de Primaria con su tangram en la tiendita del aula",
          tagline="Aprendices autónomos y reflexivos",
          lead="De 1.º a 6.º grado. Bases sólidas en matemática, comunicación, ciencias, inglés y programación, con formación en fe y valores.",
          grades="1.º a 6.º grado", schedule="8:00 a.m. – 1:40 p.m.", hours="36 a 37 horas semanales",
@@ -155,11 +155,10 @@ def page(L):
       <div>
         <p class="eyebrow" data-reveal>Inversión educativa</p>
         <h2 class="h-sec" id="t-inv" data-split>Inversión en <em>{L["name"]}</em></h2>
-        <p class="lead" data-reveal>Montos del Boletín Informativo 2027. La matrícula y cada una de las 10 pensiones cuestan lo mismo.</p>
-        <ul class="incl" data-reveal>
-          <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Sin cuota de ingreso.</li>
-          <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i>10 pensiones, de marzo a diciembre, sin cobros adelantados.</li>
-          <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Solo se pide el libro de inglés.</li>
+        <ul class="incl incl--lg" data-reveal>
+          <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Incluye la entrega del material educativo (libros).</li>
+          <li><i class="ph-fill ph-x-circle" aria-hidden="true"></i>No incluye el libro de inglés.</li>
+          <li><i class="ph-fill ph-check-circle" aria-hidden="true"></i>10 pensiones: de marzo a diciembre, sin cobros adelantados.</li>
         </ul>
         <a class="link-arrow" href="admision.html#requisitos" style="margin-top:20px" data-reveal>Ver requisitos de matrícula <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
       </div>

@@ -40,7 +40,7 @@
 
     primaria: {
       name: 'Primaria', grades: ['1.º grado', '2.º grado', '3.º grado', '4.º grado', '5.º grado', '6.º grado'], gradeShort: ['1.º', '2.º', '3.º', '4.º', '5.º', '6.º'],
-      schedule: '8:00 a.m. – 1:40 p.m.', img: 'assets/img/fotos/p-8066.webp',
+      schedule: '8:00 a.m. – 1:40 p.m.', img: 'assets/img/fotos/p-8071.webp',
       imgAlt: 'Estudiante de primaria y compañero con uniforme, sentados y sonriendo',
       intro: 'De 1.º a 6.º grado. Bases sólidas en matemática, comunicación, ciencias, inglés y programación, con formación en fe y valores.',
       price: 520,
@@ -112,16 +112,24 @@
      Archivo: assets/img/fotos/<nombre>.webp (y <nombre>-sm.webp, miniatura de 640 px).
      [nombre, texto alternativo, encuadre opcional (object-position)]. Para sumar una foto: agréguela al tema. */
   window.LC_PHOTOS = {
+    // Fotos grupales: portada, cabeceras, tarjetas grandes y pop-up
     kinder: [
       ['k-bloques', 'Niñas y niños de Kinder armando bloques en su mesa'],
-      ['k-alfabeto', 'Niño de Kinder mostrando el abecedario que hizo con chapitas', '50% 30%'],
       ['k-logro', 'Niñas y niños de Kinder con trajes típicos en el Día del Logro'],
-      ['k-aula', 'Niña de Kinder sonriendo con los brazos en alto en su aula', '50% 25%']
+      ['i-aula', 'Aula de Kinder con niñas y niños en mesas de colores']
     ],
     primaria: [
+      ['p-8071', 'Dos estudiantes de Primaria con su tangram en la tiendita del aula', '50% 30%'],
+      ['p-8103', 'Estudiante de Primaria explicando su proyecto a su profesora y a un compañero', '50% 35%']
+    ],
+    // Retratos individuales: solo en recuadros secundarios (miniaturas)
+    'kinder-retratos': [
+      ['k-alfabeto', 'Niño de Kinder mostrando el abecedario que hizo con chapitas', '50% 30%'],
+      ['k-aula', 'Niña de Kinder sonriendo con los brazos en alto en su aula', '50% 25%']
+    ],
+    'primaria-retratos': [
       ['p-8066', 'Estudiante de Primaria sonriendo junto a su proyecto del Día del Logro', '50% 25%'],
       ['p-8069', 'Estudiante de Primaria junto a su problema de matemática', '50% 25%'],
-      ['p-8071', 'Dos estudiantes de Primaria con su tangram en la tiendita del aula', '50% 30%'],
       ['p-8075', 'Estudiante de Primaria junto a la tienda que armó para aprender matemática', '50% 25%'],
       ['p-8087', 'Estudiante de Primaria presentando su proyecto sobre las palabras', '60% 30%'],
       ['p-8097', 'Estudiante de Primaria con su cordón de honor en el Día del Logro', '50% 25%'],
@@ -170,7 +178,7 @@
     clase: [
       ['k-bloques', 'Niñas y niños de Kinder de La Católica armando bloques en su mesa'],
       ['s-lab-quimica', 'Estudiantes de Secundaria en el laboratorio de química de La Católica'],
-      ['s-biblioteca', 'Estudiantes de La Católica leyendo en la biblioteca'],
+      ['s-lab-anatomia', 'Estudiantes de Secundaria y su profesor en el laboratorio de ciencias de La Católica'],
       ['s-computo', 'Estudiantes de La Católica en el laboratorio de cómputo']
     ]
   };

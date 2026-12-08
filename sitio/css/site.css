@@ -903,3 +903,8 @@ a, button, summary, label, [role="button"], [role="tab"] { touch-action: manipul
   transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out);
 }
 [data-rotate] > img.rot__top.is-on { opacity: 1; }
+
+/* Lista de lo que incluye la inversión (páginas de nivel): más grande y legible */
+.incl--lg { gap: 16px; margin-top: var(--space-8); }
+.incl--lg li { gap: 14px; align-items: flex-start; font: 500 clamp(18px, 1.5vw, 21px)/1.45 var(--font-sans); color: var(--navy-900); }
+.incl--lg .ph-check-circle, .incl--lg .ph-x-circle { font-size: 28px; flex: none; margin-top: -1px; }
