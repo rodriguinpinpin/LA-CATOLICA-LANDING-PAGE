@@ -27,8 +27,8 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <link rel="stylesheet" href="css/tokens.css?v=15">
   <link rel="stylesheet" href="css/bundle.css?v=15">
-  <link rel="stylesheet" href="css/site.css?v=25">
-  <link rel="stylesheet" href="css/admision.css?v=29">
+  <link rel="stylesheet" href="css/site.css?v=27">
+  <link rel="stylesheet" href="css/admision.css?v=30">
   <link rel="stylesheet" href="css/glass.css?v=2">
   <script>
     /* Movimiento: sigue la preferencia del sistema operativo. ?motion=on fuerza animaciones (solo esa visita). */
@@ -46,9 +46,9 @@
     })(document.documentElement);
   </script>
   <script src="js/a11y.js?v=2" defer></script>
-  <script src="js/data.js?v=22" defer></script>
+  <script src="js/data.js?v=23" defer></script>
   <script src="js/admision.js?v=23" defer></script>
-  <script src="js/app.js?v=19" defer></script>
+  <script src="js/app.js?v=20" defer></script>
 <!-- @end head -->
 </head>
 <body data-page="nosotros" id="top">
@@ -119,7 +119,7 @@
         <section class="menu__group">
           <span class="menu__n">01</span>
           <a class="menu__title" href="nosotros.html">Nuestro colegio <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-          <ul><li><a href="nosotros.html#identidad">Identidad</a></li><li><a href="nosotros.html#mision">Misión y visión</a></li><li><a href="nosotros.html#valores">Valores</a></li><li><a href="nosotros.html#familia">Familia Catolicista</a></li></ul>
+          <ul><li><a href="nosotros.html#identidad">Identidad</a></li><li><a href="nosotros.html#mision">Misión y visión</a></li><li><a href="nosotros.html#valores">Valores</a></li><li><a href="nosotros.html#familia">Familia Catolicista</a></li><li><a href="nosotros.html#docentes">Profesores</a></li></ul>
         </section>
         <section class="menu__group">
           <span class="menu__n">02</span>
@@ -166,6 +166,7 @@
           <a class="chip" href="#mision" data-reveal><i class="ph-fill ph-target" aria-hidden="true"></i>Misión y visión</a>
           <a class="chip" href="#valores" data-reveal><i class="ph-fill ph-seal-check" aria-hidden="true"></i>Valores</a>
           <a class="chip" href="#familia" data-reveal><i class="ph-fill ph-users-three" aria-hidden="true"></i>Familia Catolicista</a>
+          <a class="chip" href="#docentes" data-reveal><i class="ph-fill ph-chalkboard-teacher" aria-hidden="true"></i>Profesores</a>
         </div>
       </div>
       <div class="phero__media">
@@ -303,6 +304,39 @@
       </div>
     </div>
   </section>
+
+  <!-- Profesores: cada tarjeta abre una ficha con más información (datos en js/data.js → LC_TEACHERS) -->
+  <section class="sec sec--soft docentes" id="docentes" aria-labelledby="t-docentes">
+    <div class="container">
+      <div class="docentes__head">
+        <p class="eyebrow" data-reveal>Nuestro equipo</p>
+        <h2 class="h-sec" id="t-docentes" data-split>Conozca a sus <em>profesores</em></h2>
+        <p class="lead" data-reveal>Elija a un profesor para ver su formación, su experiencia y los cursos que tiene a cargo.</p>
+      </div>
+      <ul class="docentes__grid" data-teachers data-reveal></ul>
+    </div>
+  </section>
+
+  <dialog class="doc-modal" aria-labelledby="doc-name">
+    <article class="doc-modal__panel">
+      <button class="doc-modal__close" type="button" aria-label="Cerrar la ficha del profesor"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="doc-modal__photo" data-doc-photo></div>
+      <div class="doc-modal__body">
+        <div class="doc-modal__content" data-doc-content>
+          <p class="doc-modal__lvl" data-doc-lvl></p>
+          <h3 class="doc-modal__name" id="doc-name" data-doc-name></h3>
+          <p class="doc-modal__role" data-doc-role></p>
+          <dl class="doc-modal__facts" data-doc-facts></dl>
+          <blockquote class="doc-modal__quote" data-doc-quote hidden></blockquote>
+        </div>
+        <div class="doc-modal__nav">
+          <button class="doc-modal__step" type="button" data-doc-prev aria-label="Profesor anterior"><i class="ph-fill ph-caret-left" aria-hidden="true"></i></button>
+          <span class="doc-modal__count" data-doc-count></span>
+          <button class="doc-modal__step" type="button" data-doc-next aria-label="Profesor siguiente"><i class="ph-fill ph-caret-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </article>
+  </dialog>
 </main>
 
 <!-- @include footer -->

@@ -318,18 +318,6 @@ html:not(.first-visit) .curtain__bar { display: none; }
 /* Pilares: tarjetas que se apilan con el scroll */
 .pin { position: relative; }
 @media (min-width: 768px) { .motion-full .pin { height: 320vh; } }
-/* Celular: las tarjetas también se apilan; encabezado más compacto para que todo quepa en la pantalla */
-@media (max-width: 767px) {
-  .motion-full .pin { height: 300vh; }
-  .motion-full .pin__grid { gap: var(--space-6); }
-  .motion-full .pin .lead { font-size: 16px; line-height: 1.5; }
-  .motion-full .pin__dots { margin-top: var(--space-4); }
-  .motion-full .pin .link-arrow { display: none; }
-  .motion-full .pin .pin__sticky { align-items: flex-start; padding-top: 68px; }
-  .motion-full .stack { display: block; height: min(320px, 42svh); }
-  .motion-full .stack__card { position: absolute; inset: 0; will-change: transform; }
-  .motion-full .stack__card p { font-size: 15px; line-height: 1.55; }
-}
 .pin__sticky { position: relative; overflow: clip; }
 /* Tablet vertical: el bloque arriba para que las tarjetas no queden bajo el botón de WhatsApp */
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -357,6 +345,19 @@ html:not(.first-visit) .curtain__bar { display: none; }
 .stack__card--3 .stack__icon { background: rgba(0,37,89,.1); }
 .stack__n { font: 800 18px/1 var(--font-display); opacity: .7; }
 .stack__ghost { position: absolute; right: -10px; bottom: -40px; font: 900 200px/1 var(--font-display); opacity: .08; text-transform: uppercase; pointer-events: none; }
+/* Celular: sin anclar ni apilar. Las tarjetas apiladas no cabían en la pantalla (el texto quedaba cortado
+   bajo los botones fijos) y moverlas en cada scroll trababa la página. Aquí van una debajo de otra, completas. */
+@media (max-width: 767px) {
+  .pin { padding-block: var(--space-16) var(--space-12); }
+  .motion-full .pin .pin__sticky { position: relative; height: auto; display: block; overflow: clip; }
+  .pin__grid { gap: var(--space-8); }
+  .pin__dots { display: none; }
+  .stack { gap: var(--space-4); }
+  .stack__card { box-shadow: 0 14px 30px rgba(0,37,89,.16); padding: 24px; gap: 18px; min-height: 0; }
+  .stack__icon { width: 56px; height: 56px; font-size: 28px; }
+  .stack__card p { font-size: 16px; line-height: 1.55; }
+  .stack__ghost { font-size: 120px; bottom: -24px; }
+}
 
 /* Texto que se ilumina con el scroll */
 .tf { position: relative; background: var(--surface); }

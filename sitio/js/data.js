@@ -194,6 +194,19 @@
     ['assets/img/fotos/s-biblioteca.webp', 'Biblioteca']
   ];
 
+  /* Profesores (Nosotros). PENDIENTE: nombres reales, fotos y datos de cada docente.
+     Para poner la foto: foto: 'assets/img/docentes/archivo.webp'. Un campo vacío se muestra como “Por completar”. */
+  window.LC_TEACHERS = [
+    { nombre: 'Nombre por confirmar', cargo: 'Docente de Inicial', nivel: 'Inicial', local: 'Sede principal', cursos: 'Aula de Inicial', formacion: '', experiencia: '', frase: '' },
+    { nombre: 'Nombre por confirmar', cargo: 'Docente de Inicial', nivel: 'Inicial', local: 'Católica Kids', cursos: 'Aula de Inicial', formacion: '', experiencia: '', frase: '' },
+    { nombre: 'Nombre por confirmar', cargo: 'Tutor de Primaria', nivel: 'Primaria', local: 'Sede principal', cursos: 'Tutoría y áreas de Primaria', formacion: '', experiencia: '', frase: '' },
+    { nombre: 'Nombre por confirmar', cargo: 'Docente de Inglés', nivel: 'Primaria y Secundaria', local: 'Sede principal', cursos: 'Inglés', formacion: '', experiencia: '', frase: '' },
+    { nombre: 'Nombre por confirmar', cargo: 'Docente de Matemática', nivel: 'Secundaria', local: 'Sede principal', cursos: 'Matemática', formacion: '', experiencia: '', frase: '' },
+    { nombre: 'Nombre por confirmar', cargo: 'Docente de Ciencia y Tecnología', nivel: 'Secundaria', local: 'Sede principal', cursos: 'Ciencia y Tecnología', formacion: '', experiencia: '', frase: '' },
+    { nombre: 'Nombre por confirmar', cargo: 'Docente de Educación Física', nivel: 'Todos los niveles', local: 'Sede principal', cursos: 'Educación Física', formacion: '', experiencia: '', frase: '' },
+    { nombre: 'Nombre por confirmar', cargo: 'Docente de Educación Religiosa', nivel: 'Todos los niveles', local: 'Sede principal', cursos: 'Educación Religiosa', formacion: '', experiencia: '', frase: '' }
+  ];
+
   /* Admisión 2027 — Boletín Informativo 2027 (16/11/2026) y Calendarización 2027.
      Vacantes disponibles por grado (Inicial suma la Sede principal y Católica Kids). */
   window.LC_ADMISION = {

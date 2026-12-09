@@ -186,8 +186,8 @@ def page(L):
     <p class="ghost ghost--bottom" data-speed="-0.3" data-axis="x" aria-hidden="true">Jornada</p>
     <div class="container">
       <div class="sec-head">
-        <p class="eyebrow eyebrow--gold" data-reveal>Jornada escolar</p>
-        <h2 class="h-sec" id="t-jornada" data-split>Un año en <em>{L["name"]}</em></h2>
+        <p class="eyebrow eyebrow--gold" data-reveal>Un año en {L["name"]}</p>
+        <h2 class="h-sec" id="t-jornada" data-split>Jornada escolar en <em>{L["name"]}</em></h2>
         <p class="lead" data-reveal>{L["how"]}</p>
       </div>
       <div class="day day--4" data-stagger>
