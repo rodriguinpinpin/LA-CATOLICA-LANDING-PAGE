@@ -3,18 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>“La Católica” · Institución Educativa Privada | Kinder, Primaria y Secundaria</title>
-  <meta name="description" content="Colegio católico privado con Kinder, Primaria y Secundaria en Jr. Tarapacá 634. Formamos ciudadanos íntegros con una visión global desde tres pilares: Dios, Virtud y Sabiduría.">
+  <title>“La Católica” · Institución Educativa Privada | Inicial, Primaria y Secundaria</title>
+  <meta name="description" content="Colegio católico privado con Inicial, Primaria y Secundaria en Jr. Tarapacá 634. Formamos ciudadanos íntegros con una visión global, inspirados en nuestro lema: Dios, virtud y sabiduría.">
   <meta property="og:title" content="“La Católica” · Formamos ciudadanos íntegros con una visión global">
-  <meta property="og:description" content="Kinder, Primaria y Secundaria con formación en fe y valores. Solicite una vacante.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"School","name":"“La Católica” Institución Educativa Privada","alternateName":"IEP La Católica","slogan":"Formamos ciudadanos íntegros con una visión global.","telephone":"+51 994 384 050","address":{"@type":"PostalAddress","streetAddress":"Jr. Tarapacá 634","addressCountry":"PE"},"sameAs":["https://www.facebook.com/ieplacatolicape","https://www.instagram.com/ieplacatolicape"]}</script>
+  <meta property="og:description" content="Inicial, Primaria y Secundaria con formación en fe y valores. Solicite una vacante.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"School","name":"“La Católica” Institución Educativa Privada","alternateName":"IEP La Católica","slogan":"Formamos ciudadanos íntegros con una visión global.","telephone":"+51 944 795 791","address":{"@type":"PostalAddress","streetAddress":"Jr. Tarapacá 634","addressCountry":"PE"},"sameAs":["https://www.facebook.com/ieplacatolicape","https://www.instagram.com/ieplacatolicape"]}</script>
 <!-- @include head -->
   <meta name="theme-color" content="#002559">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_PE">
   <meta property="og:site_name" content="“La Católica” · Institución Educativa Privada">
-  <meta property="og:image" content="assets/brand/og-image.jpg">
+  <meta property="og:image" content="https://la-catolica-landing.vercel.app/assets/brand/og-portada-2027.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portada de La Católica: Matrículas 2027, Inicial, Primaria y Secundaria">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://la-catolica-landing.vercel.app/assets/brand/og-portada-2027.jpg">
   <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/brand/logo-lc-192.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -22,24 +26,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
-  <link rel="stylesheet" href="css/tokens.css?v=8">
-  <link rel="stylesheet" href="css/bundle.css?v=8">
-  <link rel="stylesheet" href="css/site.css?v=8">
+  <link rel="stylesheet" href="css/tokens.css?v=15">
+  <link rel="stylesheet" href="css/bundle.css?v=15">
+  <link rel="stylesheet" href="css/site.css?v=27">
+  <link rel="stylesheet" href="css/admision.css?v=30">
+  <link rel="stylesheet" href="css/glass.css?v=2">
   <script>
-    /* Preferencia de movimiento: guardada por el visitante > sistema operativo. ?motion=on fuerza animaciones. */
+    /* Movimiento: sigue la preferencia del sistema operativo. ?motion=on fuerza animaciones (solo esa visita). */
     (function (h) {
       h.classList.add('js');
-      var m = null; try { m = localStorage.getItem('lc-motion'); } catch (e) {}
-      if (/[?&]motion=on/.test(location.search)) { m = 'full'; try { localStorage.setItem('lc-motion', 'full'); } catch (e) {} }
-      var reduced = m ? m === 'reduced' : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reduced = !/[?&]motion=on/.test(location.search) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var a = {}; try { a = JSON.parse(localStorage.getItem('lc-a11y')) || {}; } catch (e) {}
+      if (a.still) reduced = true;
       h.classList.add(reduced ? 'motion-reduced' : 'motion-full');
+      if (a.size) h.classList.add('a11y-size-' + a.size);
+      ['contrast', 'links', 'spacing'].forEach(function (k) { if (a[k]) h.classList.add('a11y-' + k); });
       var first = true; try { first = !sessionStorage.getItem('lc-visited'); sessionStorage.setItem('lc-visited', '1'); } catch (e) {}
       if (first) h.classList.add('first-visit');
       setTimeout(function () { h.classList.add('is-ready'); }, 4000);
     })(document.documentElement);
   </script>
-  <script src="js/data.js?v=8" defer></script>
-  <script src="js/app.js?v=8" defer></script>
+  <script src="js/a11y.js?v=2" defer></script>
+  <script src="js/data.js?v=23" defer></script>
+  <script src="js/admision.js?v=23" defer></script>
+  <script src="js/app.js?v=20" defer></script>
 <!-- @end head -->
 </head>
 <body data-page="inicio" id="top">
@@ -57,17 +67,15 @@
   </div>
 
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label"></span></span><span class="cursor__dot"></span></div>
 
   <div class="chrome">
     <div class="topbar">
       <div class="container topbar__row">
-        <a class="topbar__promo" href="admision.html#solicitar"><span class="pulse-dot" aria-hidden="true"></span>Admisión: solicite su vacante</a>
+        <a class="topbar__promo" href="admision.html#solicitar"><span class="pulse-dot" aria-hidden="true"></span>Admisión 2027 abierta · <b data-seats-total>154</b> vacantes</a>
         <div class="topbar__right">
-          <a href="tel:+51994384050"><i class="ph-fill ph-phone" aria-hidden="true"></i>994 384 050</a>
+          <a href="tel:+51944795791"><i class="ph-fill ph-phone" aria-hidden="true"></i>944 795 791</a>
           <a href="https://www.facebook.com/ieplacatolicape" target="_blank" rel="noopener" aria-label="Facebook @ieplacatolicape"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a>
-          <a href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener" aria-label="Instagram @ieplacatolicape"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i></a>
-          <button class="motion-toggle" type="button" aria-pressed="true" title="Activar o reducir las animaciones"><i class="ph-fill ph-sparkle" aria-hidden="true"></i><span>Animaciones</span><span class="motion-toggle__state">sí</span></button>
+          <a class="topbar__ig" href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener" aria-label="Instagram @ieplacatolicape"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i>@ieplacatolicape</a>
         </div>
       </div>
     </div>
@@ -84,16 +92,18 @@
             <li class="has-drop">
               <button class="drop-trigger" type="button" aria-expanded="false" aria-controls="drop-niveles" data-nav="niveles">Niveles <i class="ph-fill ph-caret-down" aria-hidden="true"></i></button>
               <div class="drop" id="drop-niveles">
-                <a href="kinder.html" class="drop__item"><img src="assets/img/hero-kinder.webp" alt="" width="64" height="48" loading="lazy"><span><b>Kinder</b><small>Kinder I, II y III</small></span></a>
-                <a href="primaria.html" class="drop__item"><img src="assets/img/hero-primaria.webp" alt="" width="64" height="48" loading="lazy"><span><b>Primaria</b><small>1.º a 6.º grado</small></span></a>
-                <a href="secundaria.html" class="drop__item"><img src="assets/img/hero-secundaria.webp" alt="" width="64" height="48" loading="lazy"><span><b>Secundaria</b><small>1.º a 5.º año</small></span></a>
+                <a href="kinder.html" class="drop__item"><img src="assets/img/fotos/k-alfabeto-sm.webp" alt="" width="64" height="48" loading="lazy"><span><b>Inicial</b><small>3, 4 y 5 años</small></span></a>
+                <a href="primaria.html" class="drop__item"><img src="assets/img/fotos/p-8066-sm.webp" alt="" width="64" height="48" loading="lazy"><span><b>Primaria</b><small>1.º a 6.º grado</small></span></a>
+                <a href="secundaria.html" class="drop__item"><img src="assets/img/fotos/s-lab-quimica-sm.webp" alt="" width="64" height="48" loading="lazy"><span><b>Secundaria</b><small>1.º a 5.º año</small></span></a>
               </div>
             </li>
             <li><a href="propuesta.html" data-nav="propuesta">Propuesta</a></li>
             <li><a href="admision.html" data-nav="admision">Admisión</a></li>
           </ul>
         </nav>
-        <a class="btn btn--gold btn--sm header-cta" href="admision.html#solicitar">Solicitar vacante</a>
+        <button class="a11y-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-panel" data-a11y-open><i class="ph-fill ph-person-arms-spread" aria-hidden="true"></i><span class="visually-hidden">Accesibilidad: texto grande, contraste y lectura en voz alta</span></button>
+        <a class="btn btn--sm header-cubicol" href="https://iep-lacatolica.cubicol.pe/principal/login" target="_blank" rel="noopener" aria-label="Cubicol: intranet para padres y estudiantes (se abre en otra pestaña)"><img src="assets/logos/cubicol-icon.png" alt="" width="22" height="22"><span>Cubicol</span></a>
+        <a class="btn btn--gold btn--sm btn--shine header-cta" href="admision.html#solicitar">Solicitar vacante</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
           <span class="menu-btn__lines" aria-hidden="true"><span></span><span></span></span>
           <span class="menu-btn__label">Menú</span>
@@ -110,17 +120,17 @@
         <section class="menu__group">
           <span class="menu__n">01</span>
           <a class="menu__title" href="nosotros.html">Nuestro colegio <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-          <ul><li><a href="nosotros.html#identidad">Identidad</a></li><li><a href="nosotros.html#mision">Misión y visión</a></li><li><a href="nosotros.html#valores">Valores</a></li><li><a href="nosotros.html#familia">Familia Catolicista</a></li></ul>
+          <ul><li><a href="nosotros.html#identidad">Identidad</a></li><li><a href="nosotros.html#mision">Misión y visión</a></li><li><a href="nosotros.html#valores">Valores</a></li><li><a href="nosotros.html#familia">Familia Catolicista</a></li><li><a href="nosotros.html#docentes">Profesores</a></li></ul>
         </section>
         <section class="menu__group">
           <span class="menu__n">02</span>
           <span class="menu__title">Niveles</span>
-          <ul><li><a href="kinder.html">Kinder</a></li><li><a href="primaria.html">Primaria</a></li><li><a href="secundaria.html">Secundaria</a></li></ul>
+          <ul><li><a href="kinder.html">Inicial</a></li><li><a href="primaria.html">Primaria</a></li><li><a href="secundaria.html">Secundaria</a></li></ul>
         </section>
         <section class="menu__group">
           <span class="menu__n">03</span>
           <a class="menu__title" href="propuesta.html">Propuesta educativa <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-          <ul><li><a href="propuesta.html#principios">Principios educativos</a></li><li><a href="propuesta.html#servicios">Servicios de apoyo</a></li><li><a href="propuesta.html#talleres">Talleres</a></li><li><a href="propuesta.html#infraestructura">Infraestructura</a></li></ul>
+          <ul><li><a href="propuesta.html#metodologia">Cómo aprendemos</a></li><li><a href="propuesta.html#servicios">Servicio de apoyo educativo</a></li><li><a href="propuesta.html#talleres">Talleres</a></li><li><a href="propuesta.html#infraestructura">Infraestructura</a></li></ul>
         </section>
         <section class="menu__group">
           <span class="menu__n">04</span>
@@ -129,9 +139,11 @@
         </section>
       </div>
       <div class="menu__foot">
-        <a class="btn btn--gold" href="admision.html#solicitar">Solicitar vacante</a>
-        <a class="btn btn--ghost" href="https://wa.me/51994384050" target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>994 384 050</a>
-        <p class="menu__contact"><i class="ph-fill ph-map-pin" aria-hidden="true"></i>Jr. Tarapacá 634 · @ieplacatolicape</p>
+        <a class="btn btn--gold btn--xl" href="admision.html#solicitar">Solicitar vacante</a>
+        <a class="btn btn--ghost" href="https://iep-lacatolica.cubicol.pe/principal/login" target="_blank" rel="noopener"><img src="assets/logos/cubicol-icon.png" alt="" width="22" height="22">Intranet Cubicol</a>
+        <a class="btn btn--ghost" href="https://wa.me/51944795791" target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>944 795 791</a>
+        <a class="btn btn--ghost" href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i>@ieplacatolicape</a>
+        <p class="menu__contact"><i class="ph-fill ph-map-pin" aria-hidden="true"></i>Sede principal: Jr. Tarapacá 634 · Católica Kids (Inicial): Pasaje San Martín</p>
       </div>
     </div>
   </div>
@@ -139,105 +151,297 @@
 
 <main id="contenido">
 
-  <!-- 1. Hero: slider con tarjetas que se expanden -->
-  <section class="hs" data-slider aria-roledescription="carrusel" aria-label="Presentación del colegio">
-    <div class="hs__bg"></div>
+  <!-- 1. Portada fija: Matrículas 2027 -->
+  <section class="hs hs--static" aria-label="Matrículas 2027">
+    <div class="hs__bg"><div class="hs__layer" data-rotate="clase"><img src="assets/img/fotos/k-bloques.webp" alt="Niñas y niños de Inicial de La Católica armando bloques en su mesa" fetchpriority="high" decoding="async"></div></div>
     <div class="hs__veil" aria-hidden="true"></div>
     <div class="hs__pattern" aria-hidden="true"></div>
     <div class="container hs__inner">
       <div class="hs__texts">
-        <article class="hs__slide is-active" data-img="assets/img/capilla.webp" data-label="Nuestra identidad" aria-roledescription="diapositiva" aria-label="1 de 4">
-          <p class="eyebrow eyebrow--gold hs__fade" style="--fd:120ms">Kinder · Primaria · Secundaria</p>
-          <h1 class="hs__title hs__title--long" data-hs-split>Formamos ciudadanos <em>íntegros</em> con una <em>visión global</em></h1>
-          <p class="hs__text hs__fade" style="--fd:620ms">Educación católica sostenida por tres pilares: Dios, Virtud y Sabiduría.</p>
+        <article class="hs__slide is-active">
+          <p class="eyebrow eyebrow--gold hs__fade" style="--fd:120ms"><span class="pulse-dot" aria-hidden="true"></span> Inicial · Primaria · Secundaria</p>
+          <h1 class="hs__title hs__title--mat" data-hs-split>Matrículas <em>2027</em></h1>
+          <p class="hs__text hs__fade" style="--fd:620ms">“Educación con valores, que transforman vidas.”<br><b data-seats-total>154</b> vacantes para estudiantes nuevos y solicitudes desde el 1 de enero.</p>
           <div class="hs__ctas hs__fade" style="--fd:760ms">
-            <a class="btn btn--gold magnetic" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-            <a class="btn btn--ghost magnetic" href="#niveles">Conocer los niveles</a>
+            <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn--ghost magnetic" href="#visita"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i>Agendar visita guiada</a>
           </div>
         </article>
-        <article class="hs__slide" data-img="assets/img/hero-kinder.webp" data-label="Kinder" aria-roledescription="diapositiva" aria-label="2 de 4">
-          <p class="eyebrow eyebrow--gold hs__fade" style="--fd:120ms">Kinder · Kinder I, II y III</p>
-          <p class="hs__title" data-hs-split>Curiosos e <em>inquisitivos</em></p>
-          <p class="hs__text hs__fade" style="--fd:560ms">Interés por descubrir el mundo, formulando preguntas y explorando a través del juego y la observación.</p>
-          <div class="hs__ctas hs__fade" style="--fd:700ms">
-            <a class="btn btn--gold magnetic" href="kinder.html">Conocer Kinder <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-            <a class="btn btn--ghost magnetic" href="admision.html?nivel=Kinder#solicitar">Solicitar vacante</a>
-          </div>
-        </article>
-        <article class="hs__slide" data-img="assets/img/hero-primaria.webp" data-label="Primaria" aria-roledescription="diapositiva" aria-label="3 de 4">
-          <p class="eyebrow eyebrow--gold hs__fade" style="--fd:120ms">Primaria · 1.º a 6.º grado</p>
-          <p class="hs__title" data-hs-split>Aprendices <em>autónomos</em> y reflexivos</p>
-          <p class="hs__text hs__fade" style="--fd:560ms">Capacidad para planificar y evaluar su propio aprendizaje, desarrollando hábitos de estudio.</p>
-          <div class="hs__ctas hs__fade" style="--fd:700ms">
-            <a class="btn btn--gold magnetic" href="primaria.html">Conocer Primaria <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-            <a class="btn btn--ghost magnetic" href="admision.html?nivel=Primaria#solicitar">Solicitar vacante</a>
-          </div>
-        </article>
-        <article class="hs__slide" data-img="assets/img/hero-secundaria.webp" data-label="Secundaria" aria-roledescription="diapositiva" aria-label="4 de 4">
-          <p class="eyebrow eyebrow--gold hs__fade" style="--fd:120ms">Secundaria · 1.º a 5.º año</p>
-          <p class="hs__title" data-hs-split>Pensadores <em>críticos</em> y analíticos</p>
-          <p class="hs__text hs__fade" style="--fd:560ms">Capacidad para analizar y evaluar información de manera crítica, aplicando pensamiento científico.</p>
-          <div class="hs__ctas hs__fade" style="--fd:700ms">
-            <a class="btn btn--gold magnetic" href="secundaria.html">Conocer Secundaria <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-            <a class="btn btn--ghost magnetic" href="admision.html?nivel=Secundaria#solicitar">Solicitar vacante</a>
-          </div>
-        </article>
-      </div>
-      <div class="hs__bottom">
-        <div class="hs__controls">
-          <button class="hs__arrow hs__prev" type="button" aria-label="Diapositiva anterior"><i class="ph-fill ph-caret-left" aria-hidden="true"></i></button>
-          <button class="hs__arrow hs__next" type="button" aria-label="Diapositiva siguiente"><i class="ph-fill ph-caret-right" aria-hidden="true"></i></button>
-          <div class="hs__count" aria-hidden="true"><span class="hs__count-n"><span>01</span></span><small>/ 04</small></div>
-          <div class="hs__progress" aria-hidden="true"><span></span></div>
-          <div class="hs__dots"></div>
-        </div>
-        <div class="hs__rail" aria-label="Siguientes diapositivas"></div>
       </div>
     </div>
     <span class="hs__scroll" aria-hidden="true">Desliza</span>
-    <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 56 C 380 -14, 900 36, 1440 76 L1440 140 L0 140 Z" fill="#F1B300"/><path d="M0 82 C 380 12, 900 62, 1440 100 L1440 140 L0 140 Z" fill="#DE0612"/><path d="M0 92 C 380 30, 900 76, 1440 122 L1440 140 L0 140 Z" fill="#FFFFFF"/></svg>
+    <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 56 C 380 -14, 900 36, 1440 76 L1440 140 L0 140 Z" fill="#F1B300"/><path d="M0 82 C 380 12, 900 62, 1440 100 L1440 140 L0 140 Z" fill="#DE0612"/><path d="M0 92 C 380 30, 900 76, 1440 122 L1440 140 L0 140 Z" fill="#002559"/></svg>
   </section>
 
-  <!-- 2. Pilares: tarjetas que se apilan con el scroll -->
-  <section class="pin" data-pin aria-labelledby="t-pilares">
-    <div class="pin__sticky">
-      <p class="ghost ghost--top" data-speed="0.35" data-axis="x" aria-hidden="true">Dios · Virtud · Sabiduría</p>
-      <div class="container pin__grid">
-        <div>
-          <p class="eyebrow" data-reveal>Nuestra esencia</p>
-          <h2 class="h-sec" id="t-pilares" data-split>Tres pilares que nos <em>sostienen</em></h2>
-          <p class="lead" data-reveal>Cada estudiante crece en la fe, en la virtud y en el amor por el conocimiento.</p>
-          <div class="pin__dots" aria-hidden="true"><span class="is-on">01</span><span>02</span><span>03</span></div>
-          <a class="link-arrow" href="nosotros.html" data-reveal>Conozca nuestra identidad <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+<!-- @include logos -->
+  <!-- Franja de respaldo: logos que se desplazan en una dirección (se detiene al pasar el mouse) -->
+  <section class="trust" aria-label="Nos respaldan">
+    <p class="trust__label">Nos<br>respaldan</p>
+    <div class="trust__viewport">
+      <div class="trust__move">
+        <ul class="trust__track">
+          <li class="trust__item trust__item--logo"><img src="assets/logos/logo-cambridge.png" alt="We prepare for Cambridge English Qualifications" width="520" height="235" loading="eager" decoding="async"></li>
+          <li class="trust__item"><i class="ph-fill ph-seal-check" aria-hidden="true"></i><span><b>Autorizados por la DRE Cajamarca</b>Inicial, Primaria y Secundaria desde 2005</span></li>
+          <li class="trust__item trust__item--logo"><img src="assets/logos/logo-google.png" alt="Google for Education Reference School" width="413" height="280" loading="eager" decoding="async"></li>
+          <li class="trust__item"><i class="ph-fill ph-translate" aria-hidden="true"></i><span><b>Inglés en todos los grados</b>Rumbo a los exámenes Cambridge English</span></li>
+          <li class="trust__item trust__item--logo"><img src="assets/logos/logo-cubicol.png" alt="Plataforma Cubicol" width="507" height="176" loading="eager" decoding="async"></li>
+          <li class="trust__item"><i class="ph-fill ph-church" aria-hidden="true"></i><span><b>Educación católica</b>Fe, ciencia y valores para la vida</span></li>
+        </ul>
+        <ul class="trust__track" aria-hidden="true">
+          <li class="trust__item trust__item--logo"><img src="assets/logos/logo-cambridge.png" alt="" width="520" height="235" decoding="async"></li>
+          <li class="trust__item"><i class="ph-fill ph-seal-check"></i><span><b>Autorizados por la DRE Cajamarca</b>Inicial, Primaria y Secundaria desde 2005</span></li>
+          <li class="trust__item trust__item--logo"><img src="assets/logos/logo-google.png" alt="" width="413" height="280" decoding="async"></li>
+          <li class="trust__item"><i class="ph-fill ph-translate"></i><span><b>Inglés en todos los grados</b>Rumbo a los exámenes Cambridge English</span></li>
+          <li class="trust__item trust__item--logo"><img src="assets/logos/logo-cubicol.png" alt="" width="507" height="176" decoding="async"></li>
+          <li class="trust__item"><i class="ph-fill ph-church"></i><span><b>Educación católica</b>Fe, ciencia y valores para la vida</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+<!-- @end logos -->
+
+  <!-- 1a. Visita guiada: direcciones, formulario → WhatsApp (js/app.js → #visit-form) y fotos de los espacios -->
+  <section class="sec sec--grad on-dark visita" id="visita" aria-labelledby="t-visita">
+    <div class="container">
+      <div class="visita__grid">
+        <div class="visita__intro">
+          <p class="eyebrow eyebrow--gold" data-reveal>Visita guiada</p>
+          <h2 class="h-sec" id="t-visita" data-split>Conozca el colegio</h2>
+          <p class="lead" data-reveal>Recorra las aulas, los laboratorios y el campo deportivo con nuestro equipo.</p>
         </div>
-        <div class="stack">
-          <article class="stack__card stack__card--1">
-            <div class="stack__top"><span class="stack__icon"><i class="ph-fill ph-cross" aria-hidden="true"></i></span><span class="stack__n">01 / 03</span></div>
-            <div><h3>Dios</h3><p>Fomentamos una educación basada en la fe y los principios cristianos. Inspiramos a nuestros estudiantes a vivir con amor, respeto y compasión.</p></div>
-            <span class="stack__ghost" aria-hidden="true">Fe</span>
-          </article>
-          <article class="stack__card stack__card--2">
-            <div class="stack__top"><span class="stack__icon"><i class="ph-fill ph-hand-heart" aria-hidden="true"></i></span><span class="stack__n">02 / 03</span></div>
-            <div><h3>Virtud</h3><p>Promovemos valores morales como la honestidad, la responsabilidad y la empatía para formar personas íntegras que tomen decisiones en beneficio del bien común y su entorno.</p></div>
-            <span class="stack__ghost" aria-hidden="true">Bien</span>
-          </article>
-          <article class="stack__card stack__card--3">
-            <div class="stack__top"><span class="stack__icon"><i class="ph-fill ph-book-open-text" aria-hidden="true"></i></span><span class="stack__n">03 / 03</span></div>
-            <div><h3>Sabiduría</h3><p>Fomentamos el amor por el conocimiento y el aprendizaje continuo, formando mentes críticas que crean soluciones innovadoras y desarrollan diversas inteligencias.</p></div>
-            <span class="stack__ghost" aria-hidden="true">Saber</span>
-          </article>
+        <form class="visit-form" id="visit-form" novalidate data-reveal="right">
+          <div class="visit-form__head">
+            <span class="visit-form__icon" aria-hidden="true"><i class="ph-fill ph-calendar-check"></i></span>
+            <span><b>Agende su visita</b><small>Gratis y sin compromiso · Le respondemos por WhatsApp</small></span>
+          </div>
+        <div class="field">
+          <label for="v-padre">Nombre del padre, madre o apoderado</label>
+          <input id="v-padre" name="padre" type="text" autocomplete="name" autocapitalize="words" required aria-describedby="e-padre">
+          <p class="field__error" id="e-padre" aria-live="polite"></p>
         </div>
+        <div class="field">
+          <label for="v-estudiante">Nombre del estudiante</label>
+          <input id="v-estudiante" name="estudiante" type="text" autocomplete="off" autocapitalize="words" required aria-describedby="e-estudiante">
+          <p class="field__error" id="e-estudiante" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="v-grado">Grado al que postula en 2027</label>
+          <select id="v-grado" name="grado" required aria-describedby="e-grado"><option value="">Seleccione el grado</option><optgroup label="Inicial"><option value="3 años">3 años</option><option value="4 años">4 años</option><option value="5 años">5 años</option></optgroup><optgroup label="Primaria"><option value="1.º grado">1.º grado</option><option value="2.º grado">2.º grado</option><option value="3.º grado">3.º grado</option><option value="4.º grado">4.º grado</option><option value="5.º grado">5.º grado</option><option value="6.º grado">6.º grado</option></optgroup><optgroup label="Secundaria"><option value="1.º año">1.º año</option><option value="2.º año">2.º año</option><option value="3.º año">3.º año</option><option value="4.º año">4.º año</option><option value="5.º año">5.º año</option></optgroup></select>
+          <p class="field__error" id="e-grado" aria-live="polite"></p>
+        </div>
+        <button class="btn btn--gold btn--shine visit-form__btn" type="submit">Agendar visita <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i></button>
+          <p class="visit-form__note" data-visit-note role="status">Se abrirá WhatsApp con su mensaje listo para el 944 795 791.</p>
+        </form>
+        <div class="visita__donde">
+          <ul class="visita__sedes" data-stagger>
+            <li data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><span><b>Sede principal</b>Jr. Tarapacá 634, Cajamarca<small>Inicial, Primaria y Secundaria</small></span></li>
+            <li data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><span><b>Católica Kids</b>Pasaje San Martín, Cajamarca<small>Inicial</small></span></li>
+          </ul>
+          <a class="btn btn--ghost magnetic visita__map" href="admision.html#ubicacion" data-reveal><i class="ph-fill ph-map-trifold" aria-hidden="true"></i>Ver ubicación</a>
+        </div>
+      </div>
+      <div class="visita__fotos" data-stagger>
+        <figure class="visita__foto visita__foto--big" data-reveal="clip" data-rotate="deporte"><img src="assets/img/fotos/deporte-campo.webp" alt="Campo deportivo techado con césped sintético en la sede principal" loading="lazy" decoding="async"><figcaption>Campo deportivo</figcaption></figure>
+        <figure class="visita__foto" data-reveal="clip" data-rotate="inicial" data-rotate-sm><img src="assets/img/fotos/i-kids-1-sm.webp" alt="Espacio Kids de Inicial con módulos de espuma y casitas de colores" loading="lazy" decoding="async"><figcaption>Espacio Kids de Inicial</figcaption></figure>
+        <figure class="visita__foto" data-reveal="clip" data-rotate="aulas" data-rotate-sm><img src="assets/img/fotos/i-aula-sm.webp" alt="Aula de Inicial con niñas y niños en mesas de colores" loading="lazy" decoding="async"><figcaption>Aulas</figcaption></figure>
+        <figure class="visita__foto" data-reveal="clip" data-rotate="laboratorio" data-rotate-sm><img src="assets/img/fotos/s-lab-anatomia-sm.webp" alt="Laboratorio de ciencias con estudiantes y su profesor" loading="lazy" decoding="async"><figcaption>Laboratorio de ciencias</figcaption></figure>
+        <figure class="visita__foto" data-reveal="clip" data-rotate="computo" data-rotate-sm><img src="assets/img/fotos/computo-sala-sm.webp" alt="Laboratorio de cómputo con una computadora por estudiante" loading="lazy" decoding="async"><figcaption>Laboratorio de cómputo</figcaption></figure>
+      </div>
+      <a class="link-arrow visita__more" href="propuesta.html#infraestructura" data-reveal>Ver toda la infraestructura <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  <!-- 1a. Admisión 2027 en marcha: vacantes por nivel y cuenta regresiva -->
+  <section class="sec hub" aria-labelledby="t-hub">
+    <div class="container hub__grid">
+      <div class="hub__intro">
+        <p class="eyebrow" data-reveal><span class="pulse-dot" aria-hidden="true"></span> Admisión 2027</p>
+        <h2 class="h-sec" id="t-hub" data-split>Vacantes para <em>estudiantes nuevos</em></h2>
+        <p class="lead" data-reveal>Algunos grados ya tienen pocas vacantes: revise el suyo antes de solicitar.</p>
+        <div class="hub__count" data-reveal="pop">
+          <b data-days-left>–</b>
+          <span data-days-label>días para que se abran las solicitudes<small data-days-date>1 de enero de 2027</small></span>
+        </div>
+        <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <ul class="hub__levels" data-stagger>
+        <li class="hub__lvl" data-reveal>
+          <a href="admision.html?nivel=Inicial#solicitar">
+            <span class="hub__img" data-rotate="kinder-retratos" data-rotate-sm><img src="assets/img/fotos/k-alfabeto-sm.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="hub__body">
+              <small>3 a 5 años, desde S/ 500</small>
+              <b class="hub__name">Inicial</b>
+              <span class="hub__seats"><b data-seats="Inicial">–</b> vacantes disponibles</span>
+              <span class="hub__size">Aulas de 14 a 18 niños</span>
+            </span>
+            <span class="hub__go" aria-hidden="true"><i class="ph-fill ph-arrow-right"></i></span>
+          </a>
+        </li>
+        <li class="hub__lvl" data-reveal>
+          <a href="admision.html?nivel=Primaria#solicitar">
+            <span class="hub__img" data-rotate="primaria-retratos" data-rotate-sm><img src="assets/img/fotos/p-8066-sm.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="hub__body">
+              <small>6 a 11 años, S/ 520</small>
+              <b class="hub__name">Primaria</b>
+              <span class="hub__seats"><b data-seats="Primaria">–</b> vacantes disponibles</span>
+              <span class="hub__size">Aulas de 24 estudiantes</span>
+            </span>
+            <span class="hub__go" aria-hidden="true"><i class="ph-fill ph-arrow-right"></i></span>
+          </a>
+        </li>
+        <li class="hub__lvl" data-reveal>
+          <a href="admision.html?nivel=Secundaria#solicitar">
+            <span class="hub__img" data-rotate="secundaria" data-rotate-sm><img src="assets/img/fotos/s-lab-quimica-sm.webp" alt="" loading="lazy" decoding="async"></span>
+            <span class="hub__body">
+              <small>12 a 16 años, S/ 540</small>
+              <b class="hub__name">Secundaria</b>
+              <span class="hub__seats"><b data-seats="Secundaria">–</b> vacantes disponibles</span>
+              <span class="hub__size">Aulas de 24 estudiantes</span>
+            </span>
+            <span class="hub__go" aria-hidden="true"><i class="ph-fill ph-arrow-right"></i></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 1a-bis. Redes: reels del Instagram del colegio: carrusel 3D; el del centro carga el reproductor oficial de Instagram (js/admision.js) -->
+  <section class="sec reels-sec on-dark" aria-labelledby="t-reels">
+    <div class="container reels__head">
+      <div>
+        <a class="igp" href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener" data-reveal>
+          <img src="assets/brand/logo-lc-192.png" alt="" width="44" height="44" loading="lazy">
+          <span><b>@ieplacatolicape</b><small>Instagram del colegio</small></span>
+        </a>
+        <h2 class="h-sec" id="t-reels" data-split>Así se vive <em>La Católica</em></h2>
+        <p class="lead" data-reveal>Nuestro día a día en reels: ferias, visitas, concursos y celebraciones. Toque ▶ para verlos.</p>
+      </div>
+      <div class="reels__follow" data-reveal>
+        <a class="btn btn--ghost" href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i>Seguir en Instagram</a>
+        <a class="reels__fb" href="https://www.facebook.com/ieplacatolicape" target="_blank" rel="noopener" aria-label="Facebook @ieplacatolicape"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="cf" data-coverflow aria-roledescription="carrusel" aria-label="Reels de La Católica" tabindex="0">
+      <div class="cf__stage">
+        <article class="cf__card" data-reel="DgEAfEXNUUM" aria-roledescription="diapositiva" aria-label="1 de 6: Semana del Niño">
+          <img class="cf__poster" src="assets/video/reels/DgEAfEXNUUM.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cf__ig"></div>
+          <span class="cf__shade" aria-hidden="true"></span>
+          <span class="cf__tag"><i class="ph-fill ph-graduation-cap" aria-hidden="true"></i> Inicial</span>
+          <h3 class="cf__title">Semana del Niño</h3>
+          <a class="cf__btn cf__open" href="https://www.instagram.com/reel/DgEAfEXNUUM/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
+        </article>
+        <article class="cf__card" data-reel="DgIajZuh-uC" aria-roledescription="diapositiva" aria-label="2 de 6: Pequeños pasos, gran futuro">
+          <img class="cf__poster" src="assets/video/reels/DgIajZuh-uC.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cf__ig"></div>
+          <span class="cf__shade" aria-hidden="true"></span>
+          <span class="cf__tag"><i class="ph-fill ph-graduation-cap" aria-hidden="true"></i> Inicial</span>
+          <h3 class="cf__title">Pequeños pasos, gran futuro</h3>
+          <a class="cf__btn cf__open" href="https://www.instagram.com/reel/DgIajZuh-uC/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
+        </article>
+        <article class="cf__card" data-reel="DgLS4A-pqmI" aria-roledescription="diapositiva" aria-label="3 de 6: Visita a la universidad">
+          <img class="cf__poster" src="assets/video/reels/DgLS4A-pqmI.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cf__ig"></div>
+          <span class="cf__shade" aria-hidden="true"></span>
+          <span class="cf__tag"><i class="ph-fill ph-graduation-cap" aria-hidden="true"></i> Primaria</span>
+          <h3 class="cf__title">Visita a la universidad</h3>
+          <a class="cf__btn cf__open" href="https://www.instagram.com/reel/DgLS4A-pqmI/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
+        </article>
+        <article class="cf__card" data-reel="DgdRVywNems" aria-roledescription="diapositiva" aria-label="4 de 6: Elecciones escolares">
+          <img class="cf__poster" src="assets/video/reels/DgdRVywNems.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cf__ig"></div>
+          <span class="cf__shade" aria-hidden="true"></span>
+          <span class="cf__tag"><i class="ph-fill ph-graduation-cap" aria-hidden="true"></i> Primaria y Secundaria</span>
+          <h3 class="cf__title">Elecciones escolares</h3>
+          <a class="cf__btn cf__open" href="https://www.instagram.com/reel/DgdRVywNems/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
+        </article>
+        <article class="cf__card" data-reel="DfdAHijM440" aria-roledescription="diapositiva" aria-label="5 de 6: Feria Vocacional">
+          <img class="cf__poster" src="assets/video/reels/DfdAHijM440.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cf__ig"></div>
+          <span class="cf__shade" aria-hidden="true"></span>
+          <span class="cf__tag"><i class="ph-fill ph-graduation-cap" aria-hidden="true"></i> Secundaria</span>
+          <h3 class="cf__title">Feria Vocacional</h3>
+          <a class="cf__btn cf__open" href="https://www.instagram.com/reel/DfdAHijM440/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
+        </article>
+        <article class="cf__card" data-reel="Df0YpZHBeAL" aria-roledescription="diapositiva" aria-label="6 de 6: Dramatización literaria">
+          <img class="cf__poster" src="assets/video/reels/Df0YpZHBeAL.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cf__ig"></div>
+          <span class="cf__shade" aria-hidden="true"></span>
+          <span class="cf__tag"><i class="ph-fill ph-graduation-cap" aria-hidden="true"></i> Primaria</span>
+          <h3 class="cf__title">Dramatización literaria</h3>
+          <a class="cf__btn cf__open" href="https://www.instagram.com/reel/Df0YpZHBeAL/" target="_blank" rel="noopener" aria-label="Ver en Instagram"><i class="ph-fill ph-arrow-square-out" aria-hidden="true"></i></a>
+        </article>
+      </div>
+      <div class="cf__nav">
+        <button class="cf__arrow" type="button" data-cf-go="-1" aria-label="Reel anterior"><i class="ph-fill ph-caret-left" aria-hidden="true"></i></button>
+        <div class="cf__dots" aria-hidden="true"></div>
+        <button class="cf__arrow" type="button" data-cf-go="1" aria-label="Reel siguiente"><i class="ph-fill ph-caret-right" aria-hidden="true"></i></button>
       </div>
     </div>
   </section>
 
-  <!-- 3. Marquesina -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      <span>Curiosidad</span><span>Autonomía</span><span>Colaboración</span><span>Respeto</span><span>Responsabilidad</span><span>Curiosidad</span><span>Autonomía</span><span>Colaboración</span><span>Respeto</span><span>Responsabilidad</span>
-      <span aria-hidden="true">Curiosidad</span><span aria-hidden="true">Autonomía</span><span aria-hidden="true">Colaboración</span><span aria-hidden="true">Respeto</span><span aria-hidden="true">Responsabilidad</span><span aria-hidden="true">Curiosidad</span><span aria-hidden="true">Autonomía</span><span aria-hidden="true">Colaboración</span><span aria-hidden="true">Respeto</span><span aria-hidden="true">Responsabilidad</span>
+  <!-- 1c. Por qué elegir La Católica (texto del colegio) -->
+  <section class="sec sec--soft why" aria-labelledby="t-why">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>Dios, virtud y sabiduría</p>
+        <h2 class="h-sec" id="t-why" data-split>¿Por qué elegir <em>La Católica?</em></h2>
+        <p class="lead" data-reveal>Ocho razones por las que las familias de Cajamarca confían en nosotros.</p>
+      </div>
+      <ul class="why__grid why__grid--8" data-stagger>
+        <li class="why__card" data-reveal>
+          <span class="why__icon"><i class="ph-fill ph-church" aria-hidden="true"></i></span>
+          <h3>Formación integral con identidad cristiana</h3>
+          <p>Educamos en valores de fe, virtud y sabiduría: además de la excelencia académica, cultivamos la espiritualidad, la empatía y el compromiso con el bien común.</p>
+          <p class="why__fact"><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Capilla de oración y coordinación pastoral</p>
+        </li>
+        <li class="why__card" data-reveal>
+          <span class="why__icon"><i class="ph-fill ph-users-three" aria-hidden="true"></i></span>
+          <h3>Aprendizaje personalizado y acompañamiento cercano</h3>
+          <p>Cada estudiante recibe atención personalizada de docentes, psicóloga y tutores, que fortalecen sus habilidades y le ayudan a crear soluciones.</p>
+          <p class="why__fact"><i class="ph-fill ph-check-circle" aria-hidden="true"></i>14 a 18 niños por aula en Inicial y 24 en Primaria y Secundaria</p>
+        </li>
+        <li class="why__card" data-reveal>
+          <span class="why__icon"><i class="ph-fill ph-chalkboard-teacher" aria-hidden="true"></i></span>
+          <h3>Excelencia docente e innovación pedagógica</h3>
+          <p>Maestros líderes en constante actualización, que aplican metodologías activas y promueven el pensamiento crítico, la creatividad y la investigación.</p>
+        </li>
+        <li class="why__card" data-reveal>
+          <span class="why__icon"><i class="ph-fill ph-globe-hemisphere-west" aria-hidden="true"></i></span>
+          <h3>Innovación tecnológica y visión global</h3>
+          <p>Integramos herramientas digitales para personalizar el aprendizaje, fomentar la autonomía y preparar a los estudiantes para un mundo globalizado.</p>
+          <p class="why__fact"><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Inglés con Cambridge y colegio de referencia Google for Education</p>
+        </li>
+        <li class="why__card" data-reveal>
+          <span class="why__icon"><i class="ph-fill ph-heart" aria-hidden="true"></i></span>
+          <h3>Educación socioemocional y bienestar integral</h3>
+          <p>Desarrollamos la autoestima, la autorregulación y la convivencia saludable, cuidando la dimensión física, emocional y espiritual.</p>
+          <p class="why__fact"><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Un psicólogo por nivel y una hora semanal de tutoría</p>
+        </li>
+        <li class="why__card" data-reveal>
+          <span class="why__icon"><i class="ph-fill ph-house-line" aria-hidden="true"></i></span>
+          <h3>Alianza sólida con las familias</h3>
+          <p>Los padres son los primeros educadores: hogar y escuela trabajan juntos para dejar huellas imborrables en el crecimiento de sus hijos.</p>
+          <p class="why__fact"><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Notas, asistencia y comunicados al día en Cubicol</p>
+        </li>
+        <li class="why__card" data-reveal>
+          <span class="why__icon"><i class="ph-fill ph-music-notes" aria-hidden="true"></i></span>
+          <h3>Talleres extracurriculares</h3>
+          <p>Deporte, música, arte y áreas académicas: una amplia variedad de talleres donde cada niño y adolescente descubre y potencia sus talentos.</p>
+        </li>
+        <li class="why__card" data-reveal>
+          <span class="why__icon"><i class="ph-fill ph-chart-line-up" aria-hidden="true"></i></span>
+          <h3>Reforzamiento académico</h3>
+          <p>Acompañamiento personalizado e individual para fortalecer los aprendizajes y que cada estudiante alcance su máximo potencial.</p>
+          <p class="why__fact"><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Refuerzo durante todo el año</p>
+        </li>
+      </ul>
+      <div class="why__cta" data-reveal="pop">
+        <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn btn--navy magnetic" href="nosotros.html#pilares">Conocer nuestros pilares</a>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- 4. Niveles: scroll horizontal anclado -->
   <section class="hx" id="niveles" data-hscroll aria-labelledby="t-niveles">
@@ -250,91 +454,48 @@
           <p class="hx__hint"><i class="ph-fill ph-arrow-right" aria-hidden="true"></i>Siga bajando para recorrerlos</p>
         </div>
         <a class="lvl" href="kinder.html" data-cursor="Ver">
-          <span class="lvl__img"><img src="assets/img/hero-kinder.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="lvl__n">01</span><span class="lvl__tag">8:30 a.m. – 1:00 p.m.</span>
-          <h3>Kinder</h3>
-          <p>Aprenden explorando a través del juego, las canciones y la observación.</p>
-          <span class="lvl__meta"><span><i class="ph-fill ph-student" aria-hidden="true"></i>Kinder I, II y III</span><span><i class="ph-fill ph-books" aria-hidden="true"></i>25 horas semanales</span></span>
-          <span class="lvl__go">Conocer Kinder <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></span>
+          <span class="lvl__img" data-rotate="kinder"><img src="assets/img/fotos/k-bloques.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="lvl__n">01</span><span class="lvl__tag">8:15 a.m. – 1:00 p.m.</span>
+          <span class="lvl__seats"><span class="pulse-dot" aria-hidden="true"></span><b data-seats="Inicial">–</b> vacantes 2027</span>
+          <h3>Inicial</h3>
+          <p>Aprenden jugando y explorando, en dos locales: Jr. Tarapacá y Católica Kids, en Pasaje San Martín.</p>
+          <span class="lvl__meta"><span><i class="ph-fill ph-student" aria-hidden="true"></i>3, 4 y 5 años</span><span><i class="ph-fill ph-books" aria-hidden="true"></i>25 horas semanales</span></span>
+          <span class="lvl__go">Conocer Inicial <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></span>
         </a>
         <a class="lvl" href="primaria.html" data-cursor="Ver">
-          <span class="lvl__img"><img src="assets/img/hero-primaria.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="lvl__n">02</span><span class="lvl__tag">8:05 a.m. – 1:45 p.m.</span>
+          <span class="lvl__img" data-rotate="primaria"><img src="assets/img/fotos/p-8071.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="lvl__n">02</span><span class="lvl__tag">8:00 a.m. – 1:40 p.m.</span>
+          <span class="lvl__seats"><span class="pulse-dot" aria-hidden="true"></span><b data-seats="Primaria">–</b> vacantes 2027</span>
           <h3>Primaria</h3>
           <p>Matemática, comunicación, ciencias, inglés y tecnología con formación en fe y valores.</p>
-          <span class="lvl__meta"><span><i class="ph-fill ph-student" aria-hidden="true"></i>1.º a 6.º grado</span><span><i class="ph-fill ph-books" aria-hidden="true"></i>35 horas semanales</span></span>
+          <span class="lvl__meta"><span><i class="ph-fill ph-student" aria-hidden="true"></i>1.º a 6.º grado</span><span><i class="ph-fill ph-books" aria-hidden="true"></i>36 a 37 horas semanales</span></span>
           <span class="lvl__go">Conocer Primaria <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></span>
         </a>
         <a class="lvl" href="secundaria.html" data-cursor="Ver">
-          <span class="lvl__img"><img src="assets/img/hero-secundaria.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="lvl__n">03</span><span class="lvl__tag">7:20 a.m. – 1:00 p.m.</span>
+          <span class="lvl__img" data-rotate="secundaria"><img src="assets/img/fotos/s-lab-quimica.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="lvl__n">03</span><span class="lvl__tag">7:15 a.m. – 1:40 p.m.</span>
+          <span class="lvl__seats"><span class="pulse-dot" aria-hidden="true"></span><b data-seats="Secundaria">–</b> vacantes 2027</span>
           <h3>Secundaria</h3>
-          <p>Pensamiento científico, inglés, finanzas personales y tecnología, con formación en fe y servicio.</p>
-          <span class="lvl__meta"><span><i class="ph-fill ph-student" aria-hidden="true"></i>1.º a 5.º año</span><span><i class="ph-fill ph-books" aria-hidden="true"></i>36 a 39 horas semanales</span></span>
+          <p>Pensamiento científico, inglés, emprendimiento y tecnología, con formación en fe y servicio.</p>
+          <span class="lvl__meta"><span><i class="ph-fill ph-student" aria-hidden="true"></i>1.º a 5.º año</span><span><i class="ph-fill ph-books" aria-hidden="true"></i>41 horas semanales</span></span>
           <span class="lvl__go">Conocer Secundaria <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></span>
         </a>
         <div class="hx__end">
           <p class="eyebrow eyebrow--gold">¿Tiene dudas?</p>
           <p class="h-sec" style="font-size:clamp(28px,3vw,40px)">Le ayudamos a elegir el <em>nivel</em></p>
           <p class="lead">Escríbanos y conversemos sobre la etapa de su hijo o hija.</p>
-          <a class="btn btn--gold" href="admision.html#solicitar" style="margin-top:24px">Solicitar información <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html#solicitar" style="margin-top:24px">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. Cita que se ilumina con el scroll -->
-  <section class="tf" data-textfill aria-label="Nuestra convicción">
-    <div class="tf__sticky">
-      <div class="container">
-        <p class="eyebrow">Lo que nos mueve</p>
-        <p class="tf__text">“Enseñamos que el verdadero aprendizaje se nutre de la <b>fe</b>, la <b>esperanza</b> y el <b>amor</b> hacia los demás.”</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Cifras -->
-  <section class="sec sec--grad on-dark" aria-labelledby="t-cifras">
-    <p class="ghost ghost--bottom" data-speed="-0.3" data-axis="x" aria-hidden="true">La Católica en cifras</p>
-    <span class="shape shape--ring shape-float" style="right:6%;top:10%" aria-hidden="true"></span>
-    <div class="container">
-      <div class="sec-head">
-        <p class="eyebrow eyebrow--gold" data-reveal>En cifras</p>
-        <h2 class="h-sec" id="t-cifras" data-split>Todo lo que <em>ofrecemos</em></h2>
-      </div>
-      <ul class="stats" data-stagger>
-        <li class="stat" data-reveal><b data-count="3">3</b><span>niveles educativos</span><small>Kinder, Primaria y Secundaria</small></li>
-        <li class="stat" data-reveal><b data-count="7">7</b><span>talleres extracurriculares</span><small>deportivos y culturales</small></li>
-        <li class="stat" data-reveal><b data-count="5">5</b><span>servicios de apoyo</span><small>al aprendizaje</small></li>
-        <li class="stat" data-reveal><b data-count="8">8</b><span>espacios de aprendizaje</span><small>patios, laboratorios y biblioteca</small></li>
-      </ul>
-    </div>
-  </section>
-
   <div class="ticker ticker--gold" aria-hidden="true">
     <div class="ticker__track">
-      <span>Kinder</span><span>Primaria</span><span>Secundaria</span><span>Kinder</span><span>Primaria</span><span>Secundaria</span><span>Kinder</span><span>Primaria</span><span>Secundaria</span>
-      <span aria-hidden="true">Kinder</span><span aria-hidden="true">Primaria</span><span aria-hidden="true">Secundaria</span><span aria-hidden="true">Kinder</span><span aria-hidden="true">Primaria</span><span aria-hidden="true">Secundaria</span><span aria-hidden="true">Kinder</span><span aria-hidden="true">Primaria</span><span aria-hidden="true">Secundaria</span>
+      <span>Admisión 2027</span><span>Solicitudes desde el 1 de enero</span><span>Inicial · Primaria · Secundaria</span><span>Sin cuota de ingreso</span><span>Admisión 2027</span><span>Solicitudes desde el 1 de enero</span><span>Inicial · Primaria · Secundaria</span><span>Sin cuota de ingreso</span>
+      <span aria-hidden="true">Admisión 2027</span><span aria-hidden="true">Solicitudes desde el 1 de enero</span><span aria-hidden="true">Inicial · Primaria · Secundaria</span><span aria-hidden="true">Sin cuota de ingreso</span><span aria-hidden="true">Admisión 2027</span><span aria-hidden="true">Solicitudes desde el 1 de enero</span><span aria-hidden="true">Inicial · Primaria · Secundaria</span><span aria-hidden="true">Sin cuota de ingreso</span>
     </div>
   </div>
-
-  <!-- 7. Collage de espacios -->
-  <section class="collage" aria-labelledby="t-espacios">
-    <div class="collage__imgs">
-      <figure class="collage__img" data-speed="0.18"><img src="assets/img/infra-patio-principal.webp" alt="Patio principal" loading="lazy"></figure>
-      <figure class="collage__img" data-speed="0.16"><img src="assets/img/infra-lab-ciencias.webp" alt="Laboratorio de ciencias" loading="lazy"></figure>
-      <figure class="collage__img" data-speed="-0.12"><img src="assets/img/infra-biblioteca.webp" alt="Biblioteca" loading="lazy"></figure>
-      <figure class="collage__img" data-speed="-0.14"><img src="assets/img/infra-lab-computo.webp" alt="Laboratorio de cómputo" loading="lazy"></figure>
-      <figure class="collage__img" data-speed="0.22"><img src="assets/img/infra-patio-inicial.webp" alt="Patio inicial" loading="lazy"></figure>
-      <figure class="collage__img" data-speed="-0.2"><img src="assets/img/infra-area-recreativa.webp" alt="Área recreativa" loading="lazy"></figure>
-    </div>
-    <div class="collage__card on-dark" data-reveal="scale">
-      <p class="eyebrow eyebrow--gold eyebrow--center">Infraestructura</p>
-      <h2 class="h-sec" id="t-espacios">Espacios para <em>descubrir</em></h2>
-      <p class="lead">Patios, laboratorios, biblioteca, aulas y terraza: ocho espacios pensados para aprender y crecer.</p>
-      <a class="btn btn--gold magnetic" href="propuesta.html#infraestructura" style="margin-top:28px">Recorrer la infraestructura <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-    </div>
-  </section>
 
   <!-- 8. Pasos de admisión -->
   <section class="sec sec--soft" aria-labelledby="t-pasos">
@@ -342,16 +503,16 @@
       <div class="sec-head">
         <p class="eyebrow" data-reveal>Admisión</p>
         <h2 class="h-sec" id="t-pasos" data-split>Cuatro pasos para <em>unirse</em></h2>
-        <p class="lead" data-reveal><span class="tbc">[POR CONFIRMAR: el brochure no detalla el proceso; estos pasos son una propuesta]</span></p>
+        <p class="lead" data-reveal>Un proceso simple y acompañado, de la primera consulta a la matrícula.</p>
       </div>
       <div class="steps" role="list" data-line data-stagger>
         <span class="steps__line" aria-hidden="true"><span></span></span>
-        <div class="step" role="listitem" data-line-item data-reveal><span class="step__n">1</span><div><h3>Solicite su vacante</h3><p>Complete el formulario o escríbanos por WhatsApp.</p></div></div>
-        <div class="step" role="listitem" data-line-item data-reveal><span class="step__n">2</span><div><h3>Visite el colegio</h3><p>Conozca nuestras instalaciones en Jr. Tarapacá 634.</p></div></div>
-        <div class="step" role="listitem" data-line-item data-reveal><span class="step__n">3</span><div><h3>Presente los requisitos</h3><p>Documentos del estudiante y de los padres de familia.</p></div></div>
-        <div class="step" role="listitem" data-line-item data-reveal><span class="step__n">4</span><div><h3>Formalice la matrícula</h3><p>Ficha única de matrícula y contrato de prestación de servicios.</p></div></div>
+        <div class="step" role="listitem" data-line-item data-reveal><span class="step__n">1</span><div><h3>Presente su solicitud</h3><p>Desde el 1 de enero de 2027, con el formulario o por WhatsApp.</p></div></div>
+        <div class="step" role="listitem" data-line-item data-reveal><span class="step__n">2</span><div><h3>Revisamos su solicitud</h3><p>Del 4 de enero al 8 de febrero nos comunicamos con su familia.</p></div></div>
+        <div class="step" role="listitem" data-line-item data-reveal><span class="step__n">3</span><div><h3>Reciba la vacante y pague la matrícula</h3><p>Hasta el 15 de febrero. El pago asegura la vacante.</p></div></div>
+        <div class="step" role="listitem" data-line-item data-reveal><span class="step__n">4</span><div><h3>Entregue los documentos</h3><p>Hasta el 26 de febrero, para el registro en el SIAGIE.</p></div></div>
       </div>
-      <div style="margin-top:48px" data-reveal><a class="btn btn--navy" href="admision.html">Ir a Admisión <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a></div>
+      <div style="margin-top:48px" data-reveal><a class="btn btn--navy" href="admision.html#cronograma">Ver el cronograma completo <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a></div>
     </div>
   </section>
 </main>
@@ -364,8 +525,8 @@
       <h2 id="pf-title" class="display" data-split>¿Listos para formar <em>parte?</em></h2>
       <p class="pre-footer__lead" data-reveal>Le acompañamos en cada paso del proceso de admisión.</p>
       <div class="pre-footer__ctas" data-reveal>
-        <a class="btn btn--gold magnetic" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
-        <a class="btn btn--wa magnetic" href="https://wa.me/51994384050?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20la%20admisi%C3%B3n%20en%20%E2%80%9CLa%20Cat%C3%B3lica%E2%80%9D." target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>Escríbanos por WhatsApp</a>
+        <a class="btn btn--gold btn--xl btn--shine magnetic" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn btn--wa magnetic" href="https://wa.me/51944795791?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20la%20admisi%C3%B3n%20en%20%E2%80%9CLa%20Cat%C3%B3lica%E2%80%9D." target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>Escríbanos por WhatsApp</a>
       </div>
     </div>
   </section>
@@ -377,7 +538,8 @@
           <img src="assets/brand/logo-lc-192.png" alt="" width="64" height="64" class="brand__logo" loading="lazy">
           <span class="brand__text"><b>“La Católica”</b><small>Institución Educativa Privada</small></span>
         </a>
-        <p class="lc-motto">“Formamos ciudadanos íntegros con una visión global.”</p>
+        <p class="lc-motto">“Educación con valores, que transforman vidas.”</p>
+        <p class="lc-lema">Dios, virtud y sabiduría</p>
       </div>
       <nav class="footer__col" aria-label="Explorar">
         <h2 class="footer__h">Explore</h2>
@@ -385,14 +547,17 @@
       </nav>
       <nav class="footer__col" aria-label="Niveles">
         <h2 class="footer__h">Niveles</h2>
-        <ul><li><a href="kinder.html">Kinder</a></li><li><a href="primaria.html">Primaria</a></li><li><a href="secundaria.html">Secundaria</a></li></ul>
+        <ul><li><a href="kinder.html">Inicial</a></li><li><a href="primaria.html">Primaria</a></li><li><a href="secundaria.html">Secundaria</a></li></ul>
       </nav>
       <div class="footer__col">
         <h2 class="footer__h">Contacto</h2>
         <ul class="footer__contact">
-          <li><i class="ph-fill ph-map-pin" aria-hidden="true"></i><span>Jr. Tarapacá 634 <span class="tbc tbc--dark">[ciudad POR CONFIRMAR]</span></span></li>
-          <li><i class="ph-fill ph-phone" aria-hidden="true"></i><a href="tel:+51994384050">994 384 050</a></li>
-          <li><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><a href="https://wa.me/51994384050" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><i class="ph-fill ph-map-pin" aria-hidden="true"></i><span><b>Sede principal:</b> Jr. Tarapacá 634, Cajamarca</span></li>
+          <li><i class="ph-fill ph-map-pin" aria-hidden="true"></i><span><b>Católica Kids (Inicial):</b> Pasaje San Martín, Cajamarca</span></li>
+          <li><i class="ph-fill ph-phone" aria-hidden="true"></i><a href="tel:+51944795791">944 795 791</a></li>
+          <li><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i><a href="mailto:contacto2027@iep-lacatolica.edu.pe">contacto2027@iep-lacatolica.edu.pe</a></li>
+          <li><i class="ph-fill ph-student" aria-hidden="true"></i><a href="https://iep-lacatolica.cubicol.pe/principal/login" target="_blank" rel="noopener">Intranet Cubicol</a></li>
+          <li><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><a href="https://wa.me/51944795791" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
         <ul class="socials">
           <li><a href="https://www.facebook.com/ieplacatolicape" target="_blank" rel="noopener" aria-label="Facebook @ieplacatolicape"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a></li>
@@ -408,5 +573,111 @@
     </div>
   </footer>
 <!-- @end footer -->
+<!-- @include popup -->
+  <!-- Filtro de refracción del vidrio líquido (solo lo dibujan los navegadores Chromium; ver css/glass.css) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="lg-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="2" seed="7" result="n"/>
+      <feGaussianBlur in="n" stdDeviation="1.5" result="nb"/>
+      <feDisplacementMap in="SourceGraphic" in2="nb" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- Pop-up “Admisión 2027” (se muestra una vez por visita; lógica en js/admision.js) -->
+  <div class="adm-pop" role="dialog" aria-modal="true" aria-labelledby="adm-pop-t" aria-describedby="adm-pop-d" hidden>
+    <div class="adm-pop__backdrop" data-adm-close></div>
+    <div class="adm-pop__card">
+      <button class="adm-pop__close" type="button" aria-label="Cerrar" data-adm-close><i class="ph-fill ph-x" aria-hidden="true"></i></button>
+      <div class="adm-pop__media">
+        <img src="assets/img/fotos/p-8071.webp" alt="" width="1800" height="1292" loading="lazy" style="object-position:50% 30%">
+        <svg class="adm-pop__wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56 C 380 -14, 900 36, 1440 76 L1440 140 L0 140 Z" fill="#F1B300"/><path d="M0 82 C 380 12, 900 62, 1440 100 L1440 140 L0 140 Z" fill="#DE0612"/><path d="M0 92 C 380 30, 900 76, 1440 122 L1440 140 L0 140 Z" fill="#002559"/></svg>
+        <span class="adm-pop__stamp"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>Vacantes limitadas</span>
+      </div>
+      <div class="adm-pop__body">
+        <p class="adm-pop__eyebrow">Inicial, Primaria y Secundaria</p>
+        <h2 class="adm-pop__title" id="adm-pop-t"><span class="adm-pop__word">Admisión</span> <em class="adm-pop__year">2027</em></h2>
+        <p class="adm-pop__text" id="adm-pop-d">Una educación católica, cercana y con visión global. Hay <b data-seats-total>154</b> vacantes para estudiantes nuevos y no cobramos cuota de ingreso.</p>
+        <div class="adm-pop__ctas">
+          <a class="btn btn--gold btn--xl btn--shine adm-pop__cta" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+          <a class="adm-pop__wa" href="https://wa.me/51944795791?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20la%20Admisi%C3%B3n%202027." target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>Consultar por WhatsApp</a>
+        </div>
+        <p class="adm-pop__note">Solicitudes desde el 1 de enero. Asignación de vacantes hasta el 15 de febrero de 2027.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón fijo “Solicitar vacante” (solo celular; lógica en js/admision.js) -->
+  <div class="adm-bar" aria-label="Admisión 2027">
+    <a class="btn btn--gold btn--xl btn--shine adm-bar__cta" href="admision.html#solicitar">Solicitar vacante <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+  </div>
+
+  <!-- WhatsApp fijo (abajo a la izquierda) -->
+  <a class="wa-fab" href="https://wa.me/51944795791?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20las%20Matr%C3%ADculas%202027%20en%20%E2%80%9CLa%20Cat%C3%B3lica%E2%80%9D." target="_blank" rel="noopener" aria-label="Escríbanos por WhatsApp"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><span class="wa-fab__txt">Escríbanos por WhatsApp</span></a>
+
+  <!-- Velo para las hojas que suben desde abajo en celular (asistente y accesibilidad) -->
+  <div class="sheet-scrim" data-scrim hidden></div>
+
+  <!-- Asistente de preguntas frecuentes, con salida a WhatsApp (lógica en js/admision.js) -->
+  <div class="ask" data-ask>
+    <div class="ask__panel sheet" id="ask-panel" role="dialog" aria-modal="true" aria-labelledby="ask-t" hidden>
+      <div class="ask__head sheet__head">
+        <img class="ask__logo" src="assets/brand/logo-lc-192.png" alt="" width="44" height="44">
+        <div class="ask__id">
+          <h2 class="ask__name" id="ask-t">Asistente “La Católica”</h2>
+          <p class="ask__status"><span class="ask__dot" aria-hidden="true"></span>Responde al instante</p>
+        </div>
+        <button class="sheet__close" type="button" aria-label="Cerrar el asistente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="ask__body" data-ask-body>
+        <div class="ask__log" data-ask-log aria-live="polite">
+          <div class="ask__msg ask__msg--bot">¡Hola! Soy el asistente de “La Católica”. Pregúnteme por vacantes, montos, horarios o la visita guiada.</div>
+        </div>
+        <p class="ask__more" data-ask-more hidden>Otras preguntas</p>
+        <div class="ask__chips" data-ask-chips></div>
+      </div>
+      <div class="ask__foot">
+        <form class="ask__form" data-ask-form>
+          <label class="visually-hidden" for="ask-q">Escriba su pregunta</label>
+          <input id="ask-q" type="text" placeholder="Escriba su pregunta…" autocomplete="off" maxlength="160" enterkeyhint="send">
+          <button type="submit" aria-label="Enviar pregunta" disabled><i class="ph-fill ph-arrow-up" aria-hidden="true"></i></button>
+        </form>
+        <a class="ask__wa" data-ask-wa href="https://wa.me/51944795791" target="_blank" rel="noopener">
+          <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i><span>Prefiero hablar por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+    <button class="ask__fab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ask-panel" aria-label="Pregúntenos: asistente de preguntas frecuentes">
+      <span class="ask__fab-ico" aria-hidden="true"><i class="ph-fill ph-sparkle ask__fab-open"></i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" class="ask__fab-close"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+      <span class="ask__fab-txt" aria-hidden="true">Pregúntenos</span>
+    </button>
+  </div>
+
+  <!-- Accesibilidad: ver mejor la página (lógica en js/a11y.js) -->
+  <div class="a11y sheet" id="a11y-panel" role="dialog" aria-modal="true" aria-labelledby="a11y-t" hidden>
+    <div class="sheet__head">
+      <span class="sheet__grip" aria-hidden="true"></span>
+      <h2 class="sheet__title" id="a11y-t">Ver mejor la página</h2>
+      <button class="sheet__close" type="button" aria-label="Cerrar accesibilidad"><i class="ph-fill ph-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="a11y__body">
+      <p class="a11y__label" id="a11y-size-l">Tamaño del texto</p>
+      <div class="a11y__seg" role="radiogroup" aria-labelledby="a11y-size-l">
+        <button type="button" role="radio" aria-checked="true" data-size="0" aria-label="Normal"><span style="font-size:15px">A</span></button>
+        <button type="button" role="radio" aria-checked="false" data-size="1" aria-label="Grande"><span style="font-size:19px">A</span></button>
+        <button type="button" role="radio" aria-checked="false" data-size="2" aria-label="Más grande"><span style="font-size:23px">A</span></button>
+        <button type="button" role="radio" aria-checked="false" data-size="3" aria-label="Máximo"><span style="font-size:27px">A</span></button>
+      </div>
+      <ul class="a11y__list">
+        <li><button type="button" role="switch" aria-checked="false" data-pref="contrast"><i class="ph-fill ph-circle-half" aria-hidden="true"></i><span><b>Alto contraste</b>Textos más oscuros y nítidos</span><span class="a11y__sw" aria-hidden="true"></span></button></li>
+        <li><button type="button" role="switch" aria-checked="false" data-pref="links"><i class="ph-fill ph-link-simple" aria-hidden="true"></i><span><b>Resaltar enlaces</b>Subraya todo lo que se puede tocar</span><span class="a11y__sw" aria-hidden="true"></span></button></li>
+        <li><button type="button" role="switch" aria-checked="false" data-pref="spacing"><i class="ph-fill ph-text-aa" aria-hidden="true"></i><span><b>Lectura cómoda</b>Más espacio entre líneas y letras</span><span class="a11y__sw" aria-hidden="true"></span></button></li>
+        <li><button type="button" role="switch" aria-checked="false" data-pref="still"><i class="ph-fill ph-pause-circle" aria-hidden="true"></i><span><b>Detener animaciones</b>La página queda quieta</span><span class="a11y__sw" aria-hidden="true"></span></button></li>
+      </ul>
+      <button class="a11y__read" type="button" data-a11y-read hidden><i class="ph-fill ph-speaker-high" aria-hidden="true"></i>Leer la página en voz alta</button>
+      <button class="a11y__reset" type="button" data-a11y-reset>Volver a la vista normal</button>
+    </div>
+  </div>
+  <div class="a11y-stop" data-a11y-stop hidden><span class="a11y-stop__wave" aria-hidden="true"><i></i><i></i><i></i></span>Leyendo en voz alta<button type="button">Detener</button></div>
+<!-- @end popup -->
 </body>
 </html>

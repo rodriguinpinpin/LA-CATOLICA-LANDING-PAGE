@@ -23,7 +23,18 @@ python -m http.server 5510 --directory sitio
 - **Interacción y animaciones**: `js/app.js` (sin dependencias).
 
 ## Animaciones
-- Si el sistema operativo pide “movimiento reducido”, el sitio usa solo fundidos suaves. El visitante puede cambiarlo con el botón **Animaciones** de la barra superior (se recuerda en su navegador). `?motion=on` en la URL también las activa.
+- Si el sistema operativo pide “movimiento reducido”, el sitio usa solo fundidos suaves. `?motion=on` en la URL fuerza las animaciones en esa visita.
 - Requiere internet para Google Fonts, los íconos Phosphor (unpkg) y el mapa.
-- Lo marcado **[POR CONFIRMAR]** son datos que faltan o hay que validar con el colegio.
 - La versión anterior (una sola página) quedó en `../sitio-v1/`.
+
+## Admisión 2027 (enfoque de matrícula)
+- Acción principal en todo el sitio: **Solicitar vacante** → `admision.html#solicitar` (formulario que abre WhatsApp).
+- Pop-up “Admisión 2027” y botón fijo en celular: `_parciales/popup.html` + `js/admision.js` + `css/admision.css`.
+- Selector “¿Qué edad tiene su hijo?” (inicio) → formulario prellenado con `?nivel=Primaria&grado=3`.
+- Pruebas de la lógica: `node --test tests/`.
+
+### Datos oficiales 2027
+Montos, vacantes por grado, cronograma de matrícula, calendario, horarios y plan de estudios salen del
+Boletín Informativo 2027, la Calendarización 2027 y el Plan curricular 2027. Todo vive en `js/data.js`
+(`LC_LEVELS` y `LC_ADMISION`); las páginas de nivel se regeneran con `python tools/niveles.py`.
+Cuando cambien las vacantes, edite `seatsByGrade` y `seats` en `js/data.js`.

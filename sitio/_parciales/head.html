@@ -2,8 +2,12 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_PE">
   <meta property="og:site_name" content="“La Católica” · Institución Educativa Privada">
-  <meta property="og:image" content="assets/brand/og-image.jpg">
+  <meta property="og:image" content="https://la-catolica-landing.vercel.app/assets/brand/og-portada-2027.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portada de La Católica: Matrículas 2027, Inicial, Primaria y Secundaria">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://la-catolica-landing.vercel.app/assets/brand/og-portada-2027.jpg">
   <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/brand/logo-lc-192.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -11,21 +15,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
-  <link rel="stylesheet" href="css/tokens.css?v=8">
-  <link rel="stylesheet" href="css/bundle.css?v=8">
-  <link rel="stylesheet" href="css/site.css?v=8">
+  <link rel="stylesheet" href="css/tokens.css?v=15">
+  <link rel="stylesheet" href="css/bundle.css?v=15">
+  <link rel="stylesheet" href="css/site.css?v=27">
+  <link rel="stylesheet" href="css/admision.css?v=30">
+  <link rel="stylesheet" href="css/glass.css?v=2">
   <script>
-    /* Preferencia de movimiento: guardada por el visitante > sistema operativo. ?motion=on fuerza animaciones. */
+    /* Movimiento: sigue la preferencia del sistema operativo. ?motion=on fuerza animaciones (solo esa visita). */
     (function (h) {
       h.classList.add('js');
-      var m = null; try { m = localStorage.getItem('lc-motion'); } catch (e) {}
-      if (/[?&]motion=on/.test(location.search)) { m = 'full'; try { localStorage.setItem('lc-motion', 'full'); } catch (e) {} }
-      var reduced = m ? m === 'reduced' : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reduced = !/[?&]motion=on/.test(location.search) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var a = {}; try { a = JSON.parse(localStorage.getItem('lc-a11y')) || {}; } catch (e) {}
+      if (a.still) reduced = true;
       h.classList.add(reduced ? 'motion-reduced' : 'motion-full');
+      if (a.size) h.classList.add('a11y-size-' + a.size);
+      ['contrast', 'links', 'spacing'].forEach(function (k) { if (a[k]) h.classList.add('a11y-' + k); });
       var first = true; try { first = !sessionStorage.getItem('lc-visited'); sessionStorage.setItem('lc-visited', '1'); } catch (e) {}
       if (first) h.classList.add('first-visit');
       setTimeout(function () { h.classList.add('is-ready'); }, 4000);
     })(document.documentElement);
   </script>
-  <script src="js/data.js?v=8" defer></script>
-  <script src="js/app.js?v=8" defer></script>
+  <script src="js/a11y.js?v=2" defer></script>
+  <script src="js/data.js?v=23" defer></script>
+  <script src="js/admision.js?v=23" defer></script>
+  <script src="js/app.js?v=20" defer></script>
