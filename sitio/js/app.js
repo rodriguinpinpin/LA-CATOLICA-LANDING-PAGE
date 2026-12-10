@@ -25,16 +25,21 @@
   /* ---------- Telón: entrada de página y transición entre páginas ---------- */
   var t0 = performance.now();
   var firstVisit = html.classList.contains('first-visit');
+  var touch = html.classList.contains('touch'); // celular o tableta: sin telón, la página aparece de inmediato
   var readyDone = false;
   function ready() {
     if (readyDone) return; readyDone = true;
-    var min = firstVisit ? 1300 : 120;
+    var min = touch ? 0 : (firstVisit ? 900 : 120);
     setTimeout(function () { html.classList.add('is-ready'); onScroll(); }, Math.max(0, min - (performance.now() - t0)));
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready);
-  setTimeout(ready, 1600);
+  if (touch) ready();
+  else {
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready);
+    setTimeout(ready, 1200);
+  }
 
   document.addEventListener('click', function (e) {
+    if (touch) return; // en celular se navega de inmediato, sin animación de salida
     var a = e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (a.target === '_blank' || a.hasAttribute('download')) return;
@@ -260,8 +265,8 @@
     return total > 0 ? clamp(-r.top / total, 0, 1) : 0;
   }
 
-  /* Parallax de decoraciones y fotos */
-  if (full()) {
+  /* Parallax de decoraciones y fotos (en celular no: cada cuadro de scroll costaría mediciones) */
+  if (full() && !touch) {
     $$('[data-speed]').forEach(function (el) {
       var s = parseFloat(el.getAttribute('data-speed')) || 0;
       var axis = el.getAttribute('data-axis') === 'x' ? 'x' : 'y';

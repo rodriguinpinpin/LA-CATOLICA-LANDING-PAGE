@@ -64,3 +64,16 @@ html.a11y-contrast .ask__fab { background: var(--blue-600); border: 2px solid #f
   .ask__fab { background: var(--blue-600); }
   .header-cta { background: var(--gold-500); }
 }
+
+/* ---------- Celular y tableta (html.touch, ver _parciales/head.html) ----------
+   Sin telón de entrada y sin desenfoques de fondo: el desenfoque se recalcula en cada cuadro del scroll
+   y en teléfonos de gama media lo vuelve lento. Las animaciones que repintan sombras se quedan quietas. */
+.js.touch .curtain { display: none; }
+.touch :is(.a11y-btn, .header-cubicol, .menu-btn, .header-cta, .ask__fab, .hs__arrow, .cf__btn, .visita__foto figcaption) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.touch .ask__fab { background: linear-gradient(150deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, 0) 55%), #0070b7; }
+.touch .chrome.is-scrolled .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fff; }
+.touch .subnav { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fff; }
+.touch :is(.adm-bar, .vu-bar) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--navy-900); }
+.touch .ask .ask__panel { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.touch .adm-pop__backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 24, 58, .82); }
+.touch .wa-fab::before, .touch .pulse-dot, .touch .vu-sun::before { animation: none !important; }

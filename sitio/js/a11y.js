@@ -11,7 +11,8 @@
   /* ====================== Vidrio líquido ====================== */
   // La refracción del borde solo la dibuja Chromium (Safari y Firefox muestran vidrio esmerilado)
   var ua = navigator.userAgent;
-  if (/Chrome\//.test(ua) && !/Edg\/|OPR\/|SamsungBrowser|Firefox/.test(ua) && !/iPhone|iPad/.test(ua)) html.classList.add('lg-refract');
+  // Solo en computadoras: en celulares Android el filtro de refracción vuelve lento el scroll
+  if (/Chrome\//.test(ua) && !/Edg\/|OPR\/|SamsungBrowser|Firefox/.test(ua) && !/iPhone|iPad|Android/.test(ua) && !html.classList.contains('touch')) html.classList.add('lg-refract');
   // Brillo que sigue al mouse o al dedo dentro de cada botón de vidrio
   document.addEventListener('pointermove', function (e) {
     var b = e.target.closest && e.target.closest('.a11y-btn, .header-cubicol, .menu-btn, .ask__fab');

@@ -11,19 +11,21 @@
   <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/brand/logo-lc-192.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
-  <link rel="stylesheet" href="css/tokens.css?v=15">
-  <link rel="stylesheet" href="css/bundle.css?v=15">
-  <link rel="stylesheet" href="css/site.css?v=25">
-  <link rel="stylesheet" href="css/admision.css?v=30">
-  <link rel="stylesheet" href="css/glass.css?v=2">
+  <link rel="preload" href="fonts/bitter-normal-600-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css?v=a359c106">
+  <link rel="stylesheet" href="css/icons.css?v=16f4a0c5">
+  <link rel="stylesheet" href="css/tokens.css?v=792ff5fd">
+  <link rel="stylesheet" href="css/bundle.css?v=f07cc2ef">
+  <link rel="stylesheet" href="css/site.css?v=d88c43ce">
+  <link rel="stylesheet" href="css/admision.css?v=2639b460">
+  <link rel="stylesheet" href="css/glass.css?v=c9ebca80">
   <script>
     /* Movimiento: sigue la preferencia del sistema operativo. ?motion=on fuerza animaciones (solo esa visita). */
     (function (h) {
       h.classList.add('js');
+      /* Celular o tableta (sin mouse): sin telón ni efectos de vidrio, que cuestan batería y fluidez */
+      if (window.matchMedia('(hover: none), (pointer: coarse)').matches) h.classList.add('touch');
       var reduced = !/[?&]motion=on/.test(location.search) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var a = {}; try { a = JSON.parse(localStorage.getItem('lc-a11y')) || {}; } catch (e) {}
       if (a.still) reduced = true;
@@ -35,7 +37,7 @@
       setTimeout(function () { h.classList.add('is-ready'); }, 4000);
     })(document.documentElement);
   </script>
-  <script src="js/a11y.js?v=2" defer></script>
-  <script src="js/data.js?v=22" defer></script>
-  <script src="js/admision.js?v=23" defer></script>
-  <script src="js/app.js?v=19" defer></script>
+  <script src="js/a11y.js?v=0ef932cf" defer></script>
+  <script src="js/data.js?v=525f8815" defer></script>
+  <script src="js/admision.js?v=07797834" defer></script>
+  <script src="js/app.js?v=d73b7dd8" defer></script>

@@ -21,19 +21,21 @@
   <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/brand/logo-lc-192.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
-  <link rel="stylesheet" href="css/tokens.css?v=15">
-  <link rel="stylesheet" href="css/bundle.css?v=15">
-  <link rel="stylesheet" href="css/site.css?v=25">
-  <link rel="stylesheet" href="css/admision.css?v=30">
-  <link rel="stylesheet" href="css/glass.css?v=2">
+  <link rel="preload" href="fonts/bitter-normal-600-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css?v=a359c106">
+  <link rel="stylesheet" href="css/icons.css?v=16f4a0c5">
+  <link rel="stylesheet" href="css/tokens.css?v=792ff5fd">
+  <link rel="stylesheet" href="css/bundle.css?v=f07cc2ef">
+  <link rel="stylesheet" href="css/site.css?v=d88c43ce">
+  <link rel="stylesheet" href="css/admision.css?v=2639b460">
+  <link rel="stylesheet" href="css/glass.css?v=c9ebca80">
   <script>
     /* Movimiento: sigue la preferencia del sistema operativo. ?motion=on fuerza animaciones (solo esa visita). */
     (function (h) {
       h.classList.add('js');
+      /* Celular o tableta (sin mouse): sin telón ni efectos de vidrio, que cuestan batería y fluidez */
+      if (window.matchMedia('(hover: none), (pointer: coarse)').matches) h.classList.add('touch');
       var reduced = !/[?&]motion=on/.test(location.search) && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var a = {}; try { a = JSON.parse(localStorage.getItem('lc-a11y')) || {}; } catch (e) {}
       if (a.still) reduced = true;
@@ -45,10 +47,10 @@
       setTimeout(function () { h.classList.add('is-ready'); }, 4000);
     })(document.documentElement);
   </script>
-  <script src="js/a11y.js?v=2" defer></script>
-  <script src="js/data.js?v=22" defer></script>
-  <script src="js/admision.js?v=23" defer></script>
-  <script src="js/app.js?v=19" defer></script>
+  <script src="js/a11y.js?v=0ef932cf" defer></script>
+  <script src="js/data.js?v=525f8815" defer></script>
+  <script src="js/admision.js?v=07797834" defer></script>
+  <script src="js/app.js?v=d73b7dd8" defer></script>
 <!-- @end head -->
 </head>
 <body data-page="nosotros" id="top">
@@ -81,7 +83,7 @@
     <header class="site-header">
       <div class="container site-header__row">
         <a class="brand" href="index.html" aria-label="“La Católica”, ir al inicio">
-          <img src="assets/brand/logo-lc-192.png" alt="" width="52" height="52" class="brand__logo">
+          <img src="assets/brand/logo-lc-128.png" alt="" width="52" height="52" class="brand__logo">
           <span class="brand__text"><b>“La Católica”</b><small>Institución Educativa Privada</small></span>
         </a>
         <nav class="main-nav" aria-label="Principal">
@@ -102,7 +104,7 @@
           </ul>
         </nav>
         <button class="a11y-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-panel" data-a11y-open><i class="ph-fill ph-person-arms-spread" aria-hidden="true"></i><span class="visually-hidden">Accesibilidad: texto grande, contraste y lectura en voz alta</span></button>
-        <a class="btn btn--sm header-cubicol" href="https://iep-lacatolica.cubicol.pe/principal/login" target="_blank" rel="noopener" aria-label="Cubicol: intranet para padres y estudiantes (se abre en otra pestaña)"><img src="assets/logos/cubicol-icon.png" alt="" width="22" height="22"><span>Cubicol</span></a>
+        <a class="btn btn--sm header-cubicol" href="https://iep-lacatolica.cubicol.pe/principal/login" target="_blank" rel="noopener" aria-label="Cubicol: intranet para padres y estudiantes (se abre en otra pestaña)"><img src="assets/logos/cubicol-icon-64.png" alt="" width="22" height="22"><span>Cubicol</span></a>
         <a class="btn btn--gold btn--sm btn--shine header-cta" href="admision.html#solicitar">Solicitar vacante</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
           <span class="menu-btn__lines" aria-hidden="true"><span></span><span></span></span>
@@ -140,7 +142,7 @@
       </div>
       <div class="menu__foot">
         <a class="btn btn--gold btn--xl" href="admision.html#solicitar">Solicitar vacante</a>
-        <a class="btn btn--ghost" href="https://iep-lacatolica.cubicol.pe/principal/login" target="_blank" rel="noopener"><img src="assets/logos/cubicol-icon.png" alt="" width="22" height="22">Intranet Cubicol</a>
+        <a class="btn btn--ghost" href="https://iep-lacatolica.cubicol.pe/principal/login" target="_blank" rel="noopener"><img src="assets/logos/cubicol-icon-64.png" alt="" width="22" height="22">Intranet Cubicol</a>
         <a class="btn btn--ghost" href="https://wa.me/51944795791" target="_blank" rel="noopener"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>944 795 791</a>
         <a class="btn btn--ghost" href="https://www.instagram.com/ieplacatolicape" target="_blank" rel="noopener"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i>@ieplacatolicape</a>
         <p class="menu__contact"><i class="ph-fill ph-map-pin" aria-hidden="true"></i>Sede 1: Jr. Tarapacá 634 · Sede 2 (Inicial): Pasaje San Martín</p>
@@ -324,7 +326,7 @@
     <div class="container footer__grid">
       <div class="footer__brand">
         <a class="brand brand--light" href="index.html" aria-label="“La Católica”, ir al inicio">
-          <img src="assets/brand/logo-lc-192.png" alt="" width="64" height="64" class="brand__logo" loading="lazy">
+          <img src="assets/brand/logo-lc-128.png" alt="" width="64" height="64" class="brand__logo" loading="lazy">
           <span class="brand__text"><b>“La Católica”</b><small>Institución Educativa Privada</small></span>
         </a>
         <p class="lc-motto">“Educación con valores, que transforman vidas.”</p>
@@ -378,7 +380,7 @@
     <div class="adm-pop__card">
       <button class="adm-pop__close" type="button" aria-label="Cerrar" data-adm-close><i class="ph-fill ph-x" aria-hidden="true"></i></button>
       <div class="adm-pop__media">
-        <img src="assets/img/fotos/p-8071.webp" alt="" width="1800" height="1292" loading="lazy" style="object-position:50% 30%">
+        <img src="assets/img/fotos/p-8071-sm.webp" srcset="assets/img/fotos/p-8071-sm.webp 640w, assets/img/fotos/p-8071.webp 1800w" sizes="(min-width: 768px) 340px, 100vw" alt="" width="1800" height="1292" loading="lazy" style="object-position:50% 30%">
         <svg class="adm-pop__wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56 C 380 -14, 900 36, 1440 76 L1440 140 L0 140 Z" fill="#F1B300"/><path d="M0 82 C 380 12, 900 62, 1440 100 L1440 140 L0 140 Z" fill="#DE0612"/><path d="M0 92 C 380 30, 900 76, 1440 122 L1440 140 L0 140 Z" fill="#002559"/></svg>
         <span class="adm-pop__stamp"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>Vacantes limitadas</span>
       </div>
@@ -410,7 +412,7 @@
   <div class="ask" data-ask>
     <div class="ask__panel sheet" id="ask-panel" role="dialog" aria-modal="true" aria-labelledby="ask-t" hidden>
       <div class="ask__head sheet__head">
-        <img class="ask__logo" src="assets/brand/logo-lc-192.png" alt="" width="44" height="44">
+        <img class="ask__logo" src="assets/brand/logo-lc-128.png" alt="" width="44" height="44">
         <div class="ask__id">
           <h2 class="ask__name" id="ask-t">Asistente “La Católica”</h2>
           <p class="ask__status"><span class="ask__dot" aria-hidden="true"></span>Responde al instante</p>
