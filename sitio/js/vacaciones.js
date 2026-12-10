@@ -175,10 +175,11 @@
     { id: 'primeras', group: 'Inicial', icon: 'ph-sun', name: 'Mis primeras vacaciones', who: '3 y 4 años', place: SEDE_I,
       focus: 'Juego sensorial, lenguaje, autonomía y motricidad fina.',
       slots: [{ d: 'Martes y jueves', h: '9:00 – 10:30 a. m.' }], price: 230, per: 'al mes', sessions: '8 sesiones al mes · desde la semana del 4 de enero' },
-    { id: 'hablo', group: 'Inicial', icon: 'ph-chat-circle-text', name: 'Hablo feliz', who: '3 a 5 años', place: SEDE_I, tag: 'Taller psicológico',
-      focus: 'Terapia de lenguaje para niñas y niños de 3 a 5 años.',
+    { id: 'hablo', group: 'Inicial', icon: 'ph-chat-circle-text', name: 'Hablo feliz', sub: 'Habilidades comunicativas', who: '3, 4 y 5 años', place: SEDE_I, tag: 'Con psicóloga',
+      focus: 'Taller para niñas y niños de Inicial, a cargo de una psicóloga.',
+      by: 'Psicóloga Roxana Asencio', incl: 'Material e informes semanales', promo: 'Promociones para estudiantes de Católica Kids: consúltelas por WhatsApp.',
       items: ['Pronunciación clara (R, S, L, RR y trabadas)', 'Que arme oraciones completas', 'Que cuente lo que hizo en el cole sin trabarse', 'Vocabulario y comprensión', 'Ejercicios de soplo y praxias, jugando'],
-      slots: [{ d: 'Martes y jueves', h: '11:00 a. m. – 12:15 p. m.' }], price: 250, per: 'al mes', sessions: '8 sesiones al mes · desde la semana del 4 de enero' },
+      slots: [{ d: 'Martes y jueves', h: '11:00 a. m. – 12:15 p. m.' }], price: 250, per: 'al mes', sessions: '8 sesiones al mes · inicio: 4 de enero' },
     { id: 'computo', group: 'Primaria y Secundaria', icon: 'ph-desktop', name: 'Computación', who: 'Primaria y Secundaria', place: SEDE_P,
       slots: [{ who: 'Primaria', d: 'Martes', h: '8:30 – 11:00 a. m.' }, { who: 'Secundaria', d: 'Jueves', h: '8:30 – 11:00 a. m.' }], price: 110, per: '' },
     { id: 'ingles', group: 'Primaria y Secundaria', icon: 'ph-translate', name: 'Inglés', who: 'Primaria y Secundaria', place: SEDE_P,
@@ -463,6 +464,21 @@
       b.addEventListener('click', function () { selectGrade(b.getAttribute('data-grade'), true); });
     });
     selectGrade(state.grade, false);
+    // Tarjetas de la portada: abren el programa de ese nivel más abajo
+    $$('[data-vu-go]').forEach(function (a) {
+      a.addEventListener('click', function () { selectGrade(a.getAttribute('data-vu-go'), true); });
+    });
+  }
+
+  /* ---------- Aviso amarillo de arriba: se cierra con la X (vuelve en la próxima visita) ---------- */
+  function initVbar() {
+    var x = $('[data-vbar-close]');
+    if (x) x.addEventListener('click', function () {
+      document.documentElement.classList.add('vbar-off');
+      var c = $('.header-cta'); if (c) c.focus();
+    });
+    var cta = $('.header-cta');
+    if (cta) { cta.textContent = 'Inscribirme'; cta.setAttribute('href', '#inscripcion'); }
   }
 
   /* ---------- Calendario de verano (se enciende con el scroll) ---------- */
@@ -692,14 +708,17 @@
     }).join('');
     return '<article class="vu-tl" data-tl="' + t.id + '">' +
       '<div class="vu-tl__top"><i class="ph-fill ' + t.icon + '" aria-hidden="true"></i>' + (t.tag ? '<span class="vu-tl__tag">' + esc(t.tag) + '</span>' : '') + '</div>' +
-      '<h3 class="vu-tl__name">' + esc(t.name) + '</h3>' +
+      '<h3 class="vu-tl__name">' + esc(t.name) + (t.sub ? '<small>' + esc(t.sub) + '</small>' : '') + '</h3>' +
       '<p class="vu-tl__who">' + esc(t.who) + '</p>' +
       (t.focus ? '<p class="vu-tl__focus">' + esc(t.focus) + '</p>' : '') +
       (t.items ? '<ul class="vu-tl__items">' + t.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       '<ul class="vu-tl__slots">' + slots + '</ul>' +
       '<p class="vu-tl__price"><b>S/ ' + t.price + '</b>' + (t.per ? '<span>' + t.per + '</span>' : '') + '</p>' +
       (t.sessions ? '<p class="vu-tl__meta">' + esc(t.sessions) + '</p>' : '') +
+      (t.incl ? '<p class="vu-tl__meta"><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Incluye: ' + esc(t.incl) + '</p>' : '') +
+      (t.by ? '<p class="vu-tl__meta"><i class="ph-fill ph-user" aria-hidden="true"></i>' + esc(t.by) + '</p>' : '') +
       '<p class="vu-tl__meta"><i class="ph-fill ph-map-pin" aria-hidden="true"></i>' + esc(t.place) + '</p>' +
+      (t.promo ? '<p class="vu-tl__promo"><i class="ph-fill ph-gift" aria-hidden="true"></i>' + esc(t.promo) + '</p>' : '') +
       '<button type="button" class="vu-tl__btn" data-tl-want="' + t.id + '" aria-pressed="false"><i class="ph-fill ph-heart" aria-hidden="true"></i><span>Me interesa</span></button>' +
     '</article>';
   }
@@ -776,6 +795,7 @@
 
   initPhase();
   initCalendar();
+  initVbar();
   initFinder();
   initTalleres();
   initForm();

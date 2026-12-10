@@ -17,6 +17,7 @@
 .ph-fill.ph-brain:before { content: "\e74e"; }
 .ph-fill.ph-buildings:before { content: "\e102"; }
 .ph-fill.ph-calculator:before { content: "\e538"; }
+.ph-fill.ph-calendar-blank:before { content: "\e10a"; }
 .ph-fill.ph-calendar-check:before { content: "\e712"; }
 .ph-fill.ph-calendar-dots:before { content: "\e7b4"; }
 .ph-fill.ph-calendar-plus:before { content: "\e714"; }
@@ -47,6 +48,7 @@
 .ph-fill.ph-flask:before { content: "\e79e"; }
 .ph-fill.ph-fork-knife:before { content: "\e262"; }
 .ph-fill.ph-function:before { content: "\ebe4"; }
+.ph-fill.ph-gift:before { content: "\e276"; }
 .ph-fill.ph-globe-hemisphere-west:before { content: "\e28c"; }
 .ph-fill.ph-graduation-cap:before { content: "\e62c"; }
 .ph-fill.ph-hand:before { content: "\e298"; }
@@ -88,7 +90,6 @@
 .ph-fill.ph-puzzle-piece:before { content: "\e596"; }
 .ph-fill.ph-question:before { content: "\e3e8"; }
 .ph-fill.ph-seal-check:before { content: "\e606"; }
-.ph-fill.ph-seal-warning:before { content: "\e60c"; }
 .ph-fill.ph-security-camera:before { content: "\eca4"; }
 .ph-fill.ph-shapes:before { content: "\ec5e"; }
 .ph-fill.ph-smiley:before { content: "\e436"; }
@@ -103,6 +104,7 @@
 .ph-fill.ph-text-aa:before { content: "\e6ee"; }
 .ph-fill.ph-translate:before { content: "\e4a2"; }
 .ph-fill.ph-trophy:before { content: "\e67e"; }
+.ph-fill.ph-user:before { content: "\e4c2"; }
 .ph-fill.ph-users:before { content: "\e4d6"; }
 .ph-fill.ph-users-three:before { content: "\e68e"; }
 .ph-fill.ph-volleyball:before { content: "\e726"; }

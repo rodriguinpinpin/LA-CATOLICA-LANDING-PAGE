@@ -62,9 +62,10 @@
   var chrome = $('.chrome');
   var progressBar = $('.scroll-progress span');
   var lastY = window.scrollY;
+  var solidHeader = body.hasAttribute('data-header-solid');
   function onChrome(y) {
     if (!chrome) return;
-    chrome.classList.toggle('is-scrolled', y > 30);
+    chrome.classList.toggle('is-scrolled', y > 30 || solidHeader); // data-header-solid: barra blanca desde el inicio
     if (!body.classList.contains('menu-open')) {
       if (y > lastY + 6 && y > 400) chrome.classList.add('is-hidden');
       else if (y < lastY - 6 || y < 400) chrome.classList.remove('is-hidden');

@@ -24,10 +24,10 @@
   <link rel="preload" href="fonts/bitter-normal-600-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/poppins-normal-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=a359c106">
-  <link rel="stylesheet" href="css/icons.css?v=16f4a0c5">
+  <link rel="stylesheet" href="css/icons.css?v=4faccd35">
   <link rel="stylesheet" href="css/tokens.css?v=792ff5fd">
   <link rel="stylesheet" href="css/bundle.css?v=f07cc2ef">
-  <link rel="stylesheet" href="css/site.css?v=d88c43ce">
+  <link rel="stylesheet" href="css/site.css?v=883e976f">
   <link rel="stylesheet" href="css/admision.css?v=2639b460">
   <link rel="stylesheet" href="css/glass.css?v=c9ebca80">
   <script>
@@ -50,7 +50,7 @@
   <script src="js/a11y.js?v=0ef932cf" defer></script>
   <script src="js/data.js?v=525f8815" defer></script>
   <script src="js/admision.js?v=07797834" defer></script>
-  <script src="js/app.js?v=d73b7dd8" defer></script>
+  <script src="js/app.js?v=d53fc717" defer></script>
 <!-- @end head -->
 </head>
 <body data-page="admision" class="page-admision" id="top">
@@ -70,6 +70,19 @@
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
   <div class="chrome">
+    <!-- Aviso de Vacaciones útiles: solo se ve en vacaciones.html (css/vacaciones.css). Se puede cerrar y vuelve en cada visita. -->
+    <div class="vbar" data-vbar>
+      <div class="container vbar__row">
+        <i class="ph-fill ph-sun vbar__ico" aria-hidden="true"></i>
+        <p class="vbar__txt">
+          <span data-vu-when="pronto"><b>Vacaciones Útiles 2027<span class="vbar__long">:</span></b><span class="vbar__long"> inscripciones abiertas · Pronto pago con S/ 50 de descuento hasta el 31 de diciembre</span><span class="vbar__short"><br>S/ 50 menos hasta el 31 de dic.</span></span>
+          <span data-vu-when="abiertas" hidden><b>Vacaciones Útiles 2027:</b> inscripciones abiertas<span class="vbar__long"> · Clases desde el lunes 4 de enero</span></span>
+          <span data-vu-when="curso fin" hidden><b>Vacaciones Útiles 2027:</b> consulte vacantes disponibles</span>
+        </p>
+        <a class="vbar__cta" href="vacaciones.html#inscripcion">Inscribirme<span class="vbar__long"> ahora</span> <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a>
+        <button class="vbar__x" type="button" aria-label="Cerrar aviso" data-vbar-close><i class="ph-fill ph-x" aria-hidden="true"></i></button>
+      </div>
+    </div>
     <div class="topbar">
       <div class="container topbar__row">
         <a class="topbar__promo" href="admision.html#solicitar"><span class="pulse-dot" aria-hidden="true"></span>Admisión 2027 abierta · <b data-seats-total>154</b> vacantes</a>

@@ -146,6 +146,7 @@ html:not(.first-visit) .curtain__bar { display: none; }
 
 /* ---------- Chrome: barra superior + header ---------- */
 .chrome { position: fixed; inset: 0 0 auto; z-index: 200; transition: transform 450ms var(--ease-out); }
+.vbar { display: none; } /* aviso de Vacaciones útiles: solo lo muestra css/vacaciones.css */
 .topbar { background: var(--navy-900); color: var(--navy-100); font: 500 13px/1 var(--font-sans); display: none; }
 @media (min-width: 768px) { .topbar { display: block; } }
 .topbar__row { display: flex; align-items: center; justify-content: space-between; height: 40px; gap: 16px; }
