@@ -768,3 +768,7 @@ html.a11y-spacing :is(main, footer, .ask) :is(p, li, summary, dd, .ask__msg) { l
 /* Servicio de apoyo educativo: seis tarjetas en dos columnas, sin la última a lo ancho */
 @media (min-width: 1024px) { .services--6 > :last-child { grid-column: auto; } }
 .services--6 .svc { align-items: start; }
+
+/* Enlace nuevo en el menú: Vacaciones útiles */
+.main-nav .nav-new { white-space: nowrap; }
+.main-nav .nav-new::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--gold-500); vertical-align: 2px; box-shadow: 0 0 0 3px rgba(241,179,0,.25); }

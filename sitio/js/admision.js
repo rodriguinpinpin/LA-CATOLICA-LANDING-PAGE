@@ -183,6 +183,7 @@
 
     // En el inicio sale siempre, como anuncio; en las demás páginas, una vez por visita
     var home = document.body.getAttribute('data-page') === 'inicio';
+    if (document.body.getAttribute('data-page') === 'vacaciones') return; // allí la meta es inscribir en vacaciones útiles
     // Quien llega a buscar el formulario o el mapa (p. ej. “Ver ubicación” del inicio) no ve el pop-up
     if ((!home && store('sessionStorage', 'lc-adm-pop')) || location.hash === '#solicitar' || location.hash === '#ubicacion') return;
     function schedule() { setTimeout(open, home ? 700 : 1500); }
