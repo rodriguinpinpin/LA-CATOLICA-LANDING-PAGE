@@ -8,13 +8,13 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "sitio"
 
 LEVELS = [
-    dict(key="kinder", name="Kinder", fit="3.70", n="01", img="fotos/k-bloques.webp", w=1800, h=1350,
-         alt="Niñas y niños de Kinder armando bloques en su mesa",
+    dict(key="kinder", name="Inicial", fit="3.70", n="01", img="fotos/k-bloques.webp", w=1800, h=1350,
+         alt="Niñas y niños de Inicial armando bloques en su mesa",
          tagline="Curiosos e inquisitivos",
-         lead="Kinder I, II y III (3, 4 y 5 años). Aprenden jugando, explorando y con el acompañamiento cercano de docentes y familias.",
-         grades="Kinder I, II y III", schedule="8:15 a.m. – 1:00 p.m.", hours="25 horas semanales",
+         lead="Para niñas y niños de 3, 4 y 5 años. Aprenden jugando, explorando y con el acompañamiento cercano de docentes y familias.",
+         grades="3, 4 y 5 años", schedule="8:15 a.m. – 1:00 p.m.", hours="25 horas semanales",
          traits=8, price=500, size="14 a 18 niños por aula", sedes=True,
-         how="El juego es el centro del aprendizaje: actividades permanentes, juego libre en sectores, proyectos y psicomotricidad, con material concreto para ganar autonomía.", sticker="Exploramos jugando", form="Kinder"),
+         how="El juego es el centro del aprendizaje: actividades permanentes, juego libre en sectores, proyectos y psicomotricidad, con material concreto para ganar autonomía.", sticker="Exploramos jugando", form="Inicial"),
     dict(key="primaria", name="Primaria", fit="4.81", n="02", img="fotos/p-8071.webp", w=1800, h=1292,
          alt="Dos estudiantes de Primaria con su tangram en la tiendita del aula",
          tagline="Aprendices autónomos y reflexivos",
@@ -49,7 +49,7 @@ def lvl_card(o):
 
 # Cómo aprenden en cada nivel (texto del colegio).
 LEARN = {
-    "kinder": dict(eyebrow="Propuesta pedagógica", title="Así aprenden en <em>Kinder</em>", items=[
+    "kinder": dict(eyebrow="Propuesta pedagógica", title="Así aprenden en <em>Inicial</em>", items=[
         ("puzzle-piece", "Aprender jugando", "Con el juego y proyectos reales, los niños exploran, preguntan y experimentan: ganan curiosidad, autonomía y ganas de aprender."),
         ("translate", "Bilingüismo con sentido", "Inmersión gradual y contextual en inglés y español, con experiencias reales de comunicación."),
         ("users-three", "Aprender juntos", "En pequeños grupos colaboran en proyectos y juegos, asumen roles y resuelven problemas con diálogo y creatividad."),
@@ -102,8 +102,8 @@ CURRENT = ' aria-current="page"'
 
 SEDES = '''<div class="sedes" data-stagger>
         <p class="sedes__t" data-reveal>Inicial funciona en dos sedes</p>
-        <a class="sedes__card" href="https://www.google.com/maps/search/?api=1&amp;query=Jr.+Tarapac%C3%A1+634%2C+Cajamarca%2C+Per%C3%BA" target="_blank" rel="noopener" data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><b>Sede 1</b><span>Jr. Tarapacá 634</span><i class="ph-fill ph-arrow-up-right sedes__go" aria-hidden="true"></i></a>
-        <a class="sedes__card" href="https://www.google.com/maps/search/?api=1&amp;query=Pasaje+San+Mart%C3%ADn%2C+Cajamarca%2C+Per%C3%BA" target="_blank" rel="noopener" data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><b>Sede 2</b><span>Pasaje San Martín</span><i class="ph-fill ph-arrow-up-right sedes__go" aria-hidden="true"></i></a>
+        <a class="sedes__card" href="https://www.google.com/maps/search/?api=1&amp;query=Jr.+Tarapac%C3%A1+634%2C+Cajamarca%2C+Per%C3%BA" target="_blank" rel="noopener" data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><b>Sede principal</b><span>Jr. Tarapacá 634</span><i class="ph-fill ph-arrow-up-right sedes__go" aria-hidden="true"></i></a>
+        <a class="sedes__card" href="https://www.google.com/maps/search/?api=1&amp;query=Pasaje+San+Mart%C3%ADn%2C+Cajamarca%2C+Per%C3%BA" target="_blank" rel="noopener" data-reveal><i class="ph-fill ph-map-pin" aria-hidden="true"></i><b>Católica Kids</b><span>Pasaje San Martín</span><i class="ph-fill ph-arrow-up-right sedes__go" aria-hidden="true"></i></a>
       </div>'''
 
 
@@ -186,8 +186,8 @@ def page(L):
     <p class="ghost ghost--bottom" data-speed="-0.3" data-axis="x" aria-hidden="true">Jornada</p>
     <div class="container">
       <div class="sec-head">
-        <p class="eyebrow eyebrow--gold" data-reveal>Jornada escolar</p>
-        <h2 class="h-sec" id="t-jornada" data-split>Un año en <em>{L["name"]}</em></h2>
+        <p class="eyebrow eyebrow--gold" data-reveal>Un año en {L["name"]}</p>
+        <h2 class="h-sec" id="t-jornada" data-split>Jornada escolar en <em>{L["name"]}</em></h2>
         <p class="lead" data-reveal>{L["how"]}</p>
       </div>
       <div class="day day--4" data-stagger>

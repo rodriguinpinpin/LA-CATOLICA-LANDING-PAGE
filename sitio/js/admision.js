@@ -5,16 +5,16 @@
   'use strict';
 
   var GRADES = {
-    Kinder: ['Kinder I', 'Kinder II', 'Kinder III'],
+    Inicial: ['3 años', '4 años', '5 años'],
     Primaria: ['1.º grado', '2.º grado', '3.º grado', '4.º grado', '5.º grado', '6.º grado'],
     Secundaria: ['1.º año', '2.º año', '3.º año', '4.º año', '5.º año']
   };
-  var LEVEL_START = { Kinder: 3, Primaria: 6, Secundaria: 12 };
+  var LEVEL_START = { Inicial: 3, Primaria: 6, Secundaria: 12 };
   var WA = 'https://wa.me/51944795791';
 
   function gradeForAge(age) {
     if (typeof age !== 'number' || age !== Math.floor(age)) return null;
-    var levels = ['Kinder', 'Primaria', 'Secundaria'];
+    var levels = ['Inicial', 'Primaria', 'Secundaria'];
     for (var i = 0; i < levels.length; i++) {
       var k = levels[i], idx = age - LEVEL_START[k];
       if (idx >= 0 && idx < GRADES[k].length) return { level: k, grade: GRADES[k][idx] };
@@ -30,6 +30,7 @@
 
   function parsePrefill(search) {
     var raw = param(search, 'nivel').toLowerCase(), nivel = '';
+    if (raw === 'kinder') raw = 'inicial'; // enlaces compartidos antes del cambio de nombre
     Object.keys(GRADES).forEach(function (k) { if (k.toLowerCase() === raw) nivel = k; });
     var n = parseInt(param(search, 'grado'), 10);
     var grado = nivel && n >= 1 && n <= GRADES[nivel].length ? GRADES[nivel][n - 1] : '';

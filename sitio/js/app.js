@@ -285,7 +285,14 @@
   var pin = $('[data-pin]');
   if (pin && full()) {
     var cards = $$('.stack__card', pin), dots = $$('.pin__dots span', pin), n = cards.length;
+    var phone = matchMedia('(max-width: 767px)'), flat = false;
     register(pin, function () {
+      // En celular las tarjetas van una debajo de otra (ver site.css): nada que mover
+      if (phone.matches) {
+        if (!flat) { cards.forEach(function (c) { c.style.transform = ''; c.style.visibility = ''; }); flat = true; }
+        return;
+      }
+      flat = false;
       var seg = clamp(sectionProgress(pin) * 1.3 - 0.12, 0, 1) * (n - 1);
       cards.forEach(function (c, k) {
         var t = k === 0 ? 1 : clamp(seg - (k - 1), 0, 1);
@@ -906,6 +913,61 @@
     });
     visit.addEventListener('input', function () {
       if (vNote.classList.contains('is-sent')) { vNote.textContent = vNoteTxt; vNote.classList.remove('is-sent'); }
+    });
+  }
+
+  /* ---------- Profesores (Nosotros): tarjeta → ficha con más información ---------- */
+  var docList = $('[data-teachers]'), docs = window.LC_TEACHERS || [], dm = $('.doc-modal');
+  if (docList && docs.length && dm && dm.showModal) {
+    var docI = 0, docOpener = null;
+    var docEsc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var docPhoto = function (t, big) {
+      return t.foto ? '<img src="' + docEsc(t.foto) + '" alt="' + docEsc(t.nombre) + '" loading="lazy">'
+        : '<span class="doc-ph"><i class="ph-fill ph-user" aria-hidden="true"></i><small>Falta foto</small></span>';
+    };
+    docList.innerHTML = docs.map(function (t, i) {
+      return '<li><button class="doc-card" type="button" data-teacher="' + i + '" aria-haspopup="dialog">' +
+        '<span class="doc-card__photo">' + docPhoto(t) + '</span>' +
+        '<span class="doc-card__body"><span class="doc-card__lvl">' + docEsc(t.nivel) + '</span>' +
+        '<b class="doc-card__name">' + docEsc(t.nombre) + '</b><span class="doc-card__role">' + docEsc(t.cargo) + '</span></span>' +
+        '<span class="doc-card__more" aria-hidden="true"><i class="ph-fill ph-plus"></i></span></button></li>';
+    }).join('');
+    var docFact = function (label, v) { return '<div><dt>' + label + '</dt><dd' + (v ? '' : ' class="is-empty"') + '>' + (v ? docEsc(v) : 'Por completar') + '</dd></div>'; };
+    var docShow = function (i, animate) {
+      docI = (i + docs.length) % docs.length;
+      var t = docs[docI];
+      $('[data-doc-photo]', dm).innerHTML = docPhoto(t);
+      $('[data-doc-lvl]', dm).textContent = t.nivel;
+      $('[data-doc-name]', dm).textContent = t.nombre;
+      $('[data-doc-role]', dm).textContent = t.cargo;
+      $('[data-doc-facts]', dm).innerHTML = docFact('Local', t.local) + docFact('A cargo de', t.cursos) + docFact('Formación', t.formacion) + docFact('Experiencia', t.experiencia);
+      var q = $('[data-doc-quote]', dm); q.hidden = !t.frase; q.textContent = t.frase ? '“' + t.frase + '”' : '';
+      $('[data-doc-count]', dm).textContent = (docI + 1) + ' / ' + docs.length;
+      // Cambio de profesor con las flechas en pantalla: fundido corto con desenfoque (con el teclado, sin animación)
+      if (animate && full()) {
+        [$('[data-doc-content]', dm), $('[data-doc-photo]', dm)].forEach(function (el) {
+          el.animate([{ opacity: 0, filter: 'blur(3px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 220, easing: EASE_OUT });
+        });
+      }
+    };
+    var docClose = function () {
+      if (!dm.open || dm.classList.contains('is-closing')) return;
+      dm.classList.remove('is-open'); dm.classList.add('is-closing');
+      setTimeout(function () { dm.classList.remove('is-closing'); dm.close(); if (docOpener) docOpener.focus(); }, full() ? 220 : 0);
+    };
+    docList.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-teacher]'); if (!b) return;
+      docOpener = b; docShow(parseInt(b.getAttribute('data-teacher'), 10), false);
+      dm.showModal(); requestAnimationFrame(function () { dm.classList.add('is-open'); });
+    });
+    $('.doc-modal__close', dm).addEventListener('click', docClose);
+    $('[data-doc-prev]', dm).addEventListener('click', function (e) { docShow(docI - 1, e.detail !== 0); });
+    $('[data-doc-next]', dm).addEventListener('click', function (e) { docShow(docI + 1, e.detail !== 0); });
+    dm.addEventListener('cancel', function (e) { e.preventDefault(); docClose(); });
+    dm.addEventListener('click', function (e) { if (e.target === dm) docClose(); });
+    dm.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') docShow(docI + 1, false);
+      if (e.key === 'ArrowLeft') docShow(docI - 1, false);
     });
   }
 
