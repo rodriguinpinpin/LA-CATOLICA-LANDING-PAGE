@@ -771,4 +771,8 @@ html.a11y-spacing :is(main, footer, .ask) :is(p, li, summary, dd, .ask__msg) { l
 
 /* Enlace nuevo en el menú: Vacaciones útiles */
 .main-nav .nav-new { white-space: nowrap; }
-.main-nav .nav-new::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--gold-500); vertical-align: 2px; box-shadow: 0 0 0 3px rgba(241,179,0,.25); }
+/* Etiqueta "Nuevo" junto a Vacaciones (menú de arriba y menú del celular) */
+.nav-badge { display: inline-flex; align-items: center; margin-left: 2px; padding: 3px 7px; border-radius: var(--radius-pill); background: var(--red-600); color: #fff; font: 700 10px/1 var(--font-sans); letter-spacing: .02em; vertical-align: middle; }
+.menu .nav-badge { margin-left: 10px; font-size: 11px; padding: 4px 8px; }
+/* En la barra de escritorio va encima de la palabra, sin ensanchar el menú */
+.main-nav .nav-badge { position: absolute; top: 2px; right: 0; margin: 0; padding: 2px 6px; font-size: 9px; pointer-events: none; }
